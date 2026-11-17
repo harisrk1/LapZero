@@ -202,3 +202,55 @@ others had just stopped or are on fresh tyres).
   Outside it, polynomials especially can swing wildly.
 - *Why template radio instead of an AI model?* It's deterministic, free and
   explainable: every number in a message traces back to a calculation.
+
+---
+
+## Phase 5: Race simulator (`sim.py`)
+
+**What:** a lap-by-lap simulation of all cars together. Each car's lap time comes
+from the tyre model plus pit loss. Then the cars interact: traffic, overtakes and
+the safety car. It can start from the grid or from the real race state at any lap.
+
+**Key ideas**
+- **Traffic:** if a car would pass the one ahead but its pace advantage that lap is
+  below `OVERTAKE_DELTA`, it's stuck 0.3 s behind ("dirty air"). Pit-lane swaps don't
+  count as overtakes.
+- **`OVERTAKE_DELTA` per race:** found from real passes: a car directly behind
+  (within 1.5 s) that's ahead one lap later, neither pitting, green flag. Its pace
+  advantage is recorded, and the 20th percentile is "the advantage at which passes
+  start to happen". The demo truth is 0.75 s; the estimate is 0.80–0.85 s.
+- **Safety car:** everyone laps slowly and gaps halve each lap down to 0.8 s per
+  position, so stopping under the SC costs places but not the gap. For SC laps that
+  really happened, the simulator uses the field's *real* lap times. The 1.4x rule
+  is only for hypothetical SCs.
+- **Monte Carlo:** add random noise to every lap (sized by the model's RMSE) and
+  make passes probabilistic (`sigmoid((advantage − OVERTAKE_DELTA)/0.25)`). Run it
+  200 times and count where each driver finishes, which gives position *probabilities*.
+- **Spearman correlation:** compares two *orderings*. +1 means the same order,
+  0 no relation. It's the right metric for "did we get the finishing order right?"
+- **Speed:** the first version took 64 ms per race (12 s for 200 Monte Carlo runs).
+  Profiling showed most time went on work repeated every run (pandas lookups,
+  per-lap model calls). Caching the race context and vectorising lap times per stint
+  brought it to **1.5 ms per race and 0.4 s for 200 runs**: about 40x faster, with
+  identical results.
+
+**Validation (replay every real strategy from lap 1):**
+
+| Race | Order correlation | Time MAE |
+|---|---|---|
+| Port Aurora (SC) | +0.975 | 4.1 s |
+| Valmora (SC) | +0.984 | 3.3 s |
+| Cedar Ridge (no SC) | +0.977 | 3.0 s |
+
+The first version had 14–17 s error on SC races: the fixed 1.4x SC pace didn't
+match how fast the field really lapped. Using observed SC lap times fixed it.
+
+**Interview questions**
+- *Why simulate all cars together instead of one at a time?* Strategy is
+  relative: an undercut only works if you rejoin ahead of someone. Traffic and
+  track position only exist with all cars on track.
+- *Why is validation the gate for later phases?* What-ifs and verdicts are only
+  as believable as the simulator. If it can't replay the real race, its
+  alternatives mean nothing.
+- *What made it 40x faster?* Not repeating work: cache what doesn't change between
+  runs, vectorise with numpy, and keep the hot loop on plain Python floats.

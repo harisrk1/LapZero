@@ -82,6 +82,14 @@ PASS_PROBABILITY_SCALE = 0.25  # Monte Carlo: sigmoid((delta - OVERTAKE_DELTA) /
 SC_PACE_FACTOR = 1.4           # SC laps run at 1.4 x the median lap time
 SC_RESTART_GAP = 0.8           # s per position once the field has closed up
 LAP_NOISE_STD_DEFAULT = 0.3    # s, Monte Carlo lap-time noise if the fit gives none
+VSC_PACE_FACTOR = 1.3          # VSC laps run at 1.3 x median, gaps are kept
+PIT_IN_SHARE = 0.25            # share of the pit loss on the in-lap (the rest on the out-lap)
+GRID_GAP = 0.35                # s between grid slots crossing the line on lap 1 (pre-race mode)
+LAP1_EXTRA = 3.0               # s, standing start penalty on lap 1 (pre-race mode)
+OVERTAKE_MIN_PASSES = 5        # need this many real passes to estimate OVERTAKE_DELTA
+OVERTAKE_PERCENTILE = 20       # OVERTAKE_DELTA = 20th percentile of pass pace advantages
+OVERTAKE_DELTA_RANGE = (0.2, 2.0)
+PASS_GAP_MAX = 1.5             # s: only cars this close on the previous lap count as a pass
 
 # --------------------------------------------------------------------------- what-if, predictions, accuracy
 WHATIF_MC_RUNS = 200
