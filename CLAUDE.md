@@ -37,6 +37,7 @@ accurate they are. Every feature should serve that idea.
 | Look | Pit-wall engineer screens: dark, dense, monospace numbers, timing tower, thin telemetry-style traces |
 | Audience | Fans (Beginner mode) **and** recruiters/data nerds (Expert mode) |
 | Data | Public timing data via FastF1 only. No live-timing claims, no broadcast footage, no official team radio audio |
+| Data, current status | **Build on the offline demo weekend for now.** Since FastF1 3.9, full timing (compounds, track status, practice) needs an F1TV login, which isn't set up. Steps in BUILD_PLAN.md that say "a real race" run on the demo until a real-data source is chosen. Keep `data.py` FastF1-ready so real data plugs in later. |
 
 ### Legal and brand rules
 - Never use "F1", "Formula 1", the F1 logo, team logos or official fonts in Lap Zero's
