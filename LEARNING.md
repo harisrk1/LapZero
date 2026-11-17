@@ -538,3 +538,31 @@ onto axis labels.
   shows you understand what a chart actually is: scales, axes and shapes.
 - *How does the tooltip find the nearest point?* Convert the pointer's pixel x
   back to a data value with the inverse scale, then pick the closest point.
+
+---
+
+## Phase 14: Planner and What-If UI
+
+**Planner:** the top 8 plans from the start with stint bars and pit windows, a bar
+chart of "how much slower if the first stop is on lap N" (green = inside the
+window), a plan builder (pick tyres and pit laps, score it via `/api/simulate`,
+see rule warnings), and every driver's real plan priced on the same model.
+
+**What-If:** pick a driver, then one of *their* decisions (each pit stop, the
+starting tyre, or a safety car they stayed out under), then the change (pit on
+another lap, don't stop, other tyre, take the SC stop). The result shows the
+radio-style summary, real vs simulated vs what-if position, time gained, the
+lap-by-lap time difference, the gap to the rival whose order flipped, the full
+finishing-order changes and, with Monte Carlo on, the probability of each
+finishing position for both choices. The three precomputed presets are one click away.
+
+**Deep links:** `#/whatif/0/1?driver=KAI&change=add:31:M&mc=1` opens the page with
+everything selected and runs it, so any what-if can be shared.
+
+**Interview questions**
+- *Why only offer the driver's own decisions?* Changing something a driver never
+  had to decide isn't a meaningful question; a constrained form also prevents
+  invalid input.
+- *What does "simulated real" mean, and why show it next to the real result?* It's
+  the simulator's replay of what actually happened. The what-if is compared with it,
+  and showing both keeps the model honest about its own error.
