@@ -1,0 +1,920 @@
+[
+ {
+  "change": "tyre:2:S",
+  "description": "softs for stint 2",
+  "driver": "FOX",
+  "position": {
+   "baseline": 17,
+   "gained": 3,
+   "real": 17,
+   "whatif": 14
+  },
+  "result": {
+   "changes": [
+    {
+     "compound": "SOFT",
+     "driver": "FOX",
+     "stint": 2,
+     "type": "tyre"
+    }
+   ],
+   "driver": "FOX",
+   "gap_chart": {
+    "delta": [
+     0.0,
+     0.0,
+     -0.87,
+     -1.708,
+     -2.512,
+     -3.279,
+     -4.005,
+     -4.687,
+     -5.323,
+     -5.908,
+     -6.44,
+     -6.915,
+     -7.33,
+     -7.683,
+     -7.97,
+     -8.188,
+     -8.334,
+     -8.404,
+     -8.395,
+     -8.305,
+     -8.129,
+     -7.866,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511,
+     -7.511
+    ],
+    "laps": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ]
+   },
+   "order": [
+    {
+     "baseline": 1,
+     "change": 0,
+     "driver": "ROS",
+     "whatif": 1
+    },
+    {
+     "baseline": 2,
+     "change": 0,
+     "driver": "KAI",
+     "whatif": 2
+    },
+    {
+     "baseline": 3,
+     "change": 0,
+     "driver": "BRA",
+     "whatif": 3
+    },
+    {
+     "baseline": 4,
+     "change": 0,
+     "driver": "OKO",
+     "whatif": 4
+    },
+    {
+     "baseline": 5,
+     "change": 0,
+     "driver": "REY",
+     "whatif": 5
+    },
+    {
+     "baseline": 6,
+     "change": 0,
+     "driver": "SVE",
+     "whatif": 6
+    },
+    {
+     "baseline": 7,
+     "change": 0,
+     "driver": "MOR",
+     "whatif": 7
+    },
+    {
+     "baseline": 8,
+     "change": 0,
+     "driver": "DAL",
+     "whatif": 8
+    },
+    {
+     "baseline": 9,
+     "change": 0,
+     "driver": "NOV",
+     "whatif": 9
+    },
+    {
+     "baseline": 10,
+     "change": 0,
+     "driver": "HAL",
+     "whatif": 10
+    },
+    {
+     "baseline": 11,
+     "change": 0,
+     "driver": "COR",
+     "whatif": 11
+    },
+    {
+     "baseline": 12,
+     "change": 0,
+     "driver": "ASH",
+     "whatif": 12
+    },
+    {
+     "baseline": 13,
+     "change": 0,
+     "driver": "QUI",
+     "whatif": 13
+    },
+    {
+     "baseline": 17,
+     "change": 3,
+     "driver": "FOX",
+     "whatif": 14
+    },
+    {
+     "baseline": 14,
+     "change": -1,
+     "driver": "PAR",
+     "whatif": 15
+    },
+    {
+     "baseline": 15,
+     "change": -1,
+     "driver": "LIN",
+     "whatif": 16
+    },
+    {
+     "baseline": 16,
+     "change": -1,
+     "driver": "TAN",
+     "whatif": 17
+    },
+    {
+     "baseline": 18,
+     "change": 0,
+     "driver": "VOS",
+     "whatif": 18
+    },
+    {
+     "baseline": 19,
+     "change": 0,
+     "driver": "ELL",
+     "whatif": 19
+    }
+   ],
+   "plan_real": {
+    "compounds": [
+     "MEDIUM",
+     "HARD",
+     "SOFT"
+    ],
+    "label": "M-H-S",
+    "stops": [
+     18,
+     39
+    ]
+   },
+   "plan_whatif": {
+    "compounds": [
+     "MEDIUM",
+     "SOFT",
+     "SOFT"
+    ],
+    "label": "M-S-S",
+    "stops": [
+     18,
+     39
+    ]
+   },
+   "position": {
+    "baseline": 17,
+    "gained": 3,
+    "real": 17,
+    "whatif": 14
+   },
+   "rival": {
+    "ahead_now": true,
+    "driver": "PAR",
+    "gap_chart": [
+     0.378,
+     -5.011,
+     -19.63,
+     -18.182,
+     -16.727,
+     -15.267,
+     -13.803,
+     -12.336,
+     -10.867,
+     -4.043,
+     12.227,
+     12.376,
+     12.462,
+     12.483,
+     12.433,
+     12.312,
+     12.115,
+     11.839,
+     11.481,
+     11.038,
+     10.507,
+     9.884,
+     3.813,
+     -10.931,
+     -9.64,
+     -8.377,
+     -7.147,
+     -5.952,
+     -4.795,
+     -3.681,
+     -2.61,
+     -1.588,
+     -0.617,
+     0.3,
+     1.159,
+     1.958,
+     2.693,
+     3.361,
+     3.959,
+     4.484,
+     4.932,
+     5.301,
+     5.587,
+     5.788,
+     5.899
+    ]
+   },
+   "start_lap": 17,
+   "summary": {
+    "beginner": "Softs for stint 2 would have moved Fox up to P14 instead of P17, ahead of Parvez.",
+    "expert": "Softs for stint 2 would have jumped FOX ahead of PAR: P14 instead of P17."
+   },
+   "time_delta": -7.51,
+   "warnings": []
+  },
+  "summary": {
+   "beginner": "Softs for stint 2 would have moved Fox up to P14 instead of P17, ahead of Parvez.",
+   "expert": "Softs for stint 2 would have jumped FOX ahead of PAR: P14 instead of P17."
+  },
+  "time_delta": -7.51
+ },
+ {
+  "change": "tyre:2:S",
+  "description": "softs for stint 2",
+  "driver": "TAN",
+  "position": {
+   "baseline": 16,
+   "gained": 2,
+   "real": 16,
+   "whatif": 14
+  },
+  "result": {
+   "changes": [
+    {
+     "compound": "SOFT",
+     "driver": "TAN",
+     "stint": 2,
+     "type": "tyre"
+    }
+   ],
+   "driver": "TAN",
+   "gap_chart": {
+    "delta": [
+     0.0,
+     0.0,
+     -0.87,
+     -1.708,
+     -2.512,
+     -3.279,
+     -4.005,
+     -4.687,
+     -5.323,
+     -5.908,
+     -6.44,
+     -6.915,
+     -7.33,
+     -7.683,
+     -7.97,
+     -8.188,
+     -8.334,
+     -8.404,
+     -8.395,
+     -8.305,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129,
+     -8.129
+    ],
+    "laps": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ]
+   },
+   "order": [
+    {
+     "baseline": 1,
+     "change": 0,
+     "driver": "ROS",
+     "whatif": 1
+    },
+    {
+     "baseline": 2,
+     "change": 0,
+     "driver": "KAI",
+     "whatif": 2
+    },
+    {
+     "baseline": 3,
+     "change": 0,
+     "driver": "BRA",
+     "whatif": 3
+    },
+    {
+     "baseline": 4,
+     "change": 0,
+     "driver": "OKO",
+     "whatif": 4
+    },
+    {
+     "baseline": 5,
+     "change": 0,
+     "driver": "REY",
+     "whatif": 5
+    },
+    {
+     "baseline": 6,
+     "change": 0,
+     "driver": "SVE",
+     "whatif": 6
+    },
+    {
+     "baseline": 7,
+     "change": 0,
+     "driver": "MOR",
+     "whatif": 7
+    },
+    {
+     "baseline": 8,
+     "change": 0,
+     "driver": "DAL",
+     "whatif": 8
+    },
+    {
+     "baseline": 9,
+     "change": 0,
+     "driver": "NOV",
+     "whatif": 9
+    },
+    {
+     "baseline": 10,
+     "change": 0,
+     "driver": "HAL",
+     "whatif": 10
+    },
+    {
+     "baseline": 11,
+     "change": 0,
+     "driver": "COR",
+     "whatif": 11
+    },
+    {
+     "baseline": 12,
+     "change": 0,
+     "driver": "ASH",
+     "whatif": 12
+    },
+    {
+     "baseline": 13,
+     "change": 0,
+     "driver": "QUI",
+     "whatif": 13
+    },
+    {
+     "baseline": 16,
+     "change": 2,
+     "driver": "TAN",
+     "whatif": 14
+    },
+    {
+     "baseline": 14,
+     "change": -1,
+     "driver": "PAR",
+     "whatif": 15
+    },
+    {
+     "baseline": 15,
+     "change": -1,
+     "driver": "LIN",
+     "whatif": 16
+    },
+    {
+     "baseline": 17,
+     "change": 0,
+     "driver": "FOX",
+     "whatif": 17
+    },
+    {
+     "baseline": 18,
+     "change": 0,
+     "driver": "VOS",
+     "whatif": 18
+    },
+    {
+     "baseline": 19,
+     "change": 0,
+     "driver": "ELL",
+     "whatif": 19
+    }
+   ],
+   "plan_real": {
+    "compounds": [
+     "MEDIUM",
+     "HARD",
+     "SOFT"
+    ],
+    "label": "M-H-S",
+    "stops": [
+     18,
+     37
+    ]
+   },
+   "plan_whatif": {
+    "compounds": [
+     "MEDIUM",
+     "SOFT",
+     "SOFT"
+    ],
+    "label": "M-S-S",
+    "stops": [
+     18,
+     37
+    ]
+   },
+   "position": {
+    "baseline": 16,
+    "gained": 2,
+    "real": 16,
+    "whatif": 14
+   },
+   "rival": {
+    "ahead_now": true,
+    "driver": "PAR",
+    "gap_chart": [
+     0.789,
+     -4.557,
+     -19.136,
+     -17.645,
+     -16.149,
+     -14.647,
+     -13.142,
+     -11.633,
+     -10.122,
+     -3.256,
+     13.056,
+     13.247,
+     13.375,
+     13.437,
+     13.429,
+     13.35,
+     13.194,
+     12.96,
+     12.644,
+     12.243,
+     6.4,
+     -8.381,
+     -7.128,
+     -5.904,
+     -4.713,
+     -3.559,
+     -2.443,
+     -1.37,
+     -0.343,
+     0.636,
+     1.563,
+     2.434,
+     3.248,
+     4.0,
+     4.687,
+     5.307,
+     5.855,
+     6.33,
+     6.727,
+     7.044,
+     7.278,
+     7.425,
+     7.482,
+     7.445,
+     7.313
+    ]
+   },
+   "start_lap": 17,
+   "summary": {
+    "beginner": "Softs for stint 2 would have moved Tanabe up to P14 instead of P16, ahead of Parvez.",
+    "expert": "Softs for stint 2 would have jumped TAN ahead of PAR: P14 instead of P16."
+   },
+   "time_delta": -8.13,
+   "warnings": []
+  },
+  "summary": {
+   "beginner": "Softs for stint 2 would have moved Tanabe up to P14 instead of P16, ahead of Parvez.",
+   "expert": "Softs for stint 2 would have jumped TAN ahead of PAR: P14 instead of P16."
+  },
+  "time_delta": -8.13
+ },
+ {
+  "change": "move:39>42",
+  "description": "pitting on lap 42 instead of 39",
+  "driver": "REY",
+  "position": {
+   "baseline": 7,
+   "gained": 2,
+   "real": 5,
+   "whatif": 5
+  },
+  "result": {
+   "changes": [
+    {
+     "driver": "REY",
+     "from": 39,
+     "to": 42,
+     "type": "move"
+    }
+   ],
+   "driver": "REY",
+   "gap_chart": {
+    "delta": [
+     0.0,
+     -5.354,
+     -19.732,
+     -18.071,
+     -11.083,
+     4.77,
+     4.551,
+     3.567,
+     2.564,
+     1.581,
+     0.618,
+     0.345,
+     0.062,
+     -0.232,
+     -0.536,
+     -0.852,
+     -1.178,
+     -1.514,
+     -1.862,
+     -2.295,
+     -3.312,
+     -4.259,
+     -5.133,
+     -5.93
+    ],
+    "laps": [
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ]
+   },
+   "order": [
+    {
+     "baseline": 1,
+     "change": 0,
+     "driver": "ROS",
+     "whatif": 1
+    },
+    {
+     "baseline": 2,
+     "change": 0,
+     "driver": "KAI",
+     "whatif": 2
+    },
+    {
+     "baseline": 3,
+     "change": 0,
+     "driver": "BRA",
+     "whatif": 3
+    },
+    {
+     "baseline": 4,
+     "change": 0,
+     "driver": "OKO",
+     "whatif": 4
+    },
+    {
+     "baseline": 7,
+     "change": 2,
+     "driver": "REY",
+     "whatif": 5
+    },
+    {
+     "baseline": 5,
+     "change": -1,
+     "driver": "SVE",
+     "whatif": 6
+    },
+    {
+     "baseline": 6,
+     "change": -1,
+     "driver": "MOR",
+     "whatif": 7
+    },
+    {
+     "baseline": 8,
+     "change": 0,
+     "driver": "DAL",
+     "whatif": 8
+    },
+    {
+     "baseline": 9,
+     "change": 0,
+     "driver": "NOV",
+     "whatif": 9
+    },
+    {
+     "baseline": 10,
+     "change": 0,
+     "driver": "HAL",
+     "whatif": 10
+    },
+    {
+     "baseline": 11,
+     "change": 0,
+     "driver": "LIN",
+     "whatif": 11
+    },
+    {
+     "baseline": 12,
+     "change": 0,
+     "driver": "COR",
+     "whatif": 12
+    },
+    {
+     "baseline": 13,
+     "change": 0,
+     "driver": "ASH",
+     "whatif": 13
+    },
+    {
+     "baseline": 14,
+     "change": 0,
+     "driver": "QUI",
+     "whatif": 14
+    },
+    {
+     "baseline": 15,
+     "change": 0,
+     "driver": "PAR",
+     "whatif": 15
+    },
+    {
+     "baseline": 16,
+     "change": 0,
+     "driver": "TAN",
+     "whatif": 16
+    },
+    {
+     "baseline": 17,
+     "change": 0,
+     "driver": "FOX",
+     "whatif": 17
+    },
+    {
+     "baseline": 18,
+     "change": 0,
+     "driver": "VOS",
+     "whatif": 18
+    },
+    {
+     "baseline": 19,
+     "change": 0,
+     "driver": "ELL",
+     "whatif": 19
+    }
+   ],
+   "plan_real": {
+    "compounds": [
+     "MEDIUM",
+     "HARD",
+     "SOFT"
+    ],
+    "label": "M-H-S",
+    "stops": [
+     18,
+     39
+    ]
+   },
+   "plan_whatif": {
+    "compounds": [
+     "MEDIUM",
+     "HARD",
+     "SOFT"
+    ],
+    "label": "M-H-S",
+    "stops": [
+     18,
+     42
+    ]
+   },
+   "position": {
+    "baseline": 7,
+    "gained": 2,
+    "real": 5,
+    "whatif": 5
+   },
+   "rival": {
+    "ahead_now": true,
+    "driver": "SVE",
+    "gap_chart": [
+     2.023,
+     1.909,
+     1.793,
+     1.676,
+     -3.797,
+     -18.165,
+     -16.495,
+     -14.851,
+     -13.236,
+     -11.653,
+     -10.106,
+     -8.598,
+     -7.132,
+     -5.71,
+     -4.337,
+     -3.015,
+     -1.748,
+     -0.539,
+     0.61,
+     1.695,
+     2.712,
+     3.659,
+     4.533,
+     5.33
+    ]
+   },
+   "start_lap": 38,
+   "summary": {
+    "beginner": "Pitting on lap 42 instead of 39 would have moved Reyes up to P5 instead of P7, ahead of Svensson.",
+    "expert": "Pitting on lap 42 instead of 39 would have jumped REY ahead of SVE: P5 instead of P7."
+   },
+   "time_delta": -5.93,
+   "warnings": []
+  },
+  "summary": {
+   "beginner": "Pitting on lap 42 instead of 39 would have moved Reyes up to P5 instead of P7, ahead of Svensson.",
+   "expert": "Pitting on lap 42 instead of 39 would have jumped REY ahead of SVE: P5 instead of P7."
+  },
+  "time_delta": -5.93
+ }
+]

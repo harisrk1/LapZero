@@ -1,0 +1,224 @@
+{
+ "event": "Port Aurora Grand Prix",
+ "lap_time": {
+  "bias": 0.051,
+  "rmse": 0.345,
+  "test_laps": 438,
+  "train_laps": 34
+ },
+ "pit_window": {
+  "hit_rate": 0.353,
+  "source": "race model (hindsight)",
+  "stops": 17
+ },
+ "pit_window_detail": [
+  {
+   "driver": "OKO",
+   "hit": false,
+   "laps_off": 5,
+   "stop": 18,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "BRA",
+   "hit": false,
+   "laps_off": 4,
+   "stop": 19,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "KAI",
+   "hit": false,
+   "laps_off": 3,
+   "stop": 20,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "REY",
+   "hit": false,
+   "laps_off": 7,
+   "stop": 16,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "SVE",
+   "hit": false,
+   "laps_off": 2,
+   "stop": 21,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "DAL",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 25,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "MOR",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 18,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "LIN",
+   "hit": false,
+   "laps_off": 6,
+   "stop": 17,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "WEB",
+   "hit": false,
+   "laps_off": 2,
+   "stop": 13,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "ASH",
+   "hit": false,
+   "laps_off": 1,
+   "stop": 14,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "ELL",
+   "hit": false,
+   "laps_off": 2,
+   "stop": 13,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "COR",
+   "hit": false,
+   "laps_off": 1,
+   "stop": 14,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "FOX",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 23,
+   "window": [
+    23,
+    29
+   ]
+  },
+  {
+   "driver": "TAN",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 18,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "QUI",
+   "hit": false,
+   "laps_off": 1,
+   "stop": 14,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "VOS",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 16,
+   "window": [
+    15,
+    20
+   ]
+  },
+  {
+   "driver": "NOV",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 15,
+   "window": [
+    15,
+    20
+   ]
+  }
+ ],
+ "predictions": {
+  "kind": "backtest",
+  "mean_pit_lap_error": 4.21,
+  "sha256": "64e5b3235b5254f43fe8f804e16caf97e966fc20f2537bbb3f5472df5ab05277",
+  "stop_count_accuracy": 0.316,
+  "verified": true
+ },
+ "round": 1,
+ "simulator": {
+  "finishers": 19,
+  "order_correlation": 0.975,
+  "overtake_delta": 0.799,
+  "time_mae": 4.14
+ },
+ "wrong": [
+  {
+   "driver": "REY",
+   "kind": "pit window",
+   "severity": 2.33,
+   "what": "REY stopped on lap 16, 7 laps before our window L23–29",
+   "why": "reacting to a rival (undercut or cover)"
+  },
+  {
+   "driver": "LIN",
+   "kind": "pit window",
+   "severity": 2.0,
+   "what": "LIN stopped on lap 17, 6 laps before our window L23–29",
+   "why": "reacting to a rival (undercut or cover)"
+  },
+  {
+   "driver": "REY",
+   "kind": "lap time",
+   "severity": 1.68,
+   "what": "REY's late-race laps were 0.50s/lap faster than predicted",
+   "why": "tyre wear or pace changed after the training laps (60% mark)"
+  }
+ ],
+ "year": 0
+}

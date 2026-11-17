@@ -1,0 +1,1007 @@
+{
+ "accuracy": {
+  "by_race": [
+   {
+    "event": "Port Aurora Grand Prix",
+    "lap_time": {
+     "bias": 0.051,
+     "rmse": 0.345,
+     "test_laps": 438,
+     "train_laps": 34
+    },
+    "pit_window": {
+     "hit_rate": 0.353,
+     "source": "race model (hindsight)",
+     "stops": 17
+    },
+    "pit_window_detail": [
+     {
+      "driver": "OKO",
+      "hit": false,
+      "laps_off": 5,
+      "stop": 18,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "BRA",
+      "hit": false,
+      "laps_off": 4,
+      "stop": 19,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "KAI",
+      "hit": false,
+      "laps_off": 3,
+      "stop": 20,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "REY",
+      "hit": false,
+      "laps_off": 7,
+      "stop": 16,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "SVE",
+      "hit": false,
+      "laps_off": 2,
+      "stop": 21,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "DAL",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 25,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "MOR",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 18,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "LIN",
+      "hit": false,
+      "laps_off": 6,
+      "stop": 17,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "WEB",
+      "hit": false,
+      "laps_off": 2,
+      "stop": 13,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "ASH",
+      "hit": false,
+      "laps_off": 1,
+      "stop": 14,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "ELL",
+      "hit": false,
+      "laps_off": 2,
+      "stop": 13,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "COR",
+      "hit": false,
+      "laps_off": 1,
+      "stop": 14,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "FOX",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 23,
+      "window": [
+       23,
+       29
+      ]
+     },
+     {
+      "driver": "TAN",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 18,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "QUI",
+      "hit": false,
+      "laps_off": 1,
+      "stop": 14,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "VOS",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 16,
+      "window": [
+       15,
+       20
+      ]
+     },
+     {
+      "driver": "NOV",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 15,
+      "window": [
+       15,
+       20
+      ]
+     }
+    ],
+    "predictions": {
+     "kind": "backtest",
+     "mean_pit_lap_error": 4.21,
+     "sha256": "64e5b3235b5254f43fe8f804e16caf97e966fc20f2537bbb3f5472df5ab05277",
+     "stop_count_accuracy": 0.316,
+     "verified": true
+    },
+    "round": 1,
+    "simulator": {
+     "finishers": 19,
+     "order_correlation": 0.975,
+     "overtake_delta": 0.799,
+     "time_mae": 4.14
+    },
+    "wrong": [
+     {
+      "driver": "REY",
+      "kind": "pit window",
+      "severity": 2.33,
+      "what": "REY stopped on lap 16, 7 laps before our window L23–29",
+      "why": "reacting to a rival (undercut or cover)"
+     },
+     {
+      "driver": "LIN",
+      "kind": "pit window",
+      "severity": 2.0,
+      "what": "LIN stopped on lap 17, 6 laps before our window L23–29",
+      "why": "reacting to a rival (undercut or cover)"
+     },
+     {
+      "driver": "REY",
+      "kind": "lap time",
+      "severity": 1.68,
+      "what": "REY's late-race laps were 0.50s/lap faster than predicted",
+      "why": "tyre wear or pace changed after the training laps (60% mark)"
+     }
+    ],
+    "year": 0
+   },
+   {
+    "event": "Valmora Grand Prix",
+    "lap_time": {
+     "bias": -0.113,
+     "rmse": 0.411,
+     "test_laps": 402,
+     "train_laps": 31
+    },
+    "pit_window": {
+     "hit_rate": 0.4,
+     "source": "race model (hindsight)",
+     "stops": 15
+    },
+    "pit_window_detail": [
+     {
+      "driver": "ROS",
+      "hit": false,
+      "laps_off": 5,
+      "stop": 28,
+      "window": [
+       17,
+       23
+      ]
+     },
+     {
+      "driver": "KAI",
+      "hit": false,
+      "laps_off": 5,
+      "stop": 28,
+      "window": [
+       17,
+       23
+      ]
+     },
+     {
+      "driver": "BRA",
+      "hit": false,
+      "laps_off": 3,
+      "stop": 11,
+      "window": [
+       14,
+       18
+      ]
+     },
+     {
+      "driver": "OKO",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 16,
+      "window": [
+       13,
+       17
+      ]
+     },
+     {
+      "driver": "MOR",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 16,
+      "window": [
+       14,
+       20
+      ]
+     },
+     {
+      "driver": "SVE",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 16,
+      "window": [
+       13,
+       17
+      ]
+     },
+     {
+      "driver": "DAL",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 15,
+      "window": [
+       14,
+       20
+      ]
+     },
+     {
+      "driver": "WEB",
+      "hit": false,
+      "laps_off": 1,
+      "stop": 12,
+      "window": [
+       13,
+       17
+      ]
+     },
+     {
+      "driver": "ASH",
+      "hit": false,
+      "laps_off": 7,
+      "stop": 30,
+      "window": [
+       17,
+       23
+      ]
+     },
+     {
+      "driver": "QUI",
+      "hit": false,
+      "laps_off": 2,
+      "stop": 22,
+      "window": [
+       14,
+       20
+      ]
+     },
+     {
+      "driver": "PAR",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 14,
+      "window": [
+       14,
+       20
+      ]
+     },
+     {
+      "driver": "VOS",
+      "hit": false,
+      "laps_off": 8,
+      "stop": 31,
+      "window": [
+       17,
+       23
+      ]
+     },
+     {
+      "driver": "ELL",
+      "hit": false,
+      "laps_off": 4,
+      "stop": 10,
+      "window": [
+       14,
+       18
+      ]
+     },
+     {
+      "driver": "COR",
+      "hit": false,
+      "laps_off": 4,
+      "stop": 10,
+      "window": [
+       14,
+       18
+      ]
+     },
+     {
+      "driver": "TAN",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 16,
+      "window": [
+       14,
+       20
+      ]
+     }
+    ],
+    "predictions": {
+     "kind": "backtest",
+     "mean_pit_lap_error": 4.84,
+     "sha256": "245b928494f970dd2bd220e03df8708818810dcde4b98edadb1d223236dc215e",
+     "stop_count_accuracy": 0.368,
+     "verified": true
+    },
+    "round": 2,
+    "simulator": {
+     "finishers": 19,
+     "order_correlation": 0.984,
+     "overtake_delta": 0.853,
+     "time_mae": 3.34
+    },
+    "wrong": [
+     {
+      "driver": "COR",
+      "kind": "lap time",
+      "severity": 2.95,
+      "what": "COR's late-race laps were 0.89s/lap slower than predicted",
+      "why": "tyre wear or pace changed after the training laps (60% mark)"
+     },
+     {
+      "driver": "VOS",
+      "kind": "pit window",
+      "severity": 2.67,
+      "what": "VOS stopped on lap 31, 8 laps after our window L17–23",
+      "why": "extended the stint, likely for track position or to avoid traffic"
+     },
+     {
+      "driver": "ASH",
+      "kind": "pit window",
+      "severity": 2.33,
+      "what": "ASH stopped on lap 30, 7 laps after our window L17–23",
+      "why": "extended the stint, likely for track position or to avoid traffic"
+     }
+    ],
+    "year": 0
+   },
+   {
+    "event": "Cedar Ridge Grand Prix",
+    "lap_time": {
+     "bias": 0.113,
+     "rmse": 0.335,
+     "test_laps": 463,
+     "train_laps": 36
+    },
+    "pit_window": {
+     "hit_rate": 0.579,
+     "source": "race model (hindsight)",
+     "stops": 19
+    },
+    "pit_window_detail": [
+     {
+      "driver": "BRA",
+      "hit": false,
+      "laps_off": 4,
+      "stop": 12,
+      "window": [
+       16,
+       22
+      ]
+     },
+     {
+      "driver": "ROS",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 21,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "KAI",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 24,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "OKO",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 19,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "REY",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 18,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "MOR",
+      "hit": false,
+      "laps_off": 2,
+      "stop": 27,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "SVE",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 22,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "HAL",
+      "hit": false,
+      "laps_off": 7,
+      "stop": 33,
+      "window": [
+       17,
+       26
+      ]
+     },
+     {
+      "driver": "DAL",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 25,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "NOV",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 23,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "ASH",
+      "hit": false,
+      "laps_off": 3,
+      "stop": 13,
+      "window": [
+       16,
+       22
+      ]
+     },
+     {
+      "driver": "LIN",
+      "hit": false,
+      "laps_off": 6,
+      "stop": 32,
+      "window": [
+       17,
+       26
+      ]
+     },
+     {
+      "driver": "COR",
+      "hit": false,
+      "laps_off": 3,
+      "stop": 13,
+      "window": [
+       16,
+       22
+      ]
+     },
+     {
+      "driver": "QUI",
+      "hit": false,
+      "laps_off": 2,
+      "stop": 14,
+      "window": [
+       16,
+       22
+      ]
+     },
+     {
+      "driver": "PAR",
+      "hit": false,
+      "laps_off": 1,
+      "stop": 26,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "TAN",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 18,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "FOX",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 18,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "VOS",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 18,
+      "window": [
+       17,
+       25
+      ]
+     },
+     {
+      "driver": "ELL",
+      "hit": true,
+      "laps_off": 0,
+      "stop": 19,
+      "window": [
+       17,
+       25
+      ]
+     }
+    ],
+    "predictions": {
+     "kind": "backtest",
+     "mean_pit_lap_error": 5.68,
+     "sha256": "1c150c508f1a64ea89c84b5cf8601fc8eff2bc4add13bb400d7aa0251608d296",
+     "stop_count_accuracy": 0.579,
+     "verified": true
+    },
+    "round": 3,
+    "simulator": {
+     "finishers": 19,
+     "order_correlation": 0.977,
+     "overtake_delta": 0.8,
+     "time_mae": 3.03
+    },
+    "wrong": [
+     {
+      "driver": "HAL",
+      "kind": "pit window",
+      "severity": 2.33,
+      "what": "HAL stopped on lap 33, 7 laps after our window L17–26",
+      "why": "extended the stint, likely for track position or to avoid traffic"
+     },
+     {
+      "driver": "LIN",
+      "kind": "pit window",
+      "severity": 2.0,
+      "what": "LIN stopped on lap 32, 6 laps after our window L17–26",
+      "why": "extended the stint, likely for track position or to avoid traffic"
+     },
+     {
+      "driver": "LIN",
+      "kind": "finishing position",
+      "severity": 1.5,
+      "what": "Simulator had LIN 3 places too low",
+      "why": "real pace on the day was better than the tyre model's average for this driver"
+     }
+    ],
+    "year": 0
+   }
+  ],
+  "lap_rmse": 0.364,
+  "order_correlation": 0.979,
+  "pit_window_hit_rate": 0.451,
+  "races": 3,
+  "summary": "Across 3 races, Lap Zero predicts unseen lap times to within 0.36 s (RMSE), gets 45% of real first stops inside its pit window, and reproduces finishing orders with 0.98 rank correlation.",
+  "time_mae": 3.503,
+  "wrong": [
+   {
+    "driver": "COR",
+    "kind": "lap time",
+    "race": "Valmora Grand Prix",
+    "severity": 2.95,
+    "what": "COR's late-race laps were 0.89s/lap slower than predicted",
+    "why": "tyre wear or pace changed after the training laps (60% mark)"
+   },
+   {
+    "driver": "VOS",
+    "kind": "pit window",
+    "race": "Valmora Grand Prix",
+    "severity": 2.67,
+    "what": "VOS stopped on lap 31, 8 laps after our window L17–23",
+    "why": "extended the stint, likely for track position or to avoid traffic"
+   },
+   {
+    "driver": "REY",
+    "kind": "pit window",
+    "race": "Port Aurora Grand Prix",
+    "severity": 2.33,
+    "what": "REY stopped on lap 16, 7 laps before our window L23–29",
+    "why": "reacting to a rival (undercut or cover)"
+   }
+  ],
+  "year": 0
+ },
+ "schedule": [
+  {
+   "date": "2026-03-08",
+   "event": "Port Aurora Grand Prix",
+   "is_sprint": false,
+   "location": "Port Aurora",
+   "race_start_utc": "2026-03-08T14:00:00",
+   "round": 1
+  },
+  {
+   "date": "2026-03-22",
+   "event": "Valmora Grand Prix",
+   "is_sprint": false,
+   "location": "Valmora",
+   "race_start_utc": "2026-03-22T14:00:00",
+   "round": 2
+  },
+  {
+   "date": "2026-04-05",
+   "event": "Cedar Ridge Grand Prix",
+   "is_sprint": false,
+   "location": "Cedar Ridge",
+   "race_start_utc": "2026-04-05T14:00:00",
+   "round": 3
+  }
+ ],
+ "verdicts": {
+  "best_calls": [
+   {
+    "agreed_with_call": false,
+    "best_alternative": null,
+    "call_at_time": {
+     "action": "BOX IN 2",
+     "confidence": "medium"
+    },
+    "confidence": "n/a",
+    "confidence_share": null,
+    "cost_positions": 0,
+    "cost_s": 0.0,
+    "decision": "Pitted on lap 15 for hards",
+    "driver": "NOV",
+    "event": "Port Aurora Grand Prix",
+    "grade": "A+",
+    "kind": "pit",
+    "lap": 15,
+    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+    "radio": {
+     "beginner": "Pitted on lap 15 for hards looks like a good call for Novak: the best alternative gains under 1.5s.",
+     "expert": "NOV L15: A+. Cost 0.0s. Call then: BOX IN 2."
+    },
+    "round": 1,
+    "tags": [
+     "Gamble paid off"
+    ],
+    "team": "Kestrel"
+   },
+   {
+    "agreed_with_call": false,
+    "best_alternative": null,
+    "call_at_time": {
+     "action": "BOX",
+     "confidence": "high"
+    },
+    "confidence": "n/a",
+    "confidence_share": null,
+    "cost_positions": 0,
+    "cost_s": 0.0,
+    "decision": "Stayed out under the safety car on lap 31",
+    "driver": "NOV",
+    "event": "Port Aurora Grand Prix",
+    "grade": "A+",
+    "kind": "sc_no_pit",
+    "lap": 31,
+    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+    "radio": {
+     "beginner": "Stayed out under the safety car on lap 31 looks like a good call for Novak: the best alternative gains under 1.5s.",
+     "expert": "NOV L31: A+. Cost 0.0s. Call then: BOX."
+    },
+    "round": 1,
+    "tags": [
+     "Gamble paid off"
+    ],
+    "team": "Kestrel"
+   },
+   {
+    "agreed_with_call": false,
+    "best_alternative": {
+     "change": "move:10>5",
+     "description": "pitting on lap 5 instead of 10",
+     "positions": 0,
+     "time_gain": -0.0
+    },
+    "call_at_time": {
+     "action": "BOX IN 6",
+     "confidence": "high"
+    },
+    "confidence": "n/a",
+    "confidence_share": null,
+    "cost_positions": 0,
+    "cost_s": 0.0,
+    "decision": "Pitted on lap 10 for mediums",
+    "driver": "COR",
+    "event": "Valmora Grand Prix",
+    "grade": "A+",
+    "kind": "pit",
+    "lap": 10,
+    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+    "radio": {
+     "beginner": "Pitted on lap 10 for mediums looks like a good call for Cortez: the best alternative gains under 1.5s.",
+     "expert": "COR L10: A+. Cost 0.0s. Call then: BOX IN 6."
+    },
+    "round": 2,
+    "tags": [
+     "Gamble paid off"
+    ],
+    "team": "Ironbark"
+   }
+  ],
+  "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+  "table": [
+   {
+    "cost_s": 12.0,
+    "decisions": 7,
+    "grade": "B",
+    "races": 3,
+    "team": "Kestrel"
+   },
+   {
+    "cost_s": 40.05,
+    "decisions": 9,
+    "grade": "C",
+    "races": 3,
+    "team": "Apex Racing"
+   },
+   {
+    "cost_s": 55.19,
+    "decisions": 11,
+    "grade": "C",
+    "races": 3,
+    "team": "Solaris"
+   },
+   {
+    "cost_s": 62.46,
+    "decisions": 13,
+    "grade": "C",
+    "races": 3,
+    "team": "Tempest"
+   },
+   {
+    "cost_s": 65.46,
+    "decisions": 14,
+    "grade": "C",
+    "races": 3,
+    "team": "Cobalt"
+   },
+   {
+    "cost_s": 66.63,
+    "decisions": 10,
+    "grade": "D",
+    "races": 3,
+    "team": "Meridian"
+   },
+   {
+    "cost_s": 69.7,
+    "decisions": 13,
+    "grade": "C",
+    "races": 3,
+    "team": "Vortex GP"
+   },
+   {
+    "cost_s": 84.04,
+    "decisions": 11,
+    "grade": "D",
+    "races": 3,
+    "team": "Nordlys"
+   },
+   {
+    "cost_s": 95.17,
+    "decisions": 11,
+    "grade": "D",
+    "races": 3,
+    "team": "Halcyon"
+   },
+   {
+    "cost_s": 116.47,
+    "decisions": 11,
+    "grade": "F",
+    "races": 3,
+    "team": "Ironbark"
+   }
+  ],
+  "worst_calls": [
+   {
+    "agreed_with_call": true,
+    "best_alternative": {
+     "change": "tyre:3:H",
+     "description": "hards for stint 3",
+     "positions": 6,
+     "time_gain": 34.8
+    },
+    "call_at_time": {
+     "action": "BOX",
+     "confidence": "high"
+    },
+    "confidence": "n/a",
+    "confidence_share": null,
+    "cost_positions": 6,
+    "cost_s": 34.8,
+    "decision": "Pitted on lap 18 under the safety car for softs",
+    "driver": "COR",
+    "event": "Valmora Grand Prix",
+    "grade": "F",
+    "kind": "pit",
+    "lap": 18,
+    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+    "radio": {
+     "beginner": "Pitted on lap 18 under the safety car for softs probably cost Cortez about 35s and 6 places. Hards for stint 3 would have been better.",
+     "expert": "COR L18: F. Cost 34.8s, 6 pos. Best alt: hards for stint 3. Call then: BOX."
+    },
+    "round": 2,
+    "tags": [
+     "Costly"
+    ],
+    "team": "Ironbark"
+   },
+   {
+    "agreed_with_call": false,
+    "best_alternative": {
+     "change": "add:31:M",
+     "description": "pitting on lap 31 for mediums under the safety car",
+     "positions": 3,
+     "time_gain": 22.57
+    },
+    "call_at_time": {
+     "action": "BOX",
+     "confidence": "high"
+    },
+    "confidence": "n/a",
+    "confidence_share": null,
+    "cost_positions": 3,
+    "cost_s": 22.57,
+    "decision": "Stayed out under the safety car on lap 31",
+    "driver": "COR",
+    "event": "Port Aurora Grand Prix",
+    "grade": "F",
+    "kind": "sc_no_pit",
+    "lap": 31,
+    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+    "radio": {
+     "beginner": "Stayed out under the safety car on lap 31 probably cost Cortez about 23s and 3 places. Pitting on lap 31 for mediums under the safety car would have been better.",
+     "expert": "COR L31: F. Cost 22.6s, 3 pos. Best alt: pitting on lap 31 for mediums under the safety car. Call then: BOX."
+    },
+    "round": 1,
+    "tags": [
+     "Missed SC window",
+     "Costly"
+    ],
+    "team": "Ironbark"
+   },
+   {
+    "agreed_with_call": false,
+    "best_alternative": {
+     "change": "add:31:M",
+     "description": "pitting on lap 31 for mediums under the safety car",
+     "positions": 1,
+     "time_gain": 22.43
+    },
+    "call_at_time": {
+     "action": "BOX",
+     "confidence": "high"
+    },
+    "confidence": "n/a",
+    "confidence_share": null,
+    "cost_positions": 1,
+    "cost_s": 22.43,
+    "decision": "Stayed out under the safety car on lap 31",
+    "driver": "ASH",
+    "event": "Port Aurora Grand Prix",
+    "grade": "F",
+    "kind": "sc_no_pit",
+    "lap": 31,
+    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+    "radio": {
+     "beginner": "Stayed out under the safety car on lap 31 probably cost Ashford about 22s and 1 place. Pitting on lap 31 for mediums under the safety car would have been better.",
+     "expert": "ASH L31: F. Cost 22.4s, 1 pos. Best alt: pitting on lap 31 for mediums under the safety car. Call then: BOX."
+    },
+    "round": 1,
+    "tags": [
+     "Missed SC window",
+     "Costly"
+    ],
+    "team": "Meridian"
+   }
+  ],
+  "year": 0
+ }
+}

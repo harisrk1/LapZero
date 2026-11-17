@@ -1,0 +1,1960 @@
+{
+ "best": [
+  {
+   "agreed_with_call": true,
+   "best_alternative": {
+    "change": "move:27>24",
+    "description": "pitting on lap 24 instead of 27",
+    "positions": 0,
+    "time_gain": -0.0
+   },
+   "call_at_time": {
+    "action": "BOX",
+    "confidence": "low"
+   },
+   "confidence": "high",
+   "confidence_share": 0.87,
+   "cost_positions": 0,
+   "cost_s": 0.0,
+   "decision": "Pitted on lap 27 for hards",
+   "driver": "MOR",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 27,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 27 for hards looks like a good call for Morel: the best alternative gains under 1.5s.",
+    "expert": "MOR L27: A+. Cost 0.0s. Call then: BOX."
+   },
+   "tags": [
+    "Textbook"
+   ],
+   "team": "Nordlys"
+  }
+ ],
+ "event": "Cedar Ridge Grand Prix",
+ "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+ "round": 3,
+ "teams": [
+  {
+   "cost_s": 1.51,
+   "decisions": 2,
+   "grade": "A",
+   "team": "Apex Racing",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:21>23",
+      "description": "pitting on lap 23 instead of 21",
+      "positions": 0,
+      "time_gain": 1.51
+     },
+     "call_at_time": {
+      "action": "BOX IN 3",
+      "confidence": "low"
+     },
+     "confidence": "medium",
+     "confidence_share": 0.83,
+     "cost_positions": 0,
+     "cost_s": 1.51,
+     "decision": "Pitted on lap 21 for hards",
+     "driver": "ROS",
+     "grade": "B",
+     "kind": "pit",
+     "lap": 21,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 21 for hards probably cost Rossi about 2s. Pitting on lap 23 instead of 21 would have been better.",
+      "expert": "ROS L21: B. Cost 1.5s. Best alt: pitting on lap 23 instead of 21. Call then: BOX IN 3."
+     },
+     "tags": [],
+     "team": "Apex Racing"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:24>23",
+      "description": "pitting on lap 23 instead of 24",
+      "positions": 0,
+      "time_gain": -0.0
+     },
+     "call_at_time": {
+      "action": "BOX IN 4",
+      "confidence": "medium"
+     },
+     "confidence": "high",
+     "confidence_share": 0.93,
+     "cost_positions": 0,
+     "cost_s": 0.0,
+     "decision": "Pitted on lap 24 for hards",
+     "driver": "KAI",
+     "grade": "A+",
+     "kind": "pit",
+     "lap": 24,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 24 for hards looks like a good call for Nakamura: the best alternative gains under 1.5s.",
+      "expert": "KAI L24: A+. Cost 0.0s. Call then: BOX IN 4."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Apex Racing"
+    }
+   ]
+  },
+  {
+   "cost_s": 2.11,
+   "decisions": 2,
+   "grade": "A",
+   "team": "Nordlys",
+   "verdicts": [
+    {
+     "agreed_with_call": true,
+     "best_alternative": {
+      "change": "move:22>27",
+      "description": "pitting on lap 27 instead of 22",
+      "positions": 0,
+      "time_gain": 2.11
+     },
+     "call_at_time": {
+      "action": "BOX",
+      "confidence": "low"
+     },
+     "confidence": "high",
+     "confidence_share": 0.87,
+     "cost_positions": 0,
+     "cost_s": 2.11,
+     "decision": "Pitted on lap 22 for hards",
+     "driver": "SVE",
+     "grade": "B",
+     "kind": "pit",
+     "lap": 22,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 22 for hards probably cost Svensson about 2s. Pitting on lap 27 instead of 22 would have been better.",
+      "expert": "SVE L22: B. Cost 2.1s. Best alt: pitting on lap 27 instead of 22. Call then: BOX."
+     },
+     "tags": [],
+     "team": "Nordlys"
+    },
+    {
+     "agreed_with_call": true,
+     "best_alternative": {
+      "change": "move:27>24",
+      "description": "pitting on lap 24 instead of 27",
+      "positions": 0,
+      "time_gain": -0.0
+     },
+     "call_at_time": {
+      "action": "BOX",
+      "confidence": "low"
+     },
+     "confidence": "high",
+     "confidence_share": 0.87,
+     "cost_positions": 0,
+     "cost_s": 0.0,
+     "decision": "Pitted on lap 27 for hards",
+     "driver": "MOR",
+     "grade": "A+",
+     "kind": "pit",
+     "lap": 27,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 27 for hards looks like a good call for Morel: the best alternative gains under 1.5s.",
+      "expert": "MOR L27: A+. Cost 0.0s. Call then: BOX."
+     },
+     "tags": [
+      "Textbook"
+     ],
+     "team": "Nordlys"
+    }
+   ]
+  },
+  {
+   "cost_s": 4.53,
+   "decisions": 2,
+   "grade": "B",
+   "team": "Ironbark",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:13>15",
+      "description": "pitting on lap 15 instead of 13",
+      "positions": 0,
+      "time_gain": 1.31
+     },
+     "call_at_time": {
+      "action": "BOX IN 6",
+      "confidence": "high"
+     },
+     "confidence": "low",
+     "confidence_share": 0.63,
+     "cost_positions": 0,
+     "cost_s": 1.31,
+     "decision": "Pitted on lap 13 for mediums",
+     "driver": "COR",
+     "grade": "A",
+     "kind": "pit",
+     "lap": 13,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 13 for mediums looks like a good call for Cortez: the best alternative gains under 1.5s.",
+      "expert": "COR L13: A. Cost 1.3s. Best alt: pitting on lap 15 instead of 13. Call then: BOX IN 6."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Ironbark"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:32>34",
+      "description": "pitting on lap 34 instead of 32",
+      "positions": 1,
+      "time_gain": 3.22
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 0.9,
+     "cost_positions": 1,
+     "cost_s": 3.22,
+     "decision": "Pitted on lap 32 for softs",
+     "driver": "COR",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 32,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 32 for softs probably cost Cortez about 3s and 1 place. Pitting on lap 34 instead of 32 would have been better.",
+      "expert": "COR L32: C. Cost 3.2s, 1 pos. Best alt: pitting on lap 34 instead of 32. Call then: BOX IN 5."
+     },
+     "tags": [],
+     "team": "Ironbark"
+    }
+   ]
+  },
+  {
+   "cost_s": 5.13,
+   "decisions": 3,
+   "grade": "B",
+   "team": "Halcyon",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:14>16",
+      "description": "pitting on lap 16 instead of 14",
+      "positions": 0,
+      "time_gain": 0.57
+     },
+     "call_at_time": {
+      "action": "BOX IN 6",
+      "confidence": "high"
+     },
+     "confidence": "medium",
+     "confidence_share": 0.67,
+     "cost_positions": 0,
+     "cost_s": 0.57,
+     "decision": "Pitted on lap 14 for mediums",
+     "driver": "QUI",
+     "grade": "A",
+     "kind": "pit",
+     "lap": 14,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 14 for mediums looks like a good call for Quintero: the best alternative gains under 1.5s.",
+      "expert": "QUI L14: A. Cost 0.6s. Best alt: pitting on lap 16 instead of 14. Call then: BOX IN 6."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Halcyon"
+    },
+    {
+     "agreed_with_call": true,
+     "best_alternative": {
+      "change": "move:26>28",
+      "description": "pitting on lap 28 instead of 26",
+      "positions": 1,
+      "time_gain": 1.8
+     },
+     "call_at_time": {
+      "action": "BOX IN 1",
+      "confidence": "low"
+     },
+     "confidence": "medium",
+     "confidence_share": 0.83,
+     "cost_positions": 1,
+     "cost_s": 1.8,
+     "decision": "Pitted on lap 26 for hards",
+     "driver": "PAR",
+     "grade": "B",
+     "kind": "pit",
+     "lap": 26,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 26 for hards probably cost Parvez about 2s and 1 place. Pitting on lap 28 instead of 26 would have been better.",
+      "expert": "PAR L26: B. Cost 1.8s, 1 pos. Best alt: pitting on lap 28 instead of 26. Call then: BOX IN 1."
+     },
+     "tags": [],
+     "team": "Halcyon"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:35>40",
+      "description": "pitting on lap 40 instead of 35",
+      "positions": 1,
+      "time_gain": 2.76
+     },
+     "call_at_time": {
+      "action": "BOX IN 6",
+      "confidence": "medium"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 1,
+     "cost_s": 2.76,
+     "decision": "Pitted on lap 35 for softs",
+     "driver": "QUI",
+     "grade": "B",
+     "kind": "pit",
+     "lap": 35,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 35 for softs probably cost Quintero about 3s and 1 place. Pitting on lap 40 instead of 35 would have been better.",
+      "expert": "QUI L35: B. Cost 2.8s, 1 pos. Best alt: pitting on lap 40 instead of 35. Call then: BOX IN 6."
+     },
+     "tags": [],
+     "team": "Halcyon"
+    }
+   ]
+  },
+  {
+   "cost_s": 6.36,
+   "decisions": 3,
+   "grade": "B",
+   "team": "Meridian",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:13>11",
+      "description": "pitting on lap 11 instead of 13",
+      "positions": 0,
+      "time_gain": -0.0
+     },
+     "call_at_time": {
+      "action": "BOX IN 6",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 0.97,
+     "cost_positions": 0,
+     "cost_s": 0.0,
+     "decision": "Pitted on lap 13 for mediums",
+     "driver": "ASH",
+     "grade": "A+",
+     "kind": "pit",
+     "lap": 13,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 13 for mediums looks like a good call for Ashford: the best alternative gains under 1.5s.",
+      "expert": "ASH L13: A+. Cost 0.0s. Call then: BOX IN 6."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Meridian"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:32>35",
+      "description": "pitting on lap 35 instead of 32",
+      "positions": 0,
+      "time_gain": 3.52
+     },
+     "call_at_time": {
+      "action": "BOX IN 2",
+      "confidence": "low"
+     },
+     "confidence": "low",
+     "confidence_share": 0.6,
+     "cost_positions": 0,
+     "cost_s": 3.52,
+     "decision": "Pitted on lap 32 for mediums",
+     "driver": "LIN",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 32,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 32 for mediums probably cost Lin about 4s. Pitting on lap 35 instead of 32 would have been better.",
+      "expert": "LIN L32: C. Cost 3.5s. Best alt: pitting on lap 35 instead of 32. Call then: BOX IN 2."
+     },
+     "tags": [],
+     "team": "Meridian"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "tyre:3:M",
+      "description": "mediums for stint 3",
+      "positions": 2,
+      "time_gain": 2.84
+     },
+     "call_at_time": {
+      "action": "BOX IN 2",
+      "confidence": "low"
+     },
+     "confidence": "low",
+     "confidence_share": 0.3,
+     "cost_positions": 2,
+     "cost_s": 2.84,
+     "decision": "Pitted on lap 35 for softs",
+     "driver": "ASH",
+     "grade": "B",
+     "kind": "pit",
+     "lap": 35,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 35 for softs probably cost Ashford about 3s and 2 places. Mediums for stint 3 would have been better.",
+      "expert": "ASH L35: B. Cost 2.8s, 2 pos. Best alt: mediums for stint 3. Call then: BOX IN 2."
+     },
+     "tags": [],
+     "team": "Meridian"
+    }
+   ]
+  },
+  {
+   "cost_s": 9.82,
+   "decisions": 2,
+   "grade": "C",
+   "team": "Kestrel",
+   "verdicts": [
+    {
+     "agreed_with_call": true,
+     "best_alternative": {
+      "change": "move:23>27",
+      "description": "pitting on lap 27 instead of 23",
+      "positions": 0,
+      "time_gain": 4.25
+     },
+     "call_at_time": {
+      "action": "BOX",
+      "confidence": "low"
+     },
+     "confidence": "high",
+     "confidence_share": 0.93,
+     "cost_positions": 0,
+     "cost_s": 4.25,
+     "decision": "Pitted on lap 23 for hards",
+     "driver": "NOV",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 23,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 23 for hards probably cost Novak about 4s. Pitting on lap 27 instead of 23 would have been better.",
+      "expert": "NOV L23: C. Cost 4.2s. Best alt: pitting on lap 27 instead of 23. Call then: BOX."
+     },
+     "tags": [],
+     "team": "Kestrel"
+    },
+    {
+     "agreed_with_call": true,
+     "best_alternative": {
+      "change": "move:33>38",
+      "description": "pitting on lap 38 instead of 33",
+      "positions": 2,
+      "time_gain": 5.57
+     },
+     "call_at_time": {
+      "action": "BOX IN 1",
+      "confidence": "low"
+     },
+     "confidence": "low",
+     "confidence_share": 0.53,
+     "cost_positions": 2,
+     "cost_s": 5.57,
+     "decision": "Pitted on lap 33 for mediums",
+     "driver": "HAL",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 33,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 33 for mediums probably cost Hallorann about 6s and 2 places. Pitting on lap 38 instead of 33 would have been better.",
+      "expert": "HAL L33: C. Cost 5.6s, 2 pos. Best alt: pitting on lap 38 instead of 33. Call then: BOX IN 1."
+     },
+     "tags": [],
+     "team": "Kestrel"
+    }
+   ]
+  },
+  {
+   "cost_s": 13.11,
+   "decisions": 3,
+   "grade": "C",
+   "team": "Solaris",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "tyre:2:M",
+      "description": "mediums for stint 2",
+      "positions": 1,
+      "time_gain": 4.41
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 1,
+     "cost_s": 4.41,
+     "decision": "Pitted on lap 18 for hards",
+     "driver": "REY",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 18,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 18 for hards probably cost Reyes about 4s and 1 place. Mediums for stint 2 would have been better.",
+      "expert": "REY L18: C. Cost 4.4s, 1 pos. Best alt: mediums for stint 2. Call then: BOX IN 5."
+     },
+     "tags": [],
+     "team": "Solaris"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:25>27",
+      "description": "pitting on lap 27 instead of 25",
+      "positions": 0,
+      "time_gain": 2.77
+     },
+     "call_at_time": {
+      "action": "BOX IN 3",
+      "confidence": "medium"
+     },
+     "confidence": "low",
+     "confidence_share": 0.63,
+     "cost_positions": 0,
+     "cost_s": 2.77,
+     "decision": "Pitted on lap 25 for hards",
+     "driver": "DAL",
+     "grade": "B",
+     "kind": "pit",
+     "lap": 25,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 25 for hards probably cost Dalla about 3s. Pitting on lap 27 instead of 25 would have been better.",
+      "expert": "DAL L25: B. Cost 2.8s. Best alt: pitting on lap 27 instead of 25. Call then: BOX IN 3."
+     },
+     "tags": [],
+     "team": "Solaris"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:39>42",
+      "description": "pitting on lap 42 instead of 39",
+      "positions": 2,
+      "time_gain": 5.93
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "medium"
+     },
+     "confidence": "medium",
+     "confidence_share": 0.83,
+     "cost_positions": 2,
+     "cost_s": 5.93,
+     "decision": "Pitted on lap 39 for softs",
+     "driver": "REY",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 39,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 39 for softs probably cost Reyes about 6s and 2 places. Pitting on lap 42 instead of 39 would have been better.",
+      "expert": "REY L39: C. Cost 5.9s, 2 pos. Best alt: pitting on lap 42 instead of 39. Call then: BOX IN 5."
+     },
+     "tags": [],
+     "team": "Solaris"
+    }
+   ]
+  },
+  {
+   "cost_s": 16.77,
+   "decisions": 4,
+   "grade": "C",
+   "team": "Tempest",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "tyre:2:S",
+      "description": "softs for stint 2",
+      "positions": 0,
+      "time_gain": 7.51
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 0,
+     "cost_s": 7.51,
+     "decision": "Pitted on lap 18 for hards",
+     "driver": "VOS",
+     "grade": "D",
+     "kind": "pit",
+     "lap": 18,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 18 for hards probably cost Vos about 8s. Softs for stint 2 would have been better.",
+      "expert": "VOS L18: D. Cost 7.5s. Best alt: softs for stint 2. Call then: BOX IN 5."
+     },
+     "tags": [
+      "Costly"
+     ],
+     "team": "Tempest"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "tyre:2:S",
+      "description": "softs for stint 2",
+      "positions": 0,
+      "time_gain": 7.87
+     },
+     "call_at_time": {
+      "action": "BOX IN 4",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 0,
+     "cost_s": 7.87,
+     "decision": "Pitted on lap 19 for hards",
+     "driver": "ELL",
+     "grade": "D",
+     "kind": "pit",
+     "lap": 19,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 19 for hards probably cost Ellery about 8s. Softs for stint 2 would have been better.",
+      "expert": "ELL L19: D. Cost 7.9s. Best alt: softs for stint 2. Call then: BOX IN 4."
+     },
+     "tags": [
+      "Costly"
+     ],
+     "team": "Tempest"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:39>42",
+      "description": "pitting on lap 42 instead of 39",
+      "positions": 0,
+      "time_gain": 0.94
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "medium"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 0,
+     "cost_s": 0.94,
+     "decision": "Pitted on lap 39 for softs",
+     "driver": "ELL",
+     "grade": "A",
+     "kind": "pit",
+     "lap": 39,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 39 for softs looks like a good call for Ellery: the best alternative gains under 1.5s.",
+      "expert": "ELL L39: A. Cost 0.9s. Best alt: pitting on lap 42 instead of 39. Call then: BOX IN 5."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Tempest"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:39>40",
+      "description": "pitting on lap 40 instead of 39",
+      "positions": 0,
+      "time_gain": 0.45
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "medium"
+     },
+     "confidence": "medium",
+     "confidence_share": 0.7,
+     "cost_positions": 0,
+     "cost_s": 0.45,
+     "decision": "Pitted on lap 39 for softs",
+     "driver": "VOS",
+     "grade": "A+",
+     "kind": "pit",
+     "lap": 39,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 39 for softs looks like a good call for Vos: the best alternative gains under 1.5s.",
+      "expert": "VOS L39: A+. Cost 0.5s. Best alt: pitting on lap 40 instead of 39. Call then: BOX IN 5."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Tempest"
+    }
+   ]
+  },
+  {
+   "cost_s": 17.56,
+   "decisions": 4,
+   "grade": "C",
+   "team": "Cobalt",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "tyre:2:S",
+      "description": "softs for stint 2",
+      "positions": 3,
+      "time_gain": 7.51
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 3,
+     "cost_s": 7.51,
+     "decision": "Pitted on lap 18 for hards",
+     "driver": "FOX",
+     "grade": "D",
+     "kind": "pit",
+     "lap": 18,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 18 for hards probably cost Fox about 8s and 3 places. Softs for stint 2 would have been better.",
+      "expert": "FOX L18: D. Cost 7.5s, 3 pos. Best alt: softs for stint 2. Call then: BOX IN 5."
+     },
+     "tags": [
+      "Costly"
+     ],
+     "team": "Cobalt"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "tyre:2:S",
+      "description": "softs for stint 2",
+      "positions": 2,
+      "time_gain": 8.13
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 2,
+     "cost_s": 8.13,
+     "decision": "Pitted on lap 18 for hards",
+     "driver": "TAN",
+     "grade": "D",
+     "kind": "pit",
+     "lap": 18,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 18 for hards probably cost Tanabe about 8s and 2 places. Softs for stint 2 would have been better.",
+      "expert": "TAN L18: D. Cost 8.1s, 2 pos. Best alt: softs for stint 2. Call then: BOX IN 5."
+     },
+     "tags": [
+      "Costly"
+     ],
+     "team": "Cobalt"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:37>39",
+      "description": "pitting on lap 39 instead of 37",
+      "positions": 0,
+      "time_gain": 1.45
+     },
+     "call_at_time": {
+      "action": "BOX IN 3",
+      "confidence": "low"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 0,
+     "cost_s": 1.45,
+     "decision": "Pitted on lap 37 for softs",
+     "driver": "TAN",
+     "grade": "A",
+     "kind": "pit",
+     "lap": 37,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 37 for softs looks like a good call for Tanabe: the best alternative gains under 1.5s.",
+      "expert": "TAN L37: A. Cost 1.4s. Best alt: pitting on lap 39 instead of 37. Call then: BOX IN 3."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Cobalt"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:39>44",
+      "description": "pitting on lap 44 instead of 39",
+      "positions": 0,
+      "time_gain": 0.47
+     },
+     "call_at_time": {
+      "action": "BOX IN 5",
+      "confidence": "medium"
+     },
+     "confidence": "medium",
+     "confidence_share": 0.83,
+     "cost_positions": 0,
+     "cost_s": 0.47,
+     "decision": "Pitted on lap 39 for softs",
+     "driver": "FOX",
+     "grade": "A+",
+     "kind": "pit",
+     "lap": 39,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 39 for softs looks like a good call for Fox: the best alternative gains under 1.5s.",
+      "expert": "FOX L39: A+. Cost 0.5s. Best alt: pitting on lap 44 instead of 39. Call then: BOX IN 5."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Cobalt"
+    }
+   ]
+  },
+  {
+   "cost_s": 19.72,
+   "decisions": 4,
+   "grade": "C",
+   "team": "Vortex GP",
+   "verdicts": [
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:12>16",
+      "description": "pitting on lap 16 instead of 12",
+      "positions": 1,
+      "time_gain": 5.81
+     },
+     "call_at_time": {
+      "action": "BOX IN 8",
+      "confidence": "high"
+     },
+     "confidence": "low",
+     "confidence_share": 0.5,
+     "cost_positions": 1,
+     "cost_s": 5.81,
+     "decision": "Pitted on lap 12 for mediums",
+     "driver": "BRA",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 12,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 12 for mediums probably cost Brandt about 6s and 1 place. Pitting on lap 16 instead of 12 would have been better.",
+      "expert": "BRA L12: C. Cost 5.8s, 1 pos. Best alt: pitting on lap 16 instead of 12. Call then: BOX IN 8."
+     },
+     "tags": [],
+     "team": "Vortex GP"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "tyre:2:S",
+      "description": "softs for stint 2",
+      "positions": 1,
+      "time_gain": 5.29
+     },
+     "call_at_time": {
+      "action": "BOX IN 4",
+      "confidence": "high"
+     },
+     "confidence": "high",
+     "confidence_share": 1.0,
+     "cost_positions": 1,
+     "cost_s": 5.29,
+     "decision": "Pitted on lap 19 for hards",
+     "driver": "OKO",
+     "grade": "C",
+     "kind": "pit",
+     "lap": 19,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 19 for hards probably cost Okoye about 5s and 1 place. Softs for stint 2 would have been better.",
+      "expert": "OKO L19: C. Cost 5.3s, 1 pos. Best alt: softs for stint 2. Call then: BOX IN 4."
+     },
+     "tags": [],
+     "team": "Vortex GP"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:33>38",
+      "description": "pitting on lap 38 instead of 33",
+      "positions": 1,
+      "time_gain": 8.49
+     },
+     "call_at_time": {
+      "action": "BOX IN 3",
+      "confidence": "medium"
+     },
+     "confidence": "high",
+     "confidence_share": 0.97,
+     "cost_positions": 1,
+     "cost_s": 8.49,
+     "decision": "Pitted on lap 33 for softs",
+     "driver": "BRA",
+     "grade": "D",
+     "kind": "pit",
+     "lap": 33,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 33 for softs probably cost Brandt about 8s and 1 place. Pitting on lap 38 instead of 33 would have been better.",
+      "expert": "BRA L33: D. Cost 8.5s, 1 pos. Best alt: pitting on lap 38 instead of 33. Call then: BOX IN 3."
+     },
+     "tags": [
+      "Costly"
+     ],
+     "team": "Vortex GP"
+    },
+    {
+     "agreed_with_call": false,
+     "best_alternative": {
+      "change": "move:41>42",
+      "description": "pitting on lap 42 instead of 41",
+      "positions": 0,
+      "time_gain": 0.13
+     },
+     "call_at_time": {
+      "action": "BOX IN 2",
+      "confidence": "low"
+     },
+     "confidence": "medium",
+     "confidence_share": 0.67,
+     "cost_positions": 0,
+     "cost_s": 0.13,
+     "decision": "Pitted on lap 41 for softs",
+     "driver": "OKO",
+     "grade": "A+",
+     "kind": "pit",
+     "lap": 41,
+     "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+     "radio": {
+      "beginner": "Pitted on lap 41 for softs looks like a good call for Okoye: the best alternative gains under 1.5s.",
+      "expert": "OKO L41: A+. Cost 0.1s. Best alt: pitting on lap 42 instead of 41. Call then: BOX IN 2."
+     },
+     "tags": [
+      "Gamble paid off"
+     ],
+     "team": "Vortex GP"
+    }
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:12>16",
+    "description": "pitting on lap 16 instead of 12",
+    "positions": 1,
+    "time_gain": 5.81
+   },
+   "call_at_time": {
+    "action": "BOX IN 8",
+    "confidence": "high"
+   },
+   "confidence": "low",
+   "confidence_share": 0.5,
+   "cost_positions": 1,
+   "cost_s": 5.81,
+   "decision": "Pitted on lap 12 for mediums",
+   "driver": "BRA",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 12,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 12 for mediums probably cost Brandt about 6s and 1 place. Pitting on lap 16 instead of 12 would have been better.",
+    "expert": "BRA L12: C. Cost 5.8s, 1 pos. Best alt: pitting on lap 16 instead of 12. Call then: BOX IN 8."
+   },
+   "tags": [],
+   "team": "Vortex GP"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:13>11",
+    "description": "pitting on lap 11 instead of 13",
+    "positions": 0,
+    "time_gain": -0.0
+   },
+   "call_at_time": {
+    "action": "BOX IN 6",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 0.97,
+   "cost_positions": 0,
+   "cost_s": 0.0,
+   "decision": "Pitted on lap 13 for mediums",
+   "driver": "ASH",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 13,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 13 for mediums looks like a good call for Ashford: the best alternative gains under 1.5s.",
+    "expert": "ASH L13: A+. Cost 0.0s. Call then: BOX IN 6."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Meridian"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:13>15",
+    "description": "pitting on lap 15 instead of 13",
+    "positions": 0,
+    "time_gain": 1.31
+   },
+   "call_at_time": {
+    "action": "BOX IN 6",
+    "confidence": "high"
+   },
+   "confidence": "low",
+   "confidence_share": 0.63,
+   "cost_positions": 0,
+   "cost_s": 1.31,
+   "decision": "Pitted on lap 13 for mediums",
+   "driver": "COR",
+   "grade": "A",
+   "kind": "pit",
+   "lap": 13,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 13 for mediums looks like a good call for Cortez: the best alternative gains under 1.5s.",
+    "expert": "COR L13: A. Cost 1.3s. Best alt: pitting on lap 15 instead of 13. Call then: BOX IN 6."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Ironbark"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:14>16",
+    "description": "pitting on lap 16 instead of 14",
+    "positions": 0,
+    "time_gain": 0.57
+   },
+   "call_at_time": {
+    "action": "BOX IN 6",
+    "confidence": "high"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.67,
+   "cost_positions": 0,
+   "cost_s": 0.57,
+   "decision": "Pitted on lap 14 for mediums",
+   "driver": "QUI",
+   "grade": "A",
+   "kind": "pit",
+   "lap": 14,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 14 for mediums looks like a good call for Quintero: the best alternative gains under 1.5s.",
+    "expert": "QUI L14: A. Cost 0.6s. Best alt: pitting on lap 16 instead of 14. Call then: BOX IN 6."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Halcyon"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:S",
+    "description": "softs for stint 2",
+    "positions": 3,
+    "time_gain": 7.51
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 3,
+   "cost_s": 7.51,
+   "decision": "Pitted on lap 18 for hards",
+   "driver": "FOX",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 18,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 18 for hards probably cost Fox about 8s and 3 places. Softs for stint 2 would have been better.",
+    "expert": "FOX L18: D. Cost 7.5s, 3 pos. Best alt: softs for stint 2. Call then: BOX IN 5."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Cobalt"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:M",
+    "description": "mediums for stint 2",
+    "positions": 1,
+    "time_gain": 4.41
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 1,
+   "cost_s": 4.41,
+   "decision": "Pitted on lap 18 for hards",
+   "driver": "REY",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 18,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 18 for hards probably cost Reyes about 4s and 1 place. Mediums for stint 2 would have been better.",
+    "expert": "REY L18: C. Cost 4.4s, 1 pos. Best alt: mediums for stint 2. Call then: BOX IN 5."
+   },
+   "tags": [],
+   "team": "Solaris"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:S",
+    "description": "softs for stint 2",
+    "positions": 2,
+    "time_gain": 8.13
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 2,
+   "cost_s": 8.13,
+   "decision": "Pitted on lap 18 for hards",
+   "driver": "TAN",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 18,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 18 for hards probably cost Tanabe about 8s and 2 places. Softs for stint 2 would have been better.",
+    "expert": "TAN L18: D. Cost 8.1s, 2 pos. Best alt: softs for stint 2. Call then: BOX IN 5."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Cobalt"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:S",
+    "description": "softs for stint 2",
+    "positions": 0,
+    "time_gain": 7.51
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 0,
+   "cost_s": 7.51,
+   "decision": "Pitted on lap 18 for hards",
+   "driver": "VOS",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 18,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 18 for hards probably cost Vos about 8s. Softs for stint 2 would have been better.",
+    "expert": "VOS L18: D. Cost 7.5s. Best alt: softs for stint 2. Call then: BOX IN 5."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Tempest"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:S",
+    "description": "softs for stint 2",
+    "positions": 0,
+    "time_gain": 7.87
+   },
+   "call_at_time": {
+    "action": "BOX IN 4",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 0,
+   "cost_s": 7.87,
+   "decision": "Pitted on lap 19 for hards",
+   "driver": "ELL",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 19,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 19 for hards probably cost Ellery about 8s. Softs for stint 2 would have been better.",
+    "expert": "ELL L19: D. Cost 7.9s. Best alt: softs for stint 2. Call then: BOX IN 4."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Tempest"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:S",
+    "description": "softs for stint 2",
+    "positions": 1,
+    "time_gain": 5.29
+   },
+   "call_at_time": {
+    "action": "BOX IN 4",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 1,
+   "cost_s": 5.29,
+   "decision": "Pitted on lap 19 for hards",
+   "driver": "OKO",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 19,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 19 for hards probably cost Okoye about 5s and 1 place. Softs for stint 2 would have been better.",
+    "expert": "OKO L19: C. Cost 5.3s, 1 pos. Best alt: softs for stint 2. Call then: BOX IN 4."
+   },
+   "tags": [],
+   "team": "Vortex GP"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:21>23",
+    "description": "pitting on lap 23 instead of 21",
+    "positions": 0,
+    "time_gain": 1.51
+   },
+   "call_at_time": {
+    "action": "BOX IN 3",
+    "confidence": "low"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.83,
+   "cost_positions": 0,
+   "cost_s": 1.51,
+   "decision": "Pitted on lap 21 for hards",
+   "driver": "ROS",
+   "grade": "B",
+   "kind": "pit",
+   "lap": 21,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 21 for hards probably cost Rossi about 2s. Pitting on lap 23 instead of 21 would have been better.",
+    "expert": "ROS L21: B. Cost 1.5s. Best alt: pitting on lap 23 instead of 21. Call then: BOX IN 3."
+   },
+   "tags": [],
+   "team": "Apex Racing"
+  },
+  {
+   "agreed_with_call": true,
+   "best_alternative": {
+    "change": "move:22>27",
+    "description": "pitting on lap 27 instead of 22",
+    "positions": 0,
+    "time_gain": 2.11
+   },
+   "call_at_time": {
+    "action": "BOX",
+    "confidence": "low"
+   },
+   "confidence": "high",
+   "confidence_share": 0.87,
+   "cost_positions": 0,
+   "cost_s": 2.11,
+   "decision": "Pitted on lap 22 for hards",
+   "driver": "SVE",
+   "grade": "B",
+   "kind": "pit",
+   "lap": 22,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 22 for hards probably cost Svensson about 2s. Pitting on lap 27 instead of 22 would have been better.",
+    "expert": "SVE L22: B. Cost 2.1s. Best alt: pitting on lap 27 instead of 22. Call then: BOX."
+   },
+   "tags": [],
+   "team": "Nordlys"
+  },
+  {
+   "agreed_with_call": true,
+   "best_alternative": {
+    "change": "move:23>27",
+    "description": "pitting on lap 27 instead of 23",
+    "positions": 0,
+    "time_gain": 4.25
+   },
+   "call_at_time": {
+    "action": "BOX",
+    "confidence": "low"
+   },
+   "confidence": "high",
+   "confidence_share": 0.93,
+   "cost_positions": 0,
+   "cost_s": 4.25,
+   "decision": "Pitted on lap 23 for hards",
+   "driver": "NOV",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 23,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 23 for hards probably cost Novak about 4s. Pitting on lap 27 instead of 23 would have been better.",
+    "expert": "NOV L23: C. Cost 4.2s. Best alt: pitting on lap 27 instead of 23. Call then: BOX."
+   },
+   "tags": [],
+   "team": "Kestrel"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:24>23",
+    "description": "pitting on lap 23 instead of 24",
+    "positions": 0,
+    "time_gain": -0.0
+   },
+   "call_at_time": {
+    "action": "BOX IN 4",
+    "confidence": "medium"
+   },
+   "confidence": "high",
+   "confidence_share": 0.93,
+   "cost_positions": 0,
+   "cost_s": 0.0,
+   "decision": "Pitted on lap 24 for hards",
+   "driver": "KAI",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 24,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 24 for hards looks like a good call for Nakamura: the best alternative gains under 1.5s.",
+    "expert": "KAI L24: A+. Cost 0.0s. Call then: BOX IN 4."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Apex Racing"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:25>27",
+    "description": "pitting on lap 27 instead of 25",
+    "positions": 0,
+    "time_gain": 2.77
+   },
+   "call_at_time": {
+    "action": "BOX IN 3",
+    "confidence": "medium"
+   },
+   "confidence": "low",
+   "confidence_share": 0.63,
+   "cost_positions": 0,
+   "cost_s": 2.77,
+   "decision": "Pitted on lap 25 for hards",
+   "driver": "DAL",
+   "grade": "B",
+   "kind": "pit",
+   "lap": 25,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 25 for hards probably cost Dalla about 3s. Pitting on lap 27 instead of 25 would have been better.",
+    "expert": "DAL L25: B. Cost 2.8s. Best alt: pitting on lap 27 instead of 25. Call then: BOX IN 3."
+   },
+   "tags": [],
+   "team": "Solaris"
+  },
+  {
+   "agreed_with_call": true,
+   "best_alternative": {
+    "change": "move:26>28",
+    "description": "pitting on lap 28 instead of 26",
+    "positions": 1,
+    "time_gain": 1.8
+   },
+   "call_at_time": {
+    "action": "BOX IN 1",
+    "confidence": "low"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.83,
+   "cost_positions": 1,
+   "cost_s": 1.8,
+   "decision": "Pitted on lap 26 for hards",
+   "driver": "PAR",
+   "grade": "B",
+   "kind": "pit",
+   "lap": 26,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 26 for hards probably cost Parvez about 2s and 1 place. Pitting on lap 28 instead of 26 would have been better.",
+    "expert": "PAR L26: B. Cost 1.8s, 1 pos. Best alt: pitting on lap 28 instead of 26. Call then: BOX IN 1."
+   },
+   "tags": [],
+   "team": "Halcyon"
+  },
+  {
+   "agreed_with_call": true,
+   "best_alternative": {
+    "change": "move:27>24",
+    "description": "pitting on lap 24 instead of 27",
+    "positions": 0,
+    "time_gain": -0.0
+   },
+   "call_at_time": {
+    "action": "BOX",
+    "confidence": "low"
+   },
+   "confidence": "high",
+   "confidence_share": 0.87,
+   "cost_positions": 0,
+   "cost_s": 0.0,
+   "decision": "Pitted on lap 27 for hards",
+   "driver": "MOR",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 27,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 27 for hards looks like a good call for Morel: the best alternative gains under 1.5s.",
+    "expert": "MOR L27: A+. Cost 0.0s. Call then: BOX."
+   },
+   "tags": [
+    "Textbook"
+   ],
+   "team": "Nordlys"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:32>34",
+    "description": "pitting on lap 34 instead of 32",
+    "positions": 1,
+    "time_gain": 3.22
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 0.9,
+   "cost_positions": 1,
+   "cost_s": 3.22,
+   "decision": "Pitted on lap 32 for softs",
+   "driver": "COR",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 32,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 32 for softs probably cost Cortez about 3s and 1 place. Pitting on lap 34 instead of 32 would have been better.",
+    "expert": "COR L32: C. Cost 3.2s, 1 pos. Best alt: pitting on lap 34 instead of 32. Call then: BOX IN 5."
+   },
+   "tags": [],
+   "team": "Ironbark"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:32>35",
+    "description": "pitting on lap 35 instead of 32",
+    "positions": 0,
+    "time_gain": 3.52
+   },
+   "call_at_time": {
+    "action": "BOX IN 2",
+    "confidence": "low"
+   },
+   "confidence": "low",
+   "confidence_share": 0.6,
+   "cost_positions": 0,
+   "cost_s": 3.52,
+   "decision": "Pitted on lap 32 for mediums",
+   "driver": "LIN",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 32,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 32 for mediums probably cost Lin about 4s. Pitting on lap 35 instead of 32 would have been better.",
+    "expert": "LIN L32: C. Cost 3.5s. Best alt: pitting on lap 35 instead of 32. Call then: BOX IN 2."
+   },
+   "tags": [],
+   "team": "Meridian"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:33>38",
+    "description": "pitting on lap 38 instead of 33",
+    "positions": 1,
+    "time_gain": 8.49
+   },
+   "call_at_time": {
+    "action": "BOX IN 3",
+    "confidence": "medium"
+   },
+   "confidence": "high",
+   "confidence_share": 0.97,
+   "cost_positions": 1,
+   "cost_s": 8.49,
+   "decision": "Pitted on lap 33 for softs",
+   "driver": "BRA",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 33,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 33 for softs probably cost Brandt about 8s and 1 place. Pitting on lap 38 instead of 33 would have been better.",
+    "expert": "BRA L33: D. Cost 8.5s, 1 pos. Best alt: pitting on lap 38 instead of 33. Call then: BOX IN 3."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Vortex GP"
+  },
+  {
+   "agreed_with_call": true,
+   "best_alternative": {
+    "change": "move:33>38",
+    "description": "pitting on lap 38 instead of 33",
+    "positions": 2,
+    "time_gain": 5.57
+   },
+   "call_at_time": {
+    "action": "BOX IN 1",
+    "confidence": "low"
+   },
+   "confidence": "low",
+   "confidence_share": 0.53,
+   "cost_positions": 2,
+   "cost_s": 5.57,
+   "decision": "Pitted on lap 33 for mediums",
+   "driver": "HAL",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 33,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 33 for mediums probably cost Hallorann about 6s and 2 places. Pitting on lap 38 instead of 33 would have been better.",
+    "expert": "HAL L33: C. Cost 5.6s, 2 pos. Best alt: pitting on lap 38 instead of 33. Call then: BOX IN 1."
+   },
+   "tags": [],
+   "team": "Kestrel"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:3:M",
+    "description": "mediums for stint 3",
+    "positions": 2,
+    "time_gain": 2.84
+   },
+   "call_at_time": {
+    "action": "BOX IN 2",
+    "confidence": "low"
+   },
+   "confidence": "low",
+   "confidence_share": 0.3,
+   "cost_positions": 2,
+   "cost_s": 2.84,
+   "decision": "Pitted on lap 35 for softs",
+   "driver": "ASH",
+   "grade": "B",
+   "kind": "pit",
+   "lap": 35,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 35 for softs probably cost Ashford about 3s and 2 places. Mediums for stint 3 would have been better.",
+    "expert": "ASH L35: B. Cost 2.8s, 2 pos. Best alt: mediums for stint 3. Call then: BOX IN 2."
+   },
+   "tags": [],
+   "team": "Meridian"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:35>40",
+    "description": "pitting on lap 40 instead of 35",
+    "positions": 1,
+    "time_gain": 2.76
+   },
+   "call_at_time": {
+    "action": "BOX IN 6",
+    "confidence": "medium"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 1,
+   "cost_s": 2.76,
+   "decision": "Pitted on lap 35 for softs",
+   "driver": "QUI",
+   "grade": "B",
+   "kind": "pit",
+   "lap": 35,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 35 for softs probably cost Quintero about 3s and 1 place. Pitting on lap 40 instead of 35 would have been better.",
+    "expert": "QUI L35: B. Cost 2.8s, 1 pos. Best alt: pitting on lap 40 instead of 35. Call then: BOX IN 6."
+   },
+   "tags": [],
+   "team": "Halcyon"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:37>39",
+    "description": "pitting on lap 39 instead of 37",
+    "positions": 0,
+    "time_gain": 1.45
+   },
+   "call_at_time": {
+    "action": "BOX IN 3",
+    "confidence": "low"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 0,
+   "cost_s": 1.45,
+   "decision": "Pitted on lap 37 for softs",
+   "driver": "TAN",
+   "grade": "A",
+   "kind": "pit",
+   "lap": 37,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 37 for softs looks like a good call for Tanabe: the best alternative gains under 1.5s.",
+    "expert": "TAN L37: A. Cost 1.4s. Best alt: pitting on lap 39 instead of 37. Call then: BOX IN 3."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Cobalt"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:39>42",
+    "description": "pitting on lap 42 instead of 39",
+    "positions": 0,
+    "time_gain": 0.94
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "medium"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 0,
+   "cost_s": 0.94,
+   "decision": "Pitted on lap 39 for softs",
+   "driver": "ELL",
+   "grade": "A",
+   "kind": "pit",
+   "lap": 39,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 39 for softs looks like a good call for Ellery: the best alternative gains under 1.5s.",
+    "expert": "ELL L39: A. Cost 0.9s. Best alt: pitting on lap 42 instead of 39. Call then: BOX IN 5."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Tempest"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:39>44",
+    "description": "pitting on lap 44 instead of 39",
+    "positions": 0,
+    "time_gain": 0.47
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "medium"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.83,
+   "cost_positions": 0,
+   "cost_s": 0.47,
+   "decision": "Pitted on lap 39 for softs",
+   "driver": "FOX",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 39,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 39 for softs looks like a good call for Fox: the best alternative gains under 1.5s.",
+    "expert": "FOX L39: A+. Cost 0.5s. Best alt: pitting on lap 44 instead of 39. Call then: BOX IN 5."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Cobalt"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:39>42",
+    "description": "pitting on lap 42 instead of 39",
+    "positions": 2,
+    "time_gain": 5.93
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "medium"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.83,
+   "cost_positions": 2,
+   "cost_s": 5.93,
+   "decision": "Pitted on lap 39 for softs",
+   "driver": "REY",
+   "grade": "C",
+   "kind": "pit",
+   "lap": 39,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 39 for softs probably cost Reyes about 6s and 2 places. Pitting on lap 42 instead of 39 would have been better.",
+    "expert": "REY L39: C. Cost 5.9s, 2 pos. Best alt: pitting on lap 42 instead of 39. Call then: BOX IN 5."
+   },
+   "tags": [],
+   "team": "Solaris"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:39>40",
+    "description": "pitting on lap 40 instead of 39",
+    "positions": 0,
+    "time_gain": 0.45
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "medium"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.7,
+   "cost_positions": 0,
+   "cost_s": 0.45,
+   "decision": "Pitted on lap 39 for softs",
+   "driver": "VOS",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 39,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 39 for softs looks like a good call for Vos: the best alternative gains under 1.5s.",
+    "expert": "VOS L39: A+. Cost 0.5s. Best alt: pitting on lap 40 instead of 39. Call then: BOX IN 5."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Tempest"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:41>42",
+    "description": "pitting on lap 42 instead of 41",
+    "positions": 0,
+    "time_gain": 0.13
+   },
+   "call_at_time": {
+    "action": "BOX IN 2",
+    "confidence": "low"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.67,
+   "cost_positions": 0,
+   "cost_s": 0.13,
+   "decision": "Pitted on lap 41 for softs",
+   "driver": "OKO",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 41,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 41 for softs looks like a good call for Okoye: the best alternative gains under 1.5s.",
+    "expert": "OKO L41: A+. Cost 0.1s. Best alt: pitting on lap 42 instead of 41. Call then: BOX IN 2."
+   },
+   "tags": [
+    "Gamble paid off"
+   ],
+   "team": "Vortex GP"
+  }
+ ],
+ "worst": [
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "move:33>38",
+    "description": "pitting on lap 38 instead of 33",
+    "positions": 1,
+    "time_gain": 8.49
+   },
+   "call_at_time": {
+    "action": "BOX IN 3",
+    "confidence": "medium"
+   },
+   "confidence": "high",
+   "confidence_share": 0.97,
+   "cost_positions": 1,
+   "cost_s": 8.49,
+   "decision": "Pitted on lap 33 for softs",
+   "driver": "BRA",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 33,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 33 for softs probably cost Brandt about 8s and 1 place. Pitting on lap 38 instead of 33 would have been better.",
+    "expert": "BRA L33: D. Cost 8.5s, 1 pos. Best alt: pitting on lap 38 instead of 33. Call then: BOX IN 3."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Vortex GP"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:S",
+    "description": "softs for stint 2",
+    "positions": 2,
+    "time_gain": 8.13
+   },
+   "call_at_time": {
+    "action": "BOX IN 5",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 2,
+   "cost_s": 8.13,
+   "decision": "Pitted on lap 18 for hards",
+   "driver": "TAN",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 18,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 18 for hards probably cost Tanabe about 8s and 2 places. Softs for stint 2 would have been better.",
+    "expert": "TAN L18: D. Cost 8.1s, 2 pos. Best alt: softs for stint 2. Call then: BOX IN 5."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Cobalt"
+  },
+  {
+   "agreed_with_call": false,
+   "best_alternative": {
+    "change": "tyre:2:S",
+    "description": "softs for stint 2",
+    "positions": 0,
+    "time_gain": 7.87
+   },
+   "call_at_time": {
+    "action": "BOX IN 4",
+    "confidence": "high"
+   },
+   "confidence": "high",
+   "confidence_share": 1.0,
+   "cost_positions": 0,
+   "cost_s": 7.87,
+   "decision": "Pitted on lap 19 for hards",
+   "driver": "ELL",
+   "grade": "D",
+   "kind": "pit",
+   "lap": 19,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 19 for hards probably cost Ellery about 8s. Softs for stint 2 would have been better.",
+    "expert": "ELL L19: D. Cost 7.9s. Best alt: softs for stint 2. Call then: BOX IN 4."
+   },
+   "tags": [
+    "Costly"
+   ],
+   "team": "Tempest"
+  }
+ ],
+ "year": 0
+}

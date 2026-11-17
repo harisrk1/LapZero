@@ -422,3 +422,31 @@ better.
   Differences *within* a run are still informative.
 - *What's a prior?* What you believe before seeing this race's data; it stops thin
   data from producing wild numbers.
+
+---
+
+## Phase 10: Pipeline (`pipeline.py`)
+
+**What:** `python -m lapzero.pipeline --year Y --round R` computes everything for a
+race and writes static JSON files (`race`, `strategies`, `verdicts`,
+`whatif_presets`, `accuracy`) plus a season file. `--demo` publishes the whole demo
+season. Those files are committed as the sample, so the app loads instantly.
+
+**Key ideas**
+- **Precompute, then serve:** heavy work (verdicts take ~8 s per race) runs once
+  after a race, not every time someone opens the page. The website just reads JSON.
+- **Determinism:** publishing twice gives *byte-identical* files. Keys are sorted,
+  floats rounded to 4 decimals, NaN becomes null, and every random number has a
+  fixed seed. **Bug found:** verdict confidence was seeded with Python's `hash()`,
+  which is randomised per process for security. Switching to CRC32 (a stable
+  checksum) fixed it. Determinism matters because it makes changes reviewable
+  (a git diff shows only what really changed) and results reproducible.
+
+**Check result:** 3 demo races published in ~37 s; a second run produced identical
+SHA-256 hashes for every file.
+
+**Interview questions**
+- *Why not compute everything on request?* Verdicts take seconds per race; a page
+  must load in under 2. Precompute once, serve many times.
+- *Why does determinism matter?* Reproducibility and clean diffs. If output changed
+  every run, you couldn't tell a real change from noise.

@@ -1,0 +1,931 @@
+[
+ {
+  "change": "move:16>19",
+  "description": "pitting on lap 19 instead of 16 under the safety car",
+  "driver": "SVE",
+  "position": {
+   "baseline": 10,
+   "gained": 9,
+   "real": 8,
+   "whatif": 1
+  },
+  "result": {
+   "changes": [
+    {
+     "driver": "SVE",
+     "from": 16,
+     "to": 19,
+     "type": "move"
+    }
+   ],
+   "driver": "SVE",
+   "gap_chart": {
+    "delta": [
+     0.0,
+     -5.377,
+     -19.956,
+     -20.034,
+     -21.347,
+     -18.205,
+     -18.353,
+     -18.506,
+     -18.661,
+     -18.821,
+     -18.984,
+     -19.151,
+     -19.322,
+     -19.496,
+     -19.674,
+     -19.856,
+     -20.041,
+     -20.23,
+     -20.423,
+     -20.619,
+     -20.819,
+     -21.023,
+     -21.231,
+     -21.442,
+     -22.209,
+     -23.08,
+     -24.011,
+     -25.003,
+     -26.059,
+     -26.292,
+     -26.529,
+     -26.77,
+     -27.014,
+     -27.262,
+     -27.514,
+     -27.769,
+     -28.028,
+     -28.291
+    ],
+    "laps": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
+    ]
+   },
+   "order": [
+    {
+     "baseline": 10,
+     "change": 9,
+     "driver": "SVE",
+     "whatif": 1
+    },
+    {
+     "baseline": 1,
+     "change": -1,
+     "driver": "ROS",
+     "whatif": 2
+    },
+    {
+     "baseline": 2,
+     "change": -1,
+     "driver": "KAI",
+     "whatif": 3
+    },
+    {
+     "baseline": 3,
+     "change": -1,
+     "driver": "REY",
+     "whatif": 4
+    },
+    {
+     "baseline": 4,
+     "change": -1,
+     "driver": "NOV",
+     "whatif": 5
+    },
+    {
+     "baseline": 5,
+     "change": -1,
+     "driver": "OKO",
+     "whatif": 6
+    },
+    {
+     "baseline": 6,
+     "change": -1,
+     "driver": "DAL",
+     "whatif": 7
+    },
+    {
+     "baseline": 7,
+     "change": -1,
+     "driver": "BRA",
+     "whatif": 8
+    },
+    {
+     "baseline": 8,
+     "change": -1,
+     "driver": "MOR",
+     "whatif": 9
+    },
+    {
+     "baseline": 9,
+     "change": -1,
+     "driver": "HAL",
+     "whatif": 10
+    },
+    {
+     "baseline": 11,
+     "change": 0,
+     "driver": "LIN",
+     "whatif": 11
+    },
+    {
+     "baseline": 12,
+     "change": 0,
+     "driver": "WEB",
+     "whatif": 12
+    },
+    {
+     "baseline": 13,
+     "change": 0,
+     "driver": "ASH",
+     "whatif": 13
+    },
+    {
+     "baseline": 14,
+     "change": 0,
+     "driver": "FOX",
+     "whatif": 14
+    },
+    {
+     "baseline": 15,
+     "change": 0,
+     "driver": "QUI",
+     "whatif": 15
+    },
+    {
+     "baseline": 16,
+     "change": 0,
+     "driver": "VOS",
+     "whatif": 16
+    },
+    {
+     "baseline": 17,
+     "change": 0,
+     "driver": "ELL",
+     "whatif": 17
+    },
+    {
+     "baseline": 18,
+     "change": 0,
+     "driver": "PAR",
+     "whatif": 18
+    },
+    {
+     "baseline": 19,
+     "change": 0,
+     "driver": "COR",
+     "whatif": 19
+    },
+    {
+     "baseline": 20,
+     "change": 0,
+     "driver": "TAN",
+     "whatif": 20
+    }
+   ],
+   "plan_real": {
+    "compounds": [
+     "SOFT",
+     "HARD"
+    ],
+    "label": "S-H",
+    "stops": [
+     16
+    ]
+   },
+   "plan_whatif": {
+    "compounds": [
+     "SOFT",
+     "HARD"
+    ],
+    "label": "S-H",
+    "stops": [
+     19
+    ]
+   },
+   "position": {
+    "baseline": 10,
+    "gained": 9,
+    "real": 8,
+    "whatif": 1
+   },
+   "rival": {
+    "ahead_now": true,
+    "driver": "ROS",
+    "gap_chart": [
+     -4.432,
+     -5.408,
+     -6.523,
+     -4.202,
+     -3.781,
+     -5.92,
+     -5.257,
+     -4.57,
+     -3.861,
+     -3.128,
+     -2.371,
+     -1.591,
+     -0.788,
+     5.415,
+     20.231,
+     18.926,
+     17.634,
+     16.355,
+     15.091,
+     13.845,
+     12.618,
+     11.411,
+     10.228,
+     9.069,
+     7.935,
+     6.83,
+     5.755,
+     4.711,
+     3.701,
+     2.726,
+     1.788,
+     0.888,
+     0.029,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "start_lap": 15,
+   "summary": {
+    "beginner": "Pitting on lap 19 instead of 16 under the safety car would have moved Svensson up to P1 instead of P10, ahead of Rossi.",
+    "expert": "Pitting on lap 19 instead of 16 under the safety car would have jumped SVE ahead of ROS: P1 instead of P10."
+   },
+   "time_delta": -28.29,
+   "warnings": []
+  },
+  "summary": {
+   "beginner": "Pitting on lap 19 instead of 16 under the safety car would have moved Svensson up to P1 instead of P10, ahead of Rossi.",
+   "expert": "Pitting on lap 19 instead of 16 under the safety car would have jumped SVE ahead of ROS: P1 instead of P10."
+  },
+  "time_delta": -28.29
+ },
+ {
+  "change": "tyre:3:H",
+  "description": "hards for stint 3",
+  "driver": "COR",
+  "position": {
+   "baseline": 19,
+   "gained": 6,
+   "real": 19,
+   "whatif": 13
+  },
+  "result": {
+   "changes": [
+    {
+     "compound": "HARD",
+     "driver": "COR",
+     "stint": 3,
+     "type": "tyre"
+    }
+   ],
+   "driver": "COR",
+   "gap_chart": {
+    "delta": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.786,
+     1.508,
+     2.158,
+     2.732,
+     2.334,
+     1.974,
+     1.545,
+     1.755,
+     1.859,
+     1.851,
+     1.726,
+     1.479,
+     1.102,
+     0.591,
+     -0.06,
+     -0.858,
+     -1.807,
+     -2.915,
+     -4.185,
+     -5.625,
+     -7.24,
+     -9.036,
+     -10.858,
+     -12.7,
+     -14.734,
+     -16.964,
+     -19.396,
+     -22.037,
+     -24.892,
+     -27.967,
+     -31.267,
+     -34.799
+    ],
+    "laps": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
+    ]
+   },
+   "order": [
+    {
+     "baseline": 1,
+     "change": 0,
+     "driver": "ROS",
+     "whatif": 1
+    },
+    {
+     "baseline": 2,
+     "change": 0,
+     "driver": "KAI",
+     "whatif": 2
+    },
+    {
+     "baseline": 3,
+     "change": 0,
+     "driver": "REY",
+     "whatif": 3
+    },
+    {
+     "baseline": 4,
+     "change": 0,
+     "driver": "BRA",
+     "whatif": 4
+    },
+    {
+     "baseline": 5,
+     "change": 0,
+     "driver": "NOV",
+     "whatif": 5
+    },
+    {
+     "baseline": 6,
+     "change": 0,
+     "driver": "OKO",
+     "whatif": 6
+    },
+    {
+     "baseline": 7,
+     "change": 0,
+     "driver": "MOR",
+     "whatif": 7
+    },
+    {
+     "baseline": 8,
+     "change": 0,
+     "driver": "HAL",
+     "whatif": 8
+    },
+    {
+     "baseline": 9,
+     "change": 0,
+     "driver": "SVE",
+     "whatif": 9
+    },
+    {
+     "baseline": 10,
+     "change": 0,
+     "driver": "DAL",
+     "whatif": 10
+    },
+    {
+     "baseline": 11,
+     "change": 0,
+     "driver": "LIN",
+     "whatif": 11
+    },
+    {
+     "baseline": 12,
+     "change": 0,
+     "driver": "WEB",
+     "whatif": 12
+    },
+    {
+     "baseline": 19,
+     "change": 6,
+     "driver": "COR",
+     "whatif": 13
+    },
+    {
+     "baseline": 13,
+     "change": -1,
+     "driver": "ASH",
+     "whatif": 14
+    },
+    {
+     "baseline": 14,
+     "change": -1,
+     "driver": "FOX",
+     "whatif": 15
+    },
+    {
+     "baseline": 15,
+     "change": -1,
+     "driver": "QUI",
+     "whatif": 16
+    },
+    {
+     "baseline": 16,
+     "change": -1,
+     "driver": "VOS",
+     "whatif": 17
+    },
+    {
+     "baseline": 17,
+     "change": -1,
+     "driver": "ELL",
+     "whatif": 18
+    },
+    {
+     "baseline": 18,
+     "change": -1,
+     "driver": "PAR",
+     "whatif": 19
+    },
+    {
+     "baseline": 20,
+     "change": 0,
+     "driver": "TAN",
+     "whatif": 20
+    }
+   ],
+   "plan_real": {
+    "compounds": [
+     "SOFT",
+     "MEDIUM",
+     "SOFT"
+    ],
+    "label": "S-M-S",
+    "stops": [
+     10,
+     18
+    ]
+   },
+   "plan_whatif": {
+    "compounds": [
+     "SOFT",
+     "MEDIUM",
+     "HARD"
+    ],
+    "label": "S-M-H",
+    "stops": [
+     10,
+     18
+    ]
+   },
+   "position": {
+    "baseline": 19,
+    "gained": 6,
+    "real": 19,
+    "whatif": 13
+   },
+   "rival": {
+    "ahead_now": true,
+    "driver": "ASH",
+    "gap_chart": [
+     -10.411,
+     -11.793,
+     -11.175,
+     -10.182,
+     -9.143,
+     -8.082,
+     -6.999,
+     -5.894,
+     -4.766,
+     -3.617,
+     -2.445,
+     -1.251,
+     -0.036,
+     6.579,
+     21.641,
+     20.579,
+     19.525,
+     18.481,
+     17.449,
+     16.431,
+     15.427,
+     14.441,
+     13.474,
+     12.528,
+     11.604,
+     10.705,
+     9.67,
+     8.492,
+     7.336,
+     6.204,
+     5.098,
+     4.02,
+     2.971,
+     1.953,
+     0.969,
+     0.019
+    ]
+   },
+   "start_lap": 17,
+   "summary": {
+    "beginner": "Hards for stint 3 would have moved Cortez up to P13 instead of P19, ahead of Ashford.",
+    "expert": "Hards for stint 3 would have jumped COR ahead of ASH: P13 instead of P19."
+   },
+   "time_delta": -34.8,
+   "warnings": []
+  },
+  "summary": {
+   "beginner": "Hards for stint 3 would have moved Cortez up to P13 instead of P19, ahead of Ashford.",
+   "expert": "Hards for stint 3 would have jumped COR ahead of ASH: P13 instead of P19."
+  },
+  "time_delta": -34.8
+ },
+ {
+  "change": "move:15>18",
+  "description": "pitting on lap 18 instead of 15 under the safety car",
+  "driver": "DAL",
+  "position": {
+   "baseline": 10,
+   "gained": 6,
+   "real": 11,
+   "whatif": 4
+  },
+  "result": {
+   "changes": [
+    {
+     "driver": "DAL",
+     "from": 15,
+     "to": 18,
+     "type": "move"
+    }
+   ],
+   "driver": "DAL",
+   "gap_chart": {
+    "delta": [
+     0.0,
+     -5.377,
+     -20.55,
+     -19.943,
+     -19.539,
+     -16.032,
+     -19.099,
+     -19.252,
+     -19.666,
+     -20.274,
+     -20.889,
+     -21.511,
+     -22.14,
+     -22.777,
+     -23.421,
+     -24.073,
+     -24.732,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921,
+     -24.921
+    ],
+    "laps": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
+    ]
+   },
+   "order": [
+    {
+     "baseline": 1,
+     "change": 0,
+     "driver": "ROS",
+     "whatif": 1
+    },
+    {
+     "baseline": 2,
+     "change": 0,
+     "driver": "KAI",
+     "whatif": 2
+    },
+    {
+     "baseline": 3,
+     "change": 0,
+     "driver": "REY",
+     "whatif": 3
+    },
+    {
+     "baseline": 10,
+     "change": 6,
+     "driver": "DAL",
+     "whatif": 4
+    },
+    {
+     "baseline": 4,
+     "change": -1,
+     "driver": "BRA",
+     "whatif": 5
+    },
+    {
+     "baseline": 5,
+     "change": -1,
+     "driver": "NOV",
+     "whatif": 6
+    },
+    {
+     "baseline": 6,
+     "change": -1,
+     "driver": "OKO",
+     "whatif": 7
+    },
+    {
+     "baseline": 9,
+     "change": 1,
+     "driver": "MOR",
+     "whatif": 8
+    },
+    {
+     "baseline": 7,
+     "change": -2,
+     "driver": "HAL",
+     "whatif": 9
+    },
+    {
+     "baseline": 8,
+     "change": -2,
+     "driver": "SVE",
+     "whatif": 10
+    },
+    {
+     "baseline": 11,
+     "change": 0,
+     "driver": "LIN",
+     "whatif": 11
+    },
+    {
+     "baseline": 13,
+     "change": 1,
+     "driver": "WEB",
+     "whatif": 12
+    },
+    {
+     "baseline": 12,
+     "change": -1,
+     "driver": "ASH",
+     "whatif": 13
+    },
+    {
+     "baseline": 14,
+     "change": 0,
+     "driver": "PAR",
+     "whatif": 14
+    },
+    {
+     "baseline": 15,
+     "change": 0,
+     "driver": "FOX",
+     "whatif": 15
+    },
+    {
+     "baseline": 16,
+     "change": 0,
+     "driver": "QUI",
+     "whatif": 16
+    },
+    {
+     "baseline": 17,
+     "change": 0,
+     "driver": "VOS",
+     "whatif": 17
+    },
+    {
+     "baseline": 18,
+     "change": 0,
+     "driver": "ELL",
+     "whatif": 18
+    },
+    {
+     "baseline": 19,
+     "change": 0,
+     "driver": "COR",
+     "whatif": 19
+    },
+    {
+     "baseline": 20,
+     "change": 0,
+     "driver": "TAN",
+     "whatif": 20
+    }
+   ],
+   "plan_real": {
+    "compounds": [
+     "MEDIUM",
+     "HARD",
+     "SOFT"
+    ],
+    "label": "M-H-S",
+    "stops": [
+     15,
+     31
+    ]
+   },
+   "plan_whatif": {
+    "compounds": [
+     "MEDIUM",
+     "HARD",
+     "SOFT"
+    ],
+    "label": "M-H-S",
+    "stops": [
+     18,
+     31
+    ]
+   },
+   "position": {
+    "baseline": 10,
+    "gained": 6,
+    "real": 11,
+    "whatif": 4
+   },
+   "rival": {
+    "ahead_now": true,
+    "driver": "BRA",
+    "gap_chart": [
+     10.27,
+     8.782,
+     7.261,
+     5.647,
+     5.363,
+     7.255,
+     9.197,
+     8.97,
+     8.788,
+     8.654,
+     8.57,
+     8.536,
+     8.556,
+     8.631,
+     8.762,
+     8.951,
+     9.201,
+     9.513,
+     9.041,
+     8.569,
+     8.097,
+     7.625,
+     7.153,
+     6.681,
+     6.209,
+     5.737,
+     5.265,
+     4.793,
+     4.321,
+     3.849,
+     3.377,
+     2.905,
+     2.432,
+     1.96,
+     1.488,
+     1.016,
+     0.544,
+     0.3,
+     0.3
+    ]
+   },
+   "start_lap": 14,
+   "summary": {
+    "beginner": "Pitting on lap 18 instead of 15 under the safety car would have moved Dalla up to P4 instead of P10, ahead of Brandt.",
+    "expert": "Pitting on lap 18 instead of 15 under the safety car would have jumped DAL ahead of BRA: P4 instead of P10."
+   },
+   "time_delta": -24.92,
+   "warnings": []
+  },
+  "summary": {
+   "beginner": "Pitting on lap 18 instead of 15 under the safety car would have moved Dalla up to P4 instead of P10, ahead of Brandt.",
+   "expert": "Pitting on lap 18 instead of 15 under the safety car would have jumped DAL ahead of BRA: P4 instead of P10."
+  },
+  "time_delta": -24.92
+ }
+]

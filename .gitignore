@@ -12,7 +12,8 @@ cache/
 # Generated race JSON: ignored except committed samples
 published/*
 !published/.gitkeep
-!published/samples/
+# The demo season (year 0) is the committed sample.
+!published/0/
 
 # Secrets
 .env

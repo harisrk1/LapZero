@@ -1,0 +1,204 @@
+{
+ "event": "Valmora Grand Prix",
+ "lap_time": {
+  "bias": -0.113,
+  "rmse": 0.411,
+  "test_laps": 402,
+  "train_laps": 31
+ },
+ "pit_window": {
+  "hit_rate": 0.4,
+  "source": "race model (hindsight)",
+  "stops": 15
+ },
+ "pit_window_detail": [
+  {
+   "driver": "ROS",
+   "hit": false,
+   "laps_off": 5,
+   "stop": 28,
+   "window": [
+    17,
+    23
+   ]
+  },
+  {
+   "driver": "KAI",
+   "hit": false,
+   "laps_off": 5,
+   "stop": 28,
+   "window": [
+    17,
+    23
+   ]
+  },
+  {
+   "driver": "BRA",
+   "hit": false,
+   "laps_off": 3,
+   "stop": 11,
+   "window": [
+    14,
+    18
+   ]
+  },
+  {
+   "driver": "OKO",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 16,
+   "window": [
+    13,
+    17
+   ]
+  },
+  {
+   "driver": "MOR",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 16,
+   "window": [
+    14,
+    20
+   ]
+  },
+  {
+   "driver": "SVE",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 16,
+   "window": [
+    13,
+    17
+   ]
+  },
+  {
+   "driver": "DAL",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 15,
+   "window": [
+    14,
+    20
+   ]
+  },
+  {
+   "driver": "WEB",
+   "hit": false,
+   "laps_off": 1,
+   "stop": 12,
+   "window": [
+    13,
+    17
+   ]
+  },
+  {
+   "driver": "ASH",
+   "hit": false,
+   "laps_off": 7,
+   "stop": 30,
+   "window": [
+    17,
+    23
+   ]
+  },
+  {
+   "driver": "QUI",
+   "hit": false,
+   "laps_off": 2,
+   "stop": 22,
+   "window": [
+    14,
+    20
+   ]
+  },
+  {
+   "driver": "PAR",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 14,
+   "window": [
+    14,
+    20
+   ]
+  },
+  {
+   "driver": "VOS",
+   "hit": false,
+   "laps_off": 8,
+   "stop": 31,
+   "window": [
+    17,
+    23
+   ]
+  },
+  {
+   "driver": "ELL",
+   "hit": false,
+   "laps_off": 4,
+   "stop": 10,
+   "window": [
+    14,
+    18
+   ]
+  },
+  {
+   "driver": "COR",
+   "hit": false,
+   "laps_off": 4,
+   "stop": 10,
+   "window": [
+    14,
+    18
+   ]
+  },
+  {
+   "driver": "TAN",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 16,
+   "window": [
+    14,
+    20
+   ]
+  }
+ ],
+ "predictions": {
+  "kind": "backtest",
+  "mean_pit_lap_error": 4.84,
+  "sha256": "245b928494f970dd2bd220e03df8708818810dcde4b98edadb1d223236dc215e",
+  "stop_count_accuracy": 0.368,
+  "verified": true
+ },
+ "round": 2,
+ "simulator": {
+  "finishers": 19,
+  "order_correlation": 0.984,
+  "overtake_delta": 0.853,
+  "time_mae": 3.34
+ },
+ "wrong": [
+  {
+   "driver": "COR",
+   "kind": "lap time",
+   "severity": 2.95,
+   "what": "COR's late-race laps were 0.89s/lap slower than predicted",
+   "why": "tyre wear or pace changed after the training laps (60% mark)"
+  },
+  {
+   "driver": "VOS",
+   "kind": "pit window",
+   "severity": 2.67,
+   "what": "VOS stopped on lap 31, 8 laps after our window L17–23",
+   "why": "extended the stint, likely for track position or to avoid traffic"
+  },
+  {
+   "driver": "ASH",
+   "kind": "pit window",
+   "severity": 2.33,
+   "what": "ASH stopped on lap 30, 7 laps after our window L17–23",
+   "why": "extended the stint, likely for track position or to avoid traffic"
+  }
+ ],
+ "year": 0
+}

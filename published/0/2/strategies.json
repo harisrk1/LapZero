@@ -1,0 +1,561 @@
+{
+ "best_by_stops": {
+  "1": {
+   "compounds": [
+    "MEDIUM",
+    "HARD"
+   ],
+   "delta": 3.923,
+   "label": "M-H",
+   "n_stops": 1,
+   "stops": [
+    23
+   ],
+   "total_time": 4958.071,
+   "windows": [
+    {
+     "close": 25,
+     "open": 20
+    }
+   ]
+  },
+  "2": {
+   "compounds": [
+    "SOFT",
+    "SOFT",
+    "MEDIUM"
+   ],
+   "delta": 0.0,
+   "label": "S-S-M",
+   "n_stops": 2,
+   "stops": [
+    16,
+    32
+   ],
+   "total_time": 4954.148,
+   "windows": [
+    {
+     "close": 18,
+     "open": 14
+    },
+    {
+     "close": 35,
+     "open": 30
+    }
+   ]
+  },
+  "3": {
+   "compounds": [
+    "SOFT",
+    "SOFT",
+    "MEDIUM",
+    "SOFT"
+   ],
+   "delta": 5.202,
+   "label": "S-S-M-S",
+   "n_stops": 3,
+   "stops": [
+    13,
+    25,
+    39
+   ],
+   "total_time": 4959.35,
+   "windows": [
+    {
+     "close": 15,
+     "open": 11
+    },
+    {
+     "close": 27,
+     "open": 23
+    },
+    {
+     "close": 41,
+     "open": 37
+    }
+   ]
+  }
+ },
+ "first_stop_curve": {
+  "10": 4.5061,
+  "11": 3.3832,
+  "12": 2.3361,
+  "13": 1.3421,
+  "14": 0.6138,
+  "15": 0.2058,
+  "16": 0.0,
+  "17": 0.1222,
+  "18": 0.3669,
+  "19": 0.1222,
+  "20": 0.0,
+  "21": 0.2092,
+  "22": 0.5469,
+  "23": 1.215,
+  "24": 1.7404,
+  "25": 2.2535,
+  "26": 2.8432,
+  "27": 3.6954,
+  "28": 4.0908,
+  "29": 3.923,
+  "30": 3.9712,
+  "31": 4.2337,
+  "32": 4.7087,
+  "33": 4.9848,
+  "34": 5.2019,
+  "35": 5.7265,
+  "36": 6.5527,
+  "37": 7.6749,
+  "38": 9.0871,
+  "39": 10.7837,
+  "40": 12.7588,
+  "41": 15.0066,
+  "42": 17.5214,
+  "43": 20.2972,
+  "44": 23.3285,
+  "5": 11.5125,
+  "6": 11.0253,
+  "7": 8.6611,
+  "8": 7.3205,
+  "9": 5.7994
+ },
+ "plans": [
+  {
+   "compounds": [
+    "SOFT",
+    "SOFT",
+    "MEDIUM"
+   ],
+   "delta": 0.0,
+   "label": "S-S-M",
+   "n_stops": 2,
+   "stops": [
+    16,
+    32
+   ],
+   "total_time": 4954.148,
+   "windows": [
+    {
+     "close": 18,
+     "open": 14
+    },
+    {
+     "close": 35,
+     "open": 30
+    }
+   ]
+  },
+  {
+   "compounds": [
+    "SOFT",
+    "MEDIUM",
+    "SOFT"
+   ],
+   "delta": 0.0,
+   "label": "S-M-S",
+   "n_stops": 2,
+   "stops": [
+    16,
+    36
+   ],
+   "total_time": 4954.148,
+   "windows": [
+    {
+     "close": 18,
+     "open": 14
+    },
+    {
+     "close": 38,
+     "open": 34
+    }
+   ]
+  },
+  {
+   "compounds": [
+    "MEDIUM",
+    "SOFT",
+    "SOFT"
+   ],
+   "delta": 0.0,
+   "label": "M-S-S",
+   "n_stops": 2,
+   "stops": [
+    20,
+    36
+   ],
+   "total_time": 4954.148,
+   "windows": [
+    {
+     "close": 22,
+     "open": 17
+    },
+    {
+     "close": 38,
+     "open": 34
+    }
+   ]
+  },
+  {
+   "compounds": [
+    "SOFT",
+    "SOFT",
+    "HARD"
+   ],
+   "delta": 1.322,
+   "label": "S-S-H",
+   "n_stops": 2,
+   "stops": [
+    15,
+    30
+   ],
+   "total_time": 4955.47,
+   "windows": [
+    {
+     "close": 17,
+     "open": 13
+    },
+    {
+     "close": 33,
+     "open": 27
+    }
+   ]
+  },
+  {
+   "compounds": [
+    "SOFT",
+    "HARD",
+    "SOFT"
+   ],
+   "delta": 1.322,
+   "label": "S-H-S",
+   "n_stops": 2,
+   "stops": [
+    15,
+    37
+   ],
+   "total_time": 4955.47,
+   "windows": [
+    {
+     "close": 17,
+     "open": 13
+    },
+    {
+     "close": 39,
+     "open": 35
+    }
+   ]
+  },
+  {
+   "compounds": [
+    "HARD",
+    "SOFT",
+    "SOFT"
+   ],
+   "delta": 1.322,
+   "label": "H-S-S",
+   "n_stops": 2,
+   "stops": [
+    22,
+    37
+   ],
+   "total_time": 4955.47,
+   "windows": [
+    {
+     "close": 25,
+     "open": 19
+    },
+    {
+     "close": 39,
+     "open": 35
+    }
+   ]
+  },
+  {
+   "compounds": [
+    "SOFT",
+    "MEDIUM",
+    "MEDIUM"
+   ],
+   "delta": 1.628,
+   "label": "S-M-M",
+   "n_stops": 2,
+   "stops": [
+    15,
+    33
+   ],
+   "total_time": 4955.776,
+   "windows": [
+    {
+     "close": 18,
+     "open": 13
+    },
+    {
+     "close": 36,
+     "open": 31
+    }
+   ]
+  },
+  {
+   "compounds": [
+    "MEDIUM",
+    "SOFT",
+    "MEDIUM"
+   ],
+   "delta": 1.628,
+   "label": "M-S-M",
+   "n_stops": 2,
+   "stops": [
+    18,
+    33
+   ],
+   "total_time": 4955.776,
+   "windows": [
+    {
+     "close": 21,
+     "open": 16
+    },
+    {
+     "close": 36,
+     "open": 31
+    }
+   ]
+  }
+ ],
+ "real": {
+  "ASH": {
+   "compounds": [
+    "HARD",
+    "MEDIUM"
+   ],
+   "label": "H-M",
+   "model_delta": 3.9712,
+   "stops": [
+    30
+   ]
+  },
+  "BRA": {
+   "compounds": [
+    "SOFT",
+    "MEDIUM",
+    "SOFT"
+   ],
+   "label": "S-M-S",
+   "model_delta": 5.1457,
+   "stops": [
+    11,
+    31
+   ]
+  },
+  "COR": {
+   "compounds": [
+    "SOFT",
+    "MEDIUM",
+    "SOFT"
+   ],
+   "label": "S-M-S",
+   "model_delta": 51.2621,
+   "stops": [
+    10,
+    18
+   ]
+  },
+  "DAL": {
+   "compounds": [
+    "MEDIUM",
+    "HARD",
+    "SOFT"
+   ],
+   "label": "M-H-S",
+   "model_delta": 8.7317,
+   "stops": [
+    15,
+    31
+   ]
+  },
+  "ELL": {
+   "compounds": [
+    "SOFT",
+    "MEDIUM",
+    "SOFT"
+   ],
+   "label": "S-M-S",
+   "model_delta": 7.4099,
+   "stops": [
+    10,
+    30
+   ]
+  },
+  "FOX": {
+   "compounds": [
+    "MEDIUM",
+    "HARD",
+    "SOFT"
+   ],
+   "label": "M-H-S",
+   "model_delta": 6.1036,
+   "stops": [
+    17,
+    33
+   ]
+  },
+  "HAL": {
+   "compounds": [
+    "HARD",
+    "MEDIUM"
+   ],
+   "label": "H-M",
+   "model_delta": 18.0448,
+   "stops": [
+    18
+   ]
+  },
+  "KAI": {
+   "compounds": [
+    "HARD",
+    "MEDIUM"
+   ],
+   "label": "H-M",
+   "model_delta": 4.0908,
+   "stops": [
+    28
+   ]
+  },
+  "LIN": {
+   "compounds": [
+    "HARD",
+    "MEDIUM"
+   ],
+   "label": "H-M",
+   "model_delta": 18.0448,
+   "stops": [
+    18
+   ]
+  },
+  "MOR": {
+   "compounds": [
+    "MEDIUM",
+    "HARD",
+    "SOFT"
+   ],
+   "label": "M-H-S",
+   "model_delta": 7.2439,
+   "stops": [
+    16,
+    32
+   ]
+  },
+  "NOV": {
+   "compounds": [
+    "MEDIUM",
+    "HARD"
+   ],
+   "label": "M-H",
+   "model_delta": 6.2889,
+   "stops": [
+    18
+   ]
+  },
+  "OKO": {
+   "compounds": [
+    "SOFT",
+    "HARD"
+   ],
+   "label": "S-H",
+   "model_delta": 6.5527,
+   "stops": [
+    16
+   ]
+  },
+  "PAR": {
+   "compounds": [
+    "MEDIUM",
+    "HARD",
+    "SOFT"
+   ],
+   "label": "M-H-S",
+   "model_delta": 8.785,
+   "stops": [
+    14,
+    31
+   ]
+  },
+  "QUI": {
+   "compounds": [
+    "MEDIUM",
+    "HARD"
+   ],
+   "label": "M-H",
+   "model_delta": 3.9712,
+   "stops": [
+    22
+   ]
+  },
+  "REY": {
+   "compounds": [
+    "MEDIUM",
+    "HARD"
+   ],
+   "label": "M-H",
+   "model_delta": 6.2889,
+   "stops": [
+    18
+   ]
+  },
+  "ROS": {
+   "compounds": [
+    "HARD",
+    "MEDIUM"
+   ],
+   "label": "H-M",
+   "model_delta": 4.0908,
+   "stops": [
+    28
+   ]
+  },
+  "SVE": {
+   "compounds": [
+    "SOFT",
+    "HARD"
+   ],
+   "label": "S-H",
+   "model_delta": 6.5527,
+   "stops": [
+    16
+   ]
+  },
+  "TAN": {
+   "compounds": [
+    "MEDIUM",
+    "HARD",
+    "SOFT"
+   ],
+   "label": "M-H-S",
+   "model_delta": 5.9329,
+   "stops": [
+    16,
+    33
+   ]
+  },
+  "VOS": {
+   "compounds": [
+    "HARD",
+    "MEDIUM"
+   ],
+   "label": "H-M",
+   "model_delta": 4.2337,
+   "stops": [
+    31
+   ]
+  },
+  "WEB": {
+   "compounds": [
+    "SOFT",
+    "HARD"
+   ],
+   "label": "S-H",
+   "model_delta": 12.7588,
+   "stops": [
+    12
+   ]
+  }
+ }
+}

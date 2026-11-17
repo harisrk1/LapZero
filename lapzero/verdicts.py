@@ -20,6 +20,7 @@ Every verdict is a *model estimate*, never a statement about a team's competence
 from __future__ import annotations
 
 import argparse
+import zlib
 
 import numpy as np
 
@@ -116,7 +117,9 @@ def _confidence(race: RaceData, dec: dict, best_alt: dict | None, real_better: b
     except WhatIfError:
         return "low", 0.5
     start = max(first - 1, 1)
-    rng = np.random.default_rng(hash((race.key, d, dec["lap"])) % (2**31))
+    # A stable seed (Python's hash() changes between runs; CRC32 doesn't), so
+    # publishing the same race twice gives identical files.
+    rng = np.random.default_rng(zlib.crc32(f"{race.key}|{d}|{dec['lap']}".encode()))
     agree = 0
     for _ in range(VERDICT_MC_RUNS):
         seed = int(rng.integers(0, 2**31))

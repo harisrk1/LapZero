@@ -1,0 +1,244 @@
+{
+ "event": "Cedar Ridge Grand Prix",
+ "lap_time": {
+  "bias": 0.113,
+  "rmse": 0.335,
+  "test_laps": 463,
+  "train_laps": 36
+ },
+ "pit_window": {
+  "hit_rate": 0.579,
+  "source": "race model (hindsight)",
+  "stops": 19
+ },
+ "pit_window_detail": [
+  {
+   "driver": "BRA",
+   "hit": false,
+   "laps_off": 4,
+   "stop": 12,
+   "window": [
+    16,
+    22
+   ]
+  },
+  {
+   "driver": "ROS",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 21,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "KAI",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 24,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "OKO",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 19,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "REY",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 18,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "MOR",
+   "hit": false,
+   "laps_off": 2,
+   "stop": 27,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "SVE",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 22,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "HAL",
+   "hit": false,
+   "laps_off": 7,
+   "stop": 33,
+   "window": [
+    17,
+    26
+   ]
+  },
+  {
+   "driver": "DAL",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 25,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "NOV",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 23,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "ASH",
+   "hit": false,
+   "laps_off": 3,
+   "stop": 13,
+   "window": [
+    16,
+    22
+   ]
+  },
+  {
+   "driver": "LIN",
+   "hit": false,
+   "laps_off": 6,
+   "stop": 32,
+   "window": [
+    17,
+    26
+   ]
+  },
+  {
+   "driver": "COR",
+   "hit": false,
+   "laps_off": 3,
+   "stop": 13,
+   "window": [
+    16,
+    22
+   ]
+  },
+  {
+   "driver": "QUI",
+   "hit": false,
+   "laps_off": 2,
+   "stop": 14,
+   "window": [
+    16,
+    22
+   ]
+  },
+  {
+   "driver": "PAR",
+   "hit": false,
+   "laps_off": 1,
+   "stop": 26,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "TAN",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 18,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "FOX",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 18,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "VOS",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 18,
+   "window": [
+    17,
+    25
+   ]
+  },
+  {
+   "driver": "ELL",
+   "hit": true,
+   "laps_off": 0,
+   "stop": 19,
+   "window": [
+    17,
+    25
+   ]
+  }
+ ],
+ "predictions": {
+  "kind": "backtest",
+  "mean_pit_lap_error": 5.68,
+  "sha256": "1c150c508f1a64ea89c84b5cf8601fc8eff2bc4add13bb400d7aa0251608d296",
+  "stop_count_accuracy": 0.579,
+  "verified": true
+ },
+ "round": 3,
+ "simulator": {
+  "finishers": 19,
+  "order_correlation": 0.977,
+  "overtake_delta": 0.8,
+  "time_mae": 3.03
+ },
+ "wrong": [
+  {
+   "driver": "HAL",
+   "kind": "pit window",
+   "severity": 2.33,
+   "what": "HAL stopped on lap 33, 7 laps after our window L17–26",
+   "why": "extended the stint, likely for track position or to avoid traffic"
+  },
+  {
+   "driver": "LIN",
+   "kind": "pit window",
+   "severity": 2.0,
+   "what": "LIN stopped on lap 32, 6 laps after our window L17–26",
+   "why": "extended the stint, likely for track position or to avoid traffic"
+  },
+  {
+   "driver": "LIN",
+   "kind": "finishing position",
+   "severity": 1.5,
+   "what": "Simulator had LIN 3 places too low",
+   "why": "real pace on the day was better than the tyre model's average for this driver"
+  }
+ ],
+ "year": 0
+}
