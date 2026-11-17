@@ -148,6 +148,8 @@ body.expert abbr.g { text-decoration: none; cursor: inherit; }
   .replay, .two, .three { grid-template-columns: minmax(0, 1fr); grid-template-areas: "call" "scrub" "tower" "feed" "stints"; }
   .call .action { font-size: 24px; }
   .wordmark { font-size: 16px; }
+  .picker { order: 3; flex-basis: 100%; }
+  .picker select { flex: 1; }
   .topbar { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

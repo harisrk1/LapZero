@@ -508,3 +508,33 @@ router with deep links, and the Replay tab.
 - *Why hash routing instead of server routes?* The server only serves static
   files and the API; the browser handles navigation and every state is a shareable URL.
 - *Why lazy-load views?* The Home page shouldn't wait for the What-If code.
+
+---
+
+## Phase 13: Charts (`web/js/charts.js`)
+
+**What:** a small hand-written SVG chart library: line/scatter charts, bar charts,
+the stint chart (lap cursor + SC/VSC shading + compound letters) and HTML plan bars.
+The Model tab uses it to draw the fitted wear curves over the real laps, and
+actual vs predicted lap times.
+
+**Key ideas**
+- **SVG** is vector graphics described as markup (`<line>`, `<rect>`, `<path>`).
+  A chart is: map data values to pixels with a *linear scale*
+  (`pixel = r0 + (v − d0) × (r1 − r0)/(d1 − d0)`), then draw shapes there.
+- **Readable ticks:** steps are always 1, 2, 2.5 or 5 × a power of ten.
+- **Tooltips everywhere:** an invisible rectangle over the plot finds the data
+  point nearest the pointer (`scale.invert` maps pixels back to values).
+- **Chart rules followed:** one y-axis per chart, compound shown by letter *and*
+  colour (colour-blind friendly), quiet gridlines, a dashed line where a compound
+  uses typical values instead of fitted ones.
+
+**Check result:** no overlaps or sideways scrolling at 1366×768 or 390 px (checked
+with screenshots). Two bugs fixed: a stray cursor line, and tooltip text leaking
+onto axis labels.
+
+**Interview questions**
+- *Why no chart library?* Full control over the look, no dependency, and it
+  shows you understand what a chart actually is: scales, axes and shapes.
+- *How does the tooltip find the nearest point?* Convert the pointer's pixel x
+  back to a data value with the inverse scale, then pick the closest point.

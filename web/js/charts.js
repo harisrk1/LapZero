@@ -92,7 +92,7 @@ export function scBands(trackStatus) {
  * Line/scatter chart.
  * series: [{name, color, points: [[x, y, extra?]], dash?, dots?, width?}]
  */
-export function lineChart(container, { series, height = 220, xLabel, yLabel, yDomain, xDomain, cursor, bands, yFmt, xFmt, tipFmt, onPick, zeroLine }) {
+export function lineChart(container, { series, height = 220, xLabel, yLabel, yDomain, xDomain, cursor, bands, yFmt, xFmt, tipX, tipFmt, onPick, zeroLine }) {
   const margin = { l: 46, r: 12, t: 18, b: 32 };
   const { svg, inner } = frame(container, height, margin);
   const all = series.flatMap((s) => s.points).filter((p) => Number.isFinite(p[1]));
@@ -116,8 +116,7 @@ export function lineChart(container, { series, height = 220, xLabel, yLabel, yDo
       el("path", { d, fill: "none", stroke: s.color, "stroke-width": s.width || 1.6, "stroke-dasharray": s.dash || "", "stroke-linejoin": "round" }, svg);
     }
   }
-  const cur = el("line", { class: "cursor", y1: inner.y0, y2: inner.y1, x1: -10, x2: -10 }, svg);
-  if (cursor != null) { cur.setAttribute("x1", x(cursor)); cur.setAttribute("x2", x(cursor)); }
+  if (cursor != null) el("line", { class: "cursor", y1: inner.y0, y2: inner.y1, x1: x(cursor), x2: x(cursor) }, svg);
   const hover = el("line", { y1: inner.y0, y2: inner.y1, stroke: "#5b6775", "stroke-width": 1, visibility: "hidden" }, svg);
   const hit = el("rect", { x: inner.x0, y: inner.y0, width: inner.x1 - inner.x0, height: inner.y1 - inner.y0, fill: "transparent" }, svg);
   const lines = series.filter((s) => !s.dots);
@@ -137,7 +136,7 @@ export function lineChart(container, { series, height = 220, xLabel, yLabel, yDo
     if (!rows.length) return;
     const xv2 = rows[0][1][0];
     hover.setAttribute("x1", x(xv2)); hover.setAttribute("x2", x(xv2)); hover.setAttribute("visibility", "visible");
-    const head = xFmt ? xFmt(xv2) : `Lap ${Math.round(xv2)}`;
+    const head = tipX ? tipX(xv2) : `Lap ${Math.round(xv2)}`;
     const body = rows.map(([s, p]) => tipFmt ? tipFmt(s, p) : `<span style="color:${s.color}">●</span> ${s.name}: <b class="num">${yFmt ? yFmt(p[1]) : (+p[1]).toFixed(2)}</b>`).join("<br>");
     showTip(`<div class="label">${head}</div>${body}`, ev.clientX, ev.clientY);
   });
