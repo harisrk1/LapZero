@@ -1,0 +1,89 @@
+"""Every tunable constant in Lap Zero lives here.
+
+Rule from CLAUDE.md: no magic numbers inside functions. If a function needs a
+threshold, factor or default, it imports it from this file, so the whole
+model's assumptions can be read (and questioned) in one place.
+"""
+
+from pathlib import Path
+
+# --------------------------------------------------------------------------- paths
+ROOT_DIR = Path(__file__).resolve().parent.parent
+CACHE_DIR = ROOT_DIR / "cache"              # FastF1 cache (git-ignored)
+PUBLISHED_DIR = ROOT_DIR / "published"      # pipeline output JSON per race
+PREDICTIONS_DIR = ROOT_DIR / "predictions"  # locked pre-race predictions (committed)
+WEB_DIR = ROOT_DIR / "web"
+
+# --------------------------------------------------------------------------- data
+FIRST_GOOD_SEASON = 2018                    # reliable FastF1 timing from here on
+DEMO_YEAR = 0                               # year=0 means the demo weekend
+DEMO_SEED = 2026                            # fixed seed: the demo is identical every run
+DEMO_TOTAL_LAPS = 57
+
+DRY_COMPOUNDS = ("SOFT", "MEDIUM", "HARD")
+WET_COMPOUNDS = ("INTERMEDIATE", "WET")
+KNOWN_COMPOUNDS = DRY_COMPOUNDS + WET_COMPOUNDS
+COMPOUND_LETTER = {"SOFT": "S", "MEDIUM": "M", "HARD": "H", "INTERMEDIATE": "I", "WET": "W"}
+COMPOUND_COLOR = {
+    "SOFT": "#ff3b3b", "MEDIUM": "#ffd23f", "HARD": "#e8e8e8",
+    "INTERMEDIATE": "#39b54a", "WET": "#3d7cff",
+}
+
+# FastF1 TrackStatus codes -> our labels (a lap can carry several codes).
+TRACK_STATUS = {"1": "GREEN", "2": "YELLOW", "4": "SC", "5": "RED", "6": "VSC", "7": "VSC"}
+NEUTRALISED_CODES = ("4", "5", "6", "7")    # laps with these are never "clean"
+
+# --------------------------------------------------------------------------- tyre model (model.py)
+CLEAN_LAP_MAX_RATIO = 1.07     # drop laps slower than 107% of the driver's median
+FUEL_EFFECT = 0.06             # s/lap of fuel burned (car gets faster as it empties)
+MAD_OUTLIER_K = 3.0            # robust refit: drop residuals > 3 x MAD
+MIN_COMPOUND_LAPS = 15         # only model compounds with at least this many clean laps
+MAX_STINT_FACTOR = 1.1         # max stint = observed max tyre age x 1.1 ...
+MIN_MAX_STINT = 10             # ... but never less than 10 laps
+
+PIT_LOSS_DEFAULT = 22.0        # s, fallback when a race has too few green-flag stops
+PIT_LOSS_MIN = 15.0            # clamp the estimate to a plausible range
+PIT_LOSS_MAX = 35.0
+PIT_LOSS_WINDOW = 5            # reference pace = driver's median clean lap within +/-5 laps
+PIT_LOSS_FACTOR_SC = 0.45      # a stop under the safety car costs 45% of a green stop
+PIT_LOSS_FACTOR_VSC = 0.60     # ... and 60% under a virtual safety car
+
+# --------------------------------------------------------------------------- strategy (strategy.py)
+MIN_STINT = 5                  # laps
+MAX_STOPS = 3
+THREE_STOP_GRID = 2            # 3-stop plans are searched on a 2-lap grid
+TOP_PLANS = 8
+PIT_WINDOW_TOLERANCE = 1.0     # s: laps within +1.0 s of a plan's best form its window
+LIVE_LOOKAHEAD = 10            # live call compares "box in k" for k <= 10
+LOW_CONFIDENCE_DELTA = 0.5     # s: calls closer than this are flagged low confidence
+OUTLAP_PENALTY = 1.0           # s added to an out-lap on cold new tyres (undercut maths)
+OPTIMIZER_TIME_BUDGET = 2.0    # s, target runtime for the race-start optimizer
+
+# --------------------------------------------------------------------------- simulator (sim.py)
+DIRTY_AIR_GAP = 0.3            # s behind the car ahead when stuck in traffic
+OVERTAKE_DELTA_DEFAULT = 0.8   # s pace advantage needed to pass (fallback)
+PASS_PROBABILITY_SCALE = 0.25  # Monte Carlo: sigmoid((delta - OVERTAKE_DELTA) / 0.25)
+SC_PACE_FACTOR = 1.4           # SC laps run at 1.4 x the median lap time
+SC_RESTART_GAP = 0.8           # s per position once the field has closed up
+LAP_NOISE_STD_DEFAULT = 0.3    # s, Monte Carlo lap-time noise if the fit gives none
+
+# --------------------------------------------------------------------------- what-if, predictions, accuracy
+WHATIF_MC_RUNS = 200
+PREDICT_MC_RUNS = 500
+LONG_RUN_MIN_LAPS = 5          # practice long run: >= 5 consecutive laps on one set
+ACCURACY_TRAIN_FRACTION = 0.6  # fit on laps <= 60% of the race, test on the rest
+WRONG_LIST_SIZE = 3            # "Where we got it wrong": the 3 biggest misses
+
+# --------------------------------------------------------------------------- verdicts (verdicts.py)
+# (upper bound of cost in seconds, grade); anything above the last bound is F.
+GRADE_THRESHOLDS = ((0.5, "A+"), (1.5, "A"), (3.0, "B"), (6.0, "C"), (10.0, "D"))
+GRADE_WORST = "F"
+
+# --------------------------------------------------------------------------- web/API
+API_HOST = "127.0.0.1"
+API_PORT = 8000
+FOOTER_DISCLAIMER = (
+    "Lap Zero is unofficial and not associated in any way with the Formula 1 companies. "
+    "F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related "
+    "marks are trade marks of Formula One Licensing B.V. Data via FastF1."
+)

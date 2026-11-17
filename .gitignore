@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# FastF1 cache: large and re-downloadable
+cache/
+
+# Generated race JSON: ignored except committed samples
+published/*
+!published/.gitkeep
+!published/samples/
+
+# Secrets
+.env
