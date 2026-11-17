@@ -566,3 +566,26 @@ everything selected and runs it, so any what-if can be shared.
 - *What does "simulated real" mean, and why show it next to the real result?* It's
   the simulator's replay of what actually happened. The what-if is compared with it,
   and showing both keeps the model honest about its own error.
+
+---
+
+## Phase 15: Verdicts, Predictions, Accuracy and Model tabs
+
+- **Verdicts:** the three costliest calls and the best calls first, then a card per
+  team (team grade = average cost per decision) listing every graded decision with
+  tags, confidence (and the share of Monte Carlo runs behind it), what the engine
+  said at the time, a "Try the alternative" link into the What-If Machine, and a
+  share card. A Season tab shows strategy time lost per team. The page always says
+  grades are model estimates.
+- **Predictions:** LOCKED vs BACKTEST badge, the best plan, how often each plan won
+  the Monte Carlo runs, the predicted plan per team, the full SHA-256 hash with a
+  "content matches" check and a copy button, and the score once the race has run.
+- **Accuracy:** the one-sentence answer at the top, then **"Where we got it wrong"**
+  (front and center, as the guide asks), headline numbers, a race-by-race table
+  and every first stop against its window.
+- **Model:** built in Phase 13.
+
+**Interview question**
+- *Why put the misses at the top of the Accuracy page?* Trust. Anyone can show
+  a good number; showing exactly where and why you were wrong is what makes the
+  good numbers believable.
