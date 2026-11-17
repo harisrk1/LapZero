@@ -294,3 +294,43 @@ credible than a suspiciously perfect one.
   for the wrong thing.
 - *Why rank misses on a common scale?* So the list shows the most important
   failures, not just the most numerous kind.
+
+---
+
+## Phase 7: What-If Machine (`whatif.py`)
+
+**What:** change a decision (move a stop, add one, remove one, change a tyre),
+optionally a rival's too, and re-run the race from the lap before the first change,
+with everyone else keeping their real decisions.
+
+**Key ideas**
+- **Compare sim with sim:** the what-if is compared with a *baseline* simulation
+  of the real decisions from the same lap, not with the real result. Both runs
+  share the model's errors, so the difference isolates the effect of the decision.
+  (Same idea as a control group in an experiment.)
+- **Common random numbers:** in Monte Carlo mode, each what-if run reuses the
+  *same* random noise as its baseline run, so luck cancels out and 200 runs give a
+  stable "better in X% of runs".
+- **Legality check:** a plan using one compound, or running a tyre past its
+  max stint, gets a warning. Presets skip those, because "what if he never
+  stopped" isn't an interesting question.
+- **Presets:** try small changes for every driver (move a stop ±3/±5 laps, swap a
+  compound, take or skip an SC stop), keep the legal ones, and rank by
+  `positions swung / (1 + size of change)`, with gains counting double. Then take
+  the top 3 different drivers.
+- **URL form:** `move:24>18`, `add:31:M`, `remove:31`, `tyre:2:H`, so any what-if
+  can be put in a shareable link.
+
+**Check result:** a single what-if takes ~130 ms (target < 1 s), and Monte Carlo
+200 runs take ~0.6 s (target < 5 s). Results make racing sense: e.g. in Valmora,
+SVE pitting 3 laps later would have landed the stop under the safety car and
+won the race.
+
+**Interview questions**
+- *Why re-run from the lap before the change, not lap 1?* Everything before the
+  change really happened. Starting there keeps the real race state and saves time.
+- *Why is a baseline needed?* The simulator isn't perfect; comparing two
+  simulations with the same flaws shows the decision's effect, not the
+  simulator's error.
+- *What are common random numbers?* Giving both sides of a comparison the same
+  random draws, so the difference isn't noise.
