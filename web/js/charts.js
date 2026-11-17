@@ -171,7 +171,7 @@ export function barChart(container, { bars, height = 200, xLabel, yLabel, yMax, 
  * rows: [{label, color, stints: [{from, to, compound}], focus?}]
  */
 export function stintChart(container, { rows, total, cursor, bands, onPick, onRow }) {
-  const rowH = 15, margin = { l: 44, r: 10, t: 14, b: 28 };
+  const rowH = 17, margin = { l: 46, r: 10, t: 14, b: 30 };
   const height = margin.t + margin.b + rows.length * rowH;
   const { svg, inner } = frame(container, height, margin);
   const x = linear([0.5, total + 0.5], [inner.x0, inner.x1]);
@@ -183,7 +183,7 @@ export function stintChart(container, { rows, total, cursor, bands, onPick, onRo
   const xt = el("text", { class: "xtitle", x: inner.x1, y: inner.y1 + 26, "text-anchor": "end" }, svg); xt.textContent = "lap";
   rows.forEach((r, i) => {
     const yy = inner.y0 + i * rowH;
-    const lab = el("text", { x: inner.x0 - 6, y: yy + rowH - 4, "text-anchor": "end", fill: r.focus ? "#fff" : "#9aa6b2", "font-size": 10.5, "font-family": "ui-monospace,monospace", "font-weight": r.focus ? 700 : 400, style: "cursor:pointer" }, svg);
+    const lab = el("text", { x: inner.x0 - 6, y: yy + rowH - 4.5, "text-anchor": "end", fill: r.focus ? "#fff" : "#9aa6b2", "font-size": 12, "font-family": "ui-monospace,monospace", "font-weight": r.focus ? 700 : 400, style: "cursor:pointer" }, svg);
     lab.textContent = r.label;
     if (onRow) lab.addEventListener("click", () => onRow(r.label));
     el("rect", { x: inner.x0 - 40, y: yy + 2, width: 3, height: rowH - 4, fill: r.color }, svg);
@@ -191,7 +191,7 @@ export function stintChart(container, { rows, total, cursor, bands, onPick, onRo
       const x0 = x(s.from - 0.5), x1 = x(s.to + 0.5);
       const rect = el("rect", { x: x0, y: yy + 2, width: Math.max(1, x1 - x0 - 1), height: rowH - 4, rx: 2, fill: COMPOUND[s.compound] || COMPOUND.UNKNOWN, "fill-opacity": r.focus ? 1 : 0.78 }, svg);
       if (x1 - x0 > 14) {
-        const t = el("text", { x: (x0 + x1) / 2, y: yy + rowH - 4.5, "text-anchor": "middle", "font-size": 9, "font-weight": 800, fill: "#111", "pointer-events": "none" }, svg);
+        const t = el("text", { x: (x0 + x1) / 2, y: yy + rowH - 4.5, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "#111", "pointer-events": "none" }, svg);
         t.textContent = LETTER[s.compound] || "?";
       }
       rect.addEventListener("pointermove", (ev) => showTip(`<b>${r.label}</b> · ${s.compound.toLowerCase()} (${LETTER[s.compound] || "?"})<br>laps ${s.from}–${s.to} (${s.to - s.from + 1})`, ev.clientX, ev.clientY));

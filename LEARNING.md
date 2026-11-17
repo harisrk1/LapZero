@@ -609,3 +609,27 @@ everything selected and runs it, so any what-if can be shared.
 
 **Check still to do (needs you):** show a card to a friend who doesn't watch F1.
 Can they tell what it means?
+
+---
+
+## Phase 17: Hitting the quality bar
+
+Everything in the guide's quality bar was measured with real tools (Playwright for
+timing and layout, Lighthouse for performance/accessibility, pytest-cov for coverage).
+The before/after table is in `docs/QUALITY.md`. Fixes: layout shift on Replay
+(Lighthouse performance 79 → 98), button contrast (3.58:1 → 4.85:1), two accessible
+names, text size, and tests for the real FastF1 path using a fake FastF1 (coverage
+86% → 88%).
+
+**Key ideas**
+- **CLS (cumulative layout shift):** how much the page jumps while loading. The fix
+  is to reserve space for content before it arrives.
+- **Contrast ratio:** (lighter luminance + 0.05) / (darker + 0.05). AA needs 4.5:1
+  for normal text.
+- **Testing code that needs a service you can't reach:** replace the service with
+  a *fake* that behaves the same way (here, a fake FastF1 returning the demo's
+  FastF1-shaped tables). This is called mocking/faking.
+
+**Interview question**
+- *How do you know the app is fast?* I measured it: every tab renders in under
+  0.2 s, a what-if takes under 40 ms and 200 Monte Carlo runs about 0.7 s.

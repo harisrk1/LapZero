@@ -65,7 +65,7 @@ export async function render(main, { year, round, params, race }) {
     const [kind, v] = id.split(":");
     const lap = +v;
     if (kind === "stop") {
-      $("#change").innerHTML = `<select id="act"><option value="move">pit on lap</option><option value="remove">don't stop</option><option value="tyre">use other tyre</option></select>
+      $("#change").innerHTML = `<select id="act" aria-label="What to change"><option value="move">pit on lap</option><option value="remove">don't stop</option><option value="tyre">use other tyre</option></select>
         <input id="lapIn" type="number" min="2" max="${T - 1}" value="${preset?.to ?? Math.max(2, lap - 3)}" style="width:70px" aria-label="New pit lap">
         <select id="tyreIn" aria-label="Tyre">${COMPS.map((c) => `<option value="${c}">${LETTER[c]} ${c.toLowerCase()}</option>`).join("")}</select>`;
       const act = $("#act");

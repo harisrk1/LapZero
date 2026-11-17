@@ -31,12 +31,12 @@ export async function render(main, { year, round, params, race }) {
     </section>
     <section class="panel callp" aria-label="Engineer"><header><h2>Engineer · <span id="focus"></span></h2><span id="conf" class="chip"></span></header>
       <div id="call" class="call" aria-live="polite"><div class="action">–</div><div class="msg"></div></div>
-      <div id="kv" class="kv"></div>
-      <div id="options" class="scroll-x" style="margin-top:10px"></div>
+      <div id="kv" class="kv">${["Tyre", "Laps left", "Best plan", "Pit loss", "Undercut ahead", "Threat behind"].map((k) => `<div><span class="label">${k}</span><b>–</b></div>`).join("")}</div>
+      <div id="options" class="scroll-x" style="margin-top:10px;min-height:300px"></div>
     </section>
     <section class="panel feed" aria-label="Radio feed"><h2>Radio</h2><div id="feed" class="feedlist" aria-live="polite"></div>
       <p class="note">Calls use only what was known at each lap. Template text, no AI.</p></section>
-    <section class="panel stints" aria-label="Stint chart"><header><h2>Stints</h2><span class="note">Click a bar to jump to that lap · shaded = safety car</span></header><div id="stints"></div></section>
+    <section class="panel stints" aria-label="Stint chart"><header><h2>Stints</h2><span class="note">Click a bar to jump to that lap · shaded = safety car</span></header><div id="stints" style="min-height:${race.drivers.length * 17 + 44}px"></div></section>
     <section class="panel scrub" aria-label="Lap control">
       <div class="scrubber">
         <button class="btn" id="play" type="button" aria-label="Play">▶</button>
