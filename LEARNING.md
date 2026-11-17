@@ -450,3 +450,31 @@ SHA-256 hashes for every file.
   must load in under 2. Precompute once, serve many times.
 - *Why does determinism matter?* Reproducibility and clean diffs. If output changed
   every run, you couldn't tell a real change from noise.
+
+---
+
+## Phase 11: API (`api.py`, `run.py`)
+
+**What:** a FastAPI web server with every endpoint from the guide: schedule, race,
+call, simulate, whatif (+ presets), verdicts (+ season), prediction, accuracy,
+plus `config` and `home`. Interactive docs are at `/docs`.
+
+**Key ideas**
+- **REST API:** URLs that return data (JSON), not pages. The dashboard calls
+  `/api/race?year=0&round=1` and draws what comes back. `GET` reads; `POST` is used
+  for what-ifs because the request has a body (the list of changes).
+- **Published first, computed second:** if the pipeline has written a race's JSON,
+  it's served straight from disk (fast). Otherwise it's computed once and kept in
+  an in-memory cache (`lru_cache`).
+- **Friendly errors:** every failure returns `{"error": "<plain English>"}` with the
+  right status code (404 not found, 400 bad request, 422 invalid parameter), never
+  a stack trace. Unknown driver: "No driver 'ZZZ' in this race."
+- **`python run.py --demo`** publishes the demo season on first run (no internet
+  needed) and serves it on http://localhost:8000.
+
+**Interview questions**
+- *What's the difference between 400, 404 and 422?* 400: the request makes no sense
+  (bad plan). 404: the thing doesn't exist (race or driver). 422: a parameter has the
+  wrong type (year=abc).
+- *Why cache live calls?* The same driver/lap is asked for repeatedly while scrubbing
+  the replay, and each call is ~40 ms of maths.
