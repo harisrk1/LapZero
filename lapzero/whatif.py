@@ -175,7 +175,7 @@ def run(race: RaceData, changes: list[dict], mc: bool = False, runs: int = WHATI
         raise WhatIfError(f"{me} had already retired by lap {first_lap}.")
     start = max(first_lap - 1, 1)
     od = estimate_overtake_delta(race)[0]
-    base = simulate_race(race, model=model, start_lap=start, overtake_delta=od)
+    base = _baseline(race, start, od)
     alt = simulate_race(race, plans, model=model, start_lap=start, overtake_delta=od)
 
     b_pos, a_pos = base.position(me), alt.position(me)
@@ -199,6 +199,19 @@ def run(race: RaceData, changes: list[dict], mc: bool = False, runs: int = WHATI
     if mc:
         out["monte_carlo"] = _mc(race, plans, start, runs, me, od)
     return out
+
+
+_BASE: dict[tuple, object] = {}
+
+
+def _baseline(race: RaceData, start: int, od: float):
+    """The real decisions simulated from ``start`` (deterministic, so cached)."""
+    key = (race.key, start, od)
+    if key not in _BASE:
+        if len(_BASE) > 1024:
+            _BASE.clear()
+        _BASE[key] = simulate_race(race, model=model_for(race), start_lap=start, overtake_delta=od)
+    return _BASE[key]
 
 
 def _plan_dict(p: PlanSpec) -> dict:

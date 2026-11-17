@@ -114,13 +114,19 @@ def _sigmoid(x: float) -> float:
 
 
 # --------------------------------------------------------------------------- core
+_PLANS: dict[str, dict[str, PlanSpec]] = {}
+
+
 def real_plans(race: RaceData) -> dict[str, PlanSpec]:
-    out = {}
-    for d in race.drivers:
-        if len(race.driver_laps(d)):
-            p = real_plan(race, d)
-            out[d] = (p.compounds, p.stops)
-    return out
+    """Every driver's real (compounds, pit laps), cached per race."""
+    if race.key not in _PLANS:
+        out = {}
+        for d in race.drivers:
+            if len(race.driver_laps(d)):
+                p = real_plan(race, d)
+                out[d] = (p.compounds, p.stops)
+        _PLANS[race.key] = out
+    return dict(_PLANS[race.key])
 
 
 def _stint_at(plan: PlanSpec, lap: int) -> int:

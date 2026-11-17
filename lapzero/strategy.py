@@ -319,11 +319,14 @@ def undercut(race: RaceData, model: TyreModel, driver: str, lap: int, new_compou
     return out
 
 
-def live_call(race: RaceData, driver: str, lap: int, model: TyreModel | None = None) -> dict:
+def live_call(race: RaceData, driver: str, lap: int, model: TyreModel | None = None,
+              assume_status: str | None = None) -> dict:
     """The pit-wall call for ``driver`` at the end of ``lap``.
 
     Compares boxing this lap, boxing in k laps (k <= 10), stopping later and
-    not stopping again, each with its best follow-up plan.
+    not stopping again, each with its best follow-up plan. ``assume_status``
+    ('SC'/'VSC') says the next lap is neutralised (Verdicts use it: the SC came
+    out during the lap being decided).
     """
     if driver not in race.drivers:
         raise KeyError(driver)
@@ -331,7 +334,7 @@ def live_call(race: RaceData, driver: str, lap: int, model: TyreModel | None = N
     lap = max(0, min(int(lap), T - 1))
     model = model or live_model(race, lap)
     state = current_state(race, driver, lap)
-    status = race.neutralised(lap)
+    status = assume_status or race.neutralised(lap)
     base = {"driver": driver, "lap": lap, "laps_left": T - lap, "status": status or "GREEN",
             "tyre": {"compound": state.compound, "age": state.age, "used": sorted(state.used)}}
     if lap > 0 and lap > int(race.driver_laps(driver)["lap"].max()):

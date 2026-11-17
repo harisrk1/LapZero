@@ -102,6 +102,10 @@ WRONG_LIST_SIZE = 3            # "Where we got it wrong": the 3 biggest misses
 # (upper bound of cost in seconds, grade); anything above the last bound is F.
 GRADE_THRESHOLDS = ((0.5, "A+"), (1.5, "A"), (3.0, "B"), (6.0, "C"), (10.0, "D"))
 GRADE_WORST = "F"
+VERDICT_MOVE_LAPS = (-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)   # alternative stop laps tried
+VERDICT_MC_RUNS = 30           # Monte Carlo runs per verdict for its confidence
+VERDICT_CONFIDENCE = (0.85, 0.65)  # share of runs agreeing: >= high, >= medium, else low
+VERDICT_AGREE_WITHIN = 2       # "BOX IN k" with k <= 2 counts as agreeing with a stop
 
 # --------------------------------------------------------------------------- web/API
 API_HOST = "127.0.0.1"

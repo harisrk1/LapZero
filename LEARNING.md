@@ -334,3 +334,48 @@ won the race.
   simulator's error.
 - *What are common random numbers?* Giving both sides of a comparison the same
   random draws, so the difference isn't noise.
+
+---
+
+## Phase 8: Verdicts (`verdicts.py`)
+
+**What:** every real pit stop, and every SC/VSC where a driver stayed out, gets a
+grade.
+
+**How one verdict is made**
+1. **Call at the time:** the live engine (Phase 4) runs with the model fitted only
+   on laps before the decision, plus the fact that the SC came out on that lap.
+   That's what a strategist could have known.
+2. **Cost:** the What-If Machine re-runs the race from that lap with each legal
+   alternative: stop 1–5 laps earlier or later, another compound, skip the stop,
+   or (for an SC stay-out) take the cheap stop or bring the next one forward.
+   Cost = how much faster the best alternative was (0 if the real decision was best).
+3. **Grade:** < 0.5 s A+, < 1.5 A, < 3 B, < 6 C, < 10 D, else F.
+4. **Tags:** *Textbook* (agreed with the call, cheap), *Masterstroke* (went against
+   the call and every alternative was ≥1.5 s worse), *Gamble paid off* (went against
+   the call, still cheap), *Costly* (≥ 6 s), *Missed SC window* (stayed out under the
+   SC and that cost ≥ 1.5 s).
+5. **Confidence:** re-run real vs best alternative 30 times with Monte Carlo noise
+   (same random numbers for both). The share of runs that agree with the verdict
+   gives high (≥85%), medium (≥65%) or low.
+
+**Fairness rules (each fixed a real bug found while building)**
+- A stop decided during an SC lap is judged *knowing* the SC was out. Without
+  this, the call ignored the cheap stop.
+- Moving a green stop *into* an SC is credited to the SC verdict only, so the same
+  missed opportunity isn't charged twice.
+
+**Demo round 1, the three worst calls:** COR, ASH and FOX all stayed out under the
+lap-31 safety car while the engine (with only the information of the time) said BOX.
+Each lost 17–23 s and 1–6 places, with high confidence. That matches the classic
+real-world lesson: a cheap SC stop is very hard to beat.
+
+**Wording:** every verdict carries "Model estimate, not a judgement of the team".
+
+**Interview questions**
+- *How do you stop hindsight bias in "call at the time"?* The model is refitted on
+  laps up to the decision only, and the call uses only that model.
+- *Why can a team get an F and still win?* The grade is about one decision versus
+  its alternatives, not the result: you can win despite a costly call.
+- *Why Monte Carlo for confidence?* A 0.4 s "cost" might be noise. If the
+  verdict flips in half the random runs, it's low confidence and we say so.
