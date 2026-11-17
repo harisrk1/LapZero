@@ -114,3 +114,44 @@ RMSE is ~0.26 s (demo noise: 0.25 s).
   mean but barely moves a median.
 - *What does RMSE 0.26 s mean?* A typical prediction is about a quarter of a
   second off a real lap.
+
+---
+
+## Phase 3: Optimizer and pit windows (`strategy.py`)
+
+**What:** `optimize()` scores every 1- and 2-stop plan exactly, and 3-stop plans
+on a 2-lap grid. It returns the top 8 compound sequences, each with its best pit
+laps, total time, delta to the best plan, and a **pit window** per stop.
+
+**Key ideas**
+- **Plan time = base + stints + pit losses.** Base (driver pace + fuel) is the same
+  for every plan, so only stints and stops decide the ranking.
+- **Vectorised search:** instead of looping over every (lap1, lap2) pair in Python,
+  we build numpy grids of all pairs and cost them in one go. That's ~3,000
+  two-stop combinations per compound sequence, priced in microseconds, thanks to
+  Phase 2's closed-form stint cost.
+- **Rules:** a dry race must use 2 different dry compounds, stints are at least
+  5 laps, and no stint can exceed a compound's max stint.
+- **Pit window:** for each stop, the laps where pitting keeps the plan within
+  +1.0 s of its best version. A wide window means flexibility; a narrow one
+  means "you must stop *now*".
+- **Correctness checks:** tests compare the fast maths with a slow lap-by-lap sum
+  (they agree to the microsecond), check the best 1-stop against brute force, and
+  confirm the optimizer's best plan is never slower than any real plan on the
+  same model.
+
+**Check result:** 61–105 ms per race (target < 2 s). On demo round 1 the best
+plan is a 2-stop (S-S-M, stops ~18 and ~36), with the best 1-stop 5.7 s slower.
+The top finishers mostly one-stopped or stopped under the SC.
+Pre-race costing prices every stop at full green-flag loss, so a stop that
+really happened under the SC looks worse here than it was. The race simulator
+(Phase 5) and Verdicts (Phase 8) price that correctly.
+
+**Interview questions**
+- *Why can you search every plan instead of using a heuristic?* Each stint is
+  O(1) to price, so even ~100k plans take milliseconds.
+- *Why do S-S-M and S-M-S tie?* Without traffic, stint order doesn't change
+  total time: fuel burn is the same whatever you do. Traffic and track position
+  break the tie, which is the simulator's job.
+- *What's a pit window for?* It turns one "optimal lap" into a range, which is
+  what real strategists plan around, because the race rarely goes exactly to plan.
