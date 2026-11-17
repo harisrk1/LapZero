@@ -589,3 +589,23 @@ everything selected and runs it, so any what-if can be shared.
 - *Why put the misses at the top of the Accuracy page?* Trust. Anyone can show
   a good number; showing exactly where and why you were wrong is what makes the
   good numbers believable.
+
+---
+
+## Phase 16: Beginner/Expert, glossary, share cards
+
+- **Beginner/Expert:** every message the engine produces has two versions
+  (`{"expert": ..., "beginner": ...}`); one toggle in the top bar switches all of them
+  and re-renders the page.
+- **Glossary tooltips:** in Beginner mode, terms like *undercut*, *pit loss*, *stint*,
+  *safety car* and *Monte Carlo* get a dotted underline. Hover or tab to them for a
+  plain-English definition (keyboard users get it on focus).
+- **Share cards (`cards.js`):** verdicts, what-ifs and predictions can be exported as
+  PNGs in 1080×1350 (Instagram-style portrait) or 1200×675 (X/LinkedIn landscape).
+  They're drawn with the Canvas API (`fillText`, `fillRect`, word wrapping done by
+  measuring text width) and saved with `canvas.toDataURL("image/png")`. Every card
+  carries the LAP ZERO wordmark and the data credit / unofficial notice. Examples:
+  `docs/card-verdict-portrait.png`, `docs/card-verdict-landscape.png`.
+
+**Check still to do (needs you):** show a card to a friend who doesn't watch F1.
+Can they tell what it means?
