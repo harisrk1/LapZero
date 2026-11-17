@@ -126,6 +126,17 @@ def wrong_list(race: RaceData, lap_rmse: dict, hits: dict, sim: dict) -> list[di
     return misses[:WRONG_LIST_SIZE]
 
 
+def _prediction_score(race: RaceData) -> dict | None:
+    from .predict import load_prediction, score
+    rec = load_prediction(race.meta["year"], race.meta["round"])
+    if rec is None:
+        return None
+    sc = score(rec["prediction"], race)
+    return {"kind": "backtest" if rec["prediction"].get("backtest") else "locked",
+            "verified": rec["verified"], "sha256": rec["sha256"],
+            "stop_count_accuracy": sc["stop_count_accuracy"], "mean_pit_lap_error": sc["mean_pit_lap_error"]}
+
+
 def race_accuracy(race: RaceData) -> dict:
     lap = lap_time_rmse(race)
     hits = pit_window_hits(race)
@@ -136,7 +147,7 @@ def race_accuracy(race: RaceData) -> dict:
         "pit_window": {k: v for k, v in hits.items() if k != "detail"},
         "pit_window_detail": hits["detail"],
         "simulator": {k: sim[k] for k in ("order_correlation", "time_mae", "finishers", "overtake_delta")},
-        "predictions": None,                      # filled once predictions exist (Phase 9)
+        "predictions": _prediction_score(race),
         "wrong": wrong_list(race, lap, hits, sim),
     }
 
@@ -196,6 +207,10 @@ def main(argv: list[str] | None = None) -> None:
         print(f"  pit-window hit rate: {pw['hit_rate']} over {pw['stops']} green first stops ({pw['source']})")
         s = r["simulator"]
         print(f"  simulator: order correlation {s['order_correlation']}, time MAE {s['time_mae']} s")
+        if r["predictions"]:
+            pr = r["predictions"]
+            print(f"  pre-race prediction ({pr['kind']}): stop count right {pr['stop_count_accuracy']}, "
+                  f"first-stop error {pr['mean_pit_lap_error']} laps")
         for w in r["wrong"]:
             print(f"  WRONG: {w['what']}. Likely: {w['why']}.")
     print("\n" + rec["summary"])

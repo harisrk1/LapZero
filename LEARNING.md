@@ -379,3 +379,46 @@ real-world lesson: a cheap SC stop is very hard to beat.
   its alternatives, not the result: you can win despite a costly call.
 - *Why Monte Carlo for confidence?* A 0.4 s "cost" might be noise. If the
   verdict flips in half the random runs, it's low confidence and we say so.
+
+---
+
+## Phase 9: Pre-race predictions and locking (`predict.py`)
+
+**What:** before a race, predict each team's strategy from practice data, give
+plan probabilities, and lock the prediction so it can't be changed after the start.
+
+**Key ideas**
+- **Long runs:** ≥ 5 consecutive practice laps within 107% on one set. Teams hide
+  their fuel loads, so absolute lap times lie, but *how fast laps slow down*
+  during a run still shows tyre wear.
+- **Fuel inside a run:** the car burns 0.06 s/lap of fuel during a run, which
+  hides some wear. Each run gets its own intercept (unknown fuel and driver), one
+  slope per compound is fitted, and FUEL_EFFECT is added back. Demo truth is soft
+  0.07–0.09, medium 0.045–0.06, hard 0.03–0.04 s/lap; we get 0.086 / 0.058 / 0.036.
+- **Blending with priors:** `b = (n x measured + 30 x prior) / (n + 30)`. A prior
+  (last year's race at this circuit, else typical values) counts as 30 laps of
+  evidence, so a single noisy run can't dominate. Team wear multipliers are shrunk
+  toward the field the same way.
+- **Monte Carlo over uncertainty:** 500 times: draw wear, offsets and pit loss from
+  their standard errors, maybe add an SC (a cheap lap to pit on), re-run the
+  optimizer. "S-S-M wins 27%" means it was best in 27% of those plausible worlds.
+- **Locking:** saved with a UTC timestamp and a **SHA-256** fingerprint of its
+  content. After the race start, `lock()` refuses to write. The files are committed,
+  so git history proves when they existed. Any later edit breaks the hash, and
+  `load_prediction` reports `verified: false`.
+- **Backtests** (predicting a past race from its practice only) are saved separately
+  in `predictions/backtests/` and always labelled, never passed off as locked.
+
+**Demo backtest scores:** stop count right for 32 / 37 / 58% of drivers, first-stop
+error ~4–6 laps. The demo teams follow fixed scripts rather than the optimum,
+which caps these numbers. With real teams (who do run strategy models) expect
+better.
+
+**Interview questions**
+- *How do you prove a prediction wasn't edited after the race?* Hash plus
+  timestamp, committed to git before the start. Change anything and the hash
+  no longer matches.
+- *Why can't practice give absolute pace?* Unknown fuel loads (and engine modes).
+  Differences *within* a run are still informative.
+- *What's a prior?* What you believe before seeing this race's data; it stops thin
+  data from producing wild numbers.

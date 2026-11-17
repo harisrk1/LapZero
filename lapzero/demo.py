@@ -250,18 +250,17 @@ def _practice(rnd: int, session: str) -> pd.DataFrame:
                                 if s_idx == 2 else [(rng.choice(["MEDIUM", "SOFT"]), 5)])
         for comp, n in runs:
             stint += 1
-            fuel_laps = rng.uniform(5, 45)         # unknown fuel load
+            fuel_laps = rng.uniform(20, 45)        # unknown fuel load, burns off during the run
             for k in range(n + 2):                 # out-lap + n push laps + in-lap
                 a = k + 1
                 t = (TRUTH_BASE + pace[d] + _tyre(comp, a, deg_mult)
-                     + FUEL_EFFECT * fuel_laps - 0.3 * (s_idx - 1) + rng.normal(0, LAP_NOISE))
+                     + FUEL_EFFECT * (fuel_laps - k) - 0.3 * (s_idx - 1) + rng.normal(0, LAP_NOISE))
                 pout, pin = k == 0, k == n + 1
                 if pout or pin:
                     t += 12.0
                 start = t_clock
                 t_clock += t
                 rows.append((d, start, t_clock, t, comp, a, stint, pin, pout))
-            fuel_laps = 0
             t_clock += rng.uniform(300, 900)       # in the garage
     df = pd.DataFrame(rows, columns=["Driver", "start", "end", "lt", "Compound", "TyreLife",
                                      "Stint", "pin", "pout"])

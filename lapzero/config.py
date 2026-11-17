@@ -95,6 +95,11 @@ PASS_GAP_MAX = 1.5             # s: only cars this close on the previous lap cou
 WHATIF_MC_RUNS = 200
 PREDICT_MC_RUNS = 500
 LONG_RUN_MIN_LAPS = 5          # practice long run: >= 5 consecutive laps on one set
+PRIOR_LAPS = 30                # a prior counts as this many laps of evidence when blending
+DEFAULT_SC_PROBABILITY = 0.5   # chance of at least one SC/VSC when a circuit has no history
+OFFSET_PRIOR_SE = 0.15         # s, uncertainty of a prior compound offset (Monte Carlo)
+PIT_LOSS_PRIOR_SE = 1.0        # s, uncertainty of the pit loss (Monte Carlo)
+PREDICT_MAX_STOPS_MC = 2       # Monte Carlo samples search 1-2 stops (3-stops ~never win, 10x slower)
 ACCURACY_TRAIN_FRACTION = 0.6  # fit on laps <= 60% of the race, test on the rest
 WRONG_LIST_SIZE = 3            # "Where we got it wrong": the 3 biggest misses
 

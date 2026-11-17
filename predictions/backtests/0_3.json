@@ -1,0 +1,312 @@
+{
+  "prediction": {
+    "alternatives": [
+      {
+        "compounds": [
+          "HARD",
+          "MEDIUM"
+        ],
+        "delta": 0.0,
+        "label": "H-M",
+        "n_stops": 1,
+        "stops": [
+          36
+        ],
+        "total_time": 5707.167,
+        "windows": [
+          {
+            "close": 39,
+            "open": 33
+          }
+        ]
+      },
+      {
+        "compounds": [
+          "SOFT",
+          "HARD"
+        ],
+        "delta": 4.756,
+        "label": "S-H",
+        "n_stops": 1,
+        "stops": [
+          19
+        ],
+        "total_time": 5711.922,
+        "windows": [
+          {
+            "close": 22,
+            "open": 17
+          }
+        ]
+      },
+      {
+        "compounds": [
+          "HARD",
+          "SOFT"
+        ],
+        "delta": 4.756,
+        "label": "H-S",
+        "n_stops": 1,
+        "stops": [
+          42
+        ],
+        "total_time": 5711.922,
+        "windows": [
+          {
+            "close": 44,
+            "open": 39
+          }
+        ]
+      }
+    ],
+    "backtest": true,
+    "best": {
+      "compounds": [
+        "MEDIUM",
+        "HARD"
+      ],
+      "delta": 0.0,
+      "label": "M-H",
+      "n_stops": 1,
+      "stops": [
+        25
+      ],
+      "total_time": 5707.167,
+      "windows": [
+        {
+          "close": 28,
+          "open": 22
+        }
+      ]
+    },
+    "created_utc": "2026-11-17T15:53:28.448000+00:00",
+    "event": "Cedar Ridge Grand Prix",
+    "inputs": {
+      "long_runs": {
+        "HARD": {
+          "b": 0.015401377627889845,
+          "laps": 88,
+          "runs": 8,
+          "se_b": 0.00764303643866553
+        },
+        "MEDIUM": {
+          "b": 0.04322684406475935,
+          "laps": 254,
+          "runs": 38,
+          "se_b": 0.00637783139262912
+        },
+        "SOFT": {
+          "b": 0.10030734035715966,
+          "laps": 70,
+          "runs": 14,
+          "se_b": 0.018625879769771404
+        }
+      },
+      "pit_loss": 22.0,
+      "prior": "typical values"
+    },
+    "monte_carlo_runs": 500,
+    "probabilities": [
+      {
+        "label": "M-H",
+        "probability": 0.3,
+        "typical_stops": [
+          25
+        ]
+      },
+      {
+        "label": "S-M-M",
+        "probability": 0.166,
+        "typical_stops": [
+          15,
+          38
+        ]
+      },
+      {
+        "label": "S-H",
+        "probability": 0.082,
+        "typical_stops": [
+          18
+        ]
+      },
+      {
+        "label": "S-S-H",
+        "probability": 0.076,
+        "typical_stops": [
+          17,
+          34
+        ]
+      }
+    ],
+    "race_start_utc": "2026-04-05T14:00:00",
+    "round": 3,
+    "sc_probability": 0.5,
+    "teams": {
+      "Apex Racing": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          28
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          25
+        ],
+        "wear_vs_field": 1.021
+      },
+      "Cobalt": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          28
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          25
+        ],
+        "wear_vs_field": 1.175
+      },
+      "Halcyon": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          30
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          26
+        ],
+        "wear_vs_field": 0.733
+      },
+      "Ironbark": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          28
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          25
+        ],
+        "wear_vs_field": 0.947
+      },
+      "Kestrel": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          27
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          25
+        ],
+        "wear_vs_field": 1.245
+      },
+      "Meridian": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          27
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          24
+        ],
+        "wear_vs_field": 1.259
+      },
+      "Nordlys": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          28
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          25
+        ],
+        "wear_vs_field": 0.991
+      },
+      "Solaris": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          28
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          25
+        ],
+        "wear_vs_field": 1.035
+      },
+      "Tempest": {
+        "compounds": [
+          "MEDIUM",
+          "HARD",
+          "HARD"
+        ],
+        "first_window": [
+          13,
+          19
+        ],
+        "label": "M-H-H",
+        "n_stops": 2,
+        "stops": [
+          16,
+          38
+        ],
+        "wear_vs_field": 1.4
+      },
+      "Vortex GP": {
+        "compounds": [
+          "MEDIUM",
+          "HARD"
+        ],
+        "first_window": [
+          22,
+          28
+        ],
+        "label": "M-H",
+        "n_stops": 1,
+        "stops": [
+          25
+        ],
+        "wear_vs_field": 1.02
+      }
+    },
+    "total_laps": 61,
+    "year": 0
+  },
+  "sha256": "1c150c508f1a64ea89c84b5cf8601fc8eff2bc4add13bb400d7aa0251608d296"
+}

@@ -1,0 +1,355 @@
+{
+  "prediction": {
+    "alternatives": [
+      {
+        "compounds": [
+          "SOFT",
+          "MEDIUM",
+          "SOFT"
+        ],
+        "delta": 0.0,
+        "label": "S-M-S",
+        "n_stops": 2,
+        "stops": [
+          18,
+          39
+        ],
+        "total_time": 5332.864,
+        "windows": [
+          {
+            "close": 20,
+            "open": 15
+          },
+          {
+            "close": 42,
+            "open": 37
+          }
+        ]
+      },
+      {
+        "compounds": [
+          "MEDIUM",
+          "SOFT",
+          "SOFT"
+        ],
+        "delta": 0.0,
+        "label": "M-S-S",
+        "n_stops": 2,
+        "stops": [
+          21,
+          39
+        ],
+        "total_time": 5332.864,
+        "windows": [
+          {
+            "close": 24,
+            "open": 18
+          },
+          {
+            "close": 42,
+            "open": 37
+          }
+        ]
+      },
+      {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "HARD"
+        ],
+        "delta": 1.366,
+        "label": "S-S-H",
+        "n_stops": 2,
+        "stops": [
+          17,
+          34
+        ],
+        "total_time": 5334.23,
+        "windows": [
+          {
+            "close": 20,
+            "open": 14
+          },
+          {
+            "close": 37,
+            "open": 30
+          }
+        ]
+      }
+    ],
+    "backtest": true,
+    "best": {
+      "compounds": [
+        "SOFT",
+        "SOFT",
+        "MEDIUM"
+      ],
+      "delta": 0.0,
+      "label": "S-S-M",
+      "n_stops": 2,
+      "stops": [
+        18,
+        36
+      ],
+      "total_time": 5332.864,
+      "windows": [
+        {
+          "close": 20,
+          "open": 15
+        },
+        {
+          "close": 39,
+          "open": 33
+        }
+      ]
+    },
+    "created_utc": "2026-11-17T15:53:19.173875+00:00",
+    "event": "Port Aurora Grand Prix",
+    "inputs": {
+      "long_runs": {
+        "HARD": {
+          "b": 0.036390162339100696,
+          "laps": 81,
+          "runs": 7,
+          "se_b": 0.00753497838048336
+        },
+        "MEDIUM": {
+          "b": 0.05770069424822061,
+          "laps": 261,
+          "runs": 38,
+          "se_b": 0.005884025461025775
+        },
+        "SOFT": {
+          "b": 0.0859251556999942,
+          "laps": 75,
+          "runs": 15,
+          "se_b": 0.017216837579357276
+        }
+      },
+      "pit_loss": 22.0,
+      "prior": "typical values"
+    },
+    "monte_carlo_runs": 500,
+    "probabilities": [
+      {
+        "label": "S-S-M",
+        "probability": 0.272,
+        "typical_stops": [
+          18,
+          36
+        ]
+      },
+      {
+        "label": "S-S-H",
+        "probability": 0.152,
+        "typical_stops": [
+          16,
+          32
+        ]
+      },
+      {
+        "label": "S-M-M",
+        "probability": 0.132,
+        "typical_stops": [
+          15,
+          36
+        ]
+      },
+      {
+        "label": "M-H",
+        "probability": 0.088,
+        "typical_stops": [
+          24
+        ]
+      }
+    ],
+    "race_start_utc": "2026-03-08T14:00:00",
+    "round": 1,
+    "sc_probability": 0.5,
+    "teams": {
+      "Apex Racing": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          20
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          36
+        ],
+        "wear_vs_field": 1.027
+      },
+      "Cobalt": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          21
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          36
+        ],
+        "wear_vs_field": 0.96
+      },
+      "Halcyon": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          20
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          36
+        ],
+        "wear_vs_field": 1.116
+      },
+      "Ironbark": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          22
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          37
+        ],
+        "wear_vs_field": 0.733
+      },
+      "Kestrel": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          22
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          37
+        ],
+        "wear_vs_field": 0.733
+      },
+      "Meridian": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          21
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          36
+        ],
+        "wear_vs_field": 0.964
+      },
+      "Nordlys": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          20
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          36
+        ],
+        "wear_vs_field": 1.137
+      },
+      "Solaris": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "HARD"
+        ],
+        "first_window": [
+          14,
+          18
+        ],
+        "label": "S-S-H",
+        "n_stops": 2,
+        "stops": [
+          16,
+          32
+        ],
+        "wear_vs_field": 1.298
+      },
+      "Tempest": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "HARD"
+        ],
+        "first_window": [
+          14,
+          19
+        ],
+        "label": "S-S-H",
+        "n_stops": 2,
+        "stops": [
+          16,
+          32
+        ],
+        "wear_vs_field": 1.205
+      },
+      "Vortex GP": {
+        "compounds": [
+          "SOFT",
+          "SOFT",
+          "MEDIUM"
+        ],
+        "first_window": [
+          15,
+          22
+        ],
+        "label": "S-S-M",
+        "n_stops": 2,
+        "stops": [
+          18,
+          37
+        ],
+        "wear_vs_field": 0.733
+      }
+    },
+    "total_laps": 57,
+    "year": 0
+  },
+  "sha256": "64e5b3235b5254f43fe8f804e16caf97e966fc20f2537bbb3f5472df5ab05277"
+}
