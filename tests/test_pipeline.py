@@ -34,3 +34,12 @@ def test_published_contents(tmp_path):
     assert len(presets) == 3 and all("gap_chart" in p["result"] for p in presets)
     verdicts = json.loads(paths["verdicts"].read_text())
     assert verdicts["verdicts"] and verdicts["note"]
+
+
+def test_latest_finished_round():
+    from datetime import datetime, timezone
+
+    from lapzero.pipeline import latest_finished_round
+    assert latest_finished_round(0, now=datetime(2026, 3, 1, tzinfo=timezone.utc)) is None
+    assert latest_finished_round(0, now=datetime(2026, 3, 23, tzinfo=timezone.utc)) == 2
+    assert latest_finished_round(0, now=datetime(2026, 12, 1, tzinfo=timezone.utc)) == 3

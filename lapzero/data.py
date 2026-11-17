@@ -200,7 +200,9 @@ def schedule(year: int) -> list[dict]:
         "round": int(r["RoundNumber"]), "event": str(r["EventName"]),
         "location": str(r["Location"]), "date": str(pd.Timestamp(r["EventDate"]).date()),
         "is_sprint": "sprint" in str(r.get("EventFormat", "")).lower(),
-        "race_start_utc": str(r["RaceStartUTC"].isoformat()) if "RaceStartUTC" in r else None,
+        "race_start_utc": (str(r["RaceStartUTC"].isoformat()) if "RaceStartUTC" in r
+                           else str(pd.Timestamp(r["Session5DateUtc"]).isoformat())
+                           if pd.notna(r.get("Session5DateUtc")) else None),
     } for r in rows]
 
 

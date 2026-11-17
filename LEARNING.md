@@ -633,3 +633,26 @@ names, text size, and tests for the real FastF1 path using a fake FastF1 (covera
 **Interview question**
 - *How do you know the app is fast?* I measured it: every tab renders in under
   0.2 s, a what-if takes under 40 ms and 200 Monte Carlo runs about 0.7 s.
+
+---
+
+## Phase 18: Portfolio and launch
+
+- **README:** GIF, screenshots, the model with its formulas, the accuracy record
+  (with its misses), limitations, architecture, how to run and deploy.
+- **About page** in the app: what Lap Zero is, how it works in five steps, the live
+  accuracy sentence, limitations, data credit and legal notice.
+- **Deployment:** `render.yaml` (Render blueprint, free plan) and `Procfile`
+  (Railway). The server is one command: `uvicorn lapzero.api:app`.
+- **Automation (GitHub Actions):** `tests.yml` runs the tests on every push and
+  fails under 80% coverage; `publish-after-race.yml` publishes the latest finished race
+  every Monday and commits the JSON; `lock-prediction.yml` locks the next race's
+  prediction every Saturday evening. New helpers: `pipeline --latest`, `predict --next`.
+- **Launch post draft:** `docs/LAUNCH_POST.md`.
+
+**Interview questions**
+- *Why commit published JSON and predictions from a bot?* The repo becomes the
+  public, timestamped record: anyone can see when each prediction was locked and
+  that it was never edited.
+- *What's a cron schedule?* A time rule like `43 20 * * 6` (20:43 UTC every Saturday)
+  that tells the scheduler when to run a job.

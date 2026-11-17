@@ -21,6 +21,7 @@ import argparse
 import json
 import math
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -137,18 +138,34 @@ def publish_season(year: int, root: Path = PUBLISHED_DIR) -> Path:
     return path
 
 
+def latest_finished_round(year: int, now: datetime | None = None) -> int | None:
+    """Last round whose race day is at least a day ago (timing data needs time to appear)."""
+    now = now or datetime.now(timezone.utc)
+    done = [r["round"] for r in schedule(year)
+            if datetime.fromisoformat(r["date"]).replace(tzinfo=timezone.utc) + timedelta(days=1) <= now]
+    return max(done) if done else None
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Publish all JSON for a race.")
     p.add_argument("--demo", action="store_true", help="publish every demo round and the demo season")
     p.add_argument("--year", type=int)
     p.add_argument("--round", type=int)
+    p.add_argument("--latest", action="store_true", help="the most recent race that has finished (for automation)")
     a = p.parse_args(argv)
     if a.demo:
         jobs = [(DEMO_YEAR, r["round"]) for r in schedule(DEMO_YEAR)]
+    elif a.latest:
+        year = a.year or datetime.now(timezone.utc).year
+        rnd = latest_finished_round(year)
+        if rnd is None:
+            print(f"No finished {year} race yet.")
+            return
+        jobs = [(year, rnd)]
     elif a.year and a.round:
         jobs = [(a.year, a.round)]
     else:
-        p.error("give --demo, or --year and --round")
+        p.error("give --demo, --latest, or --year and --round")
     for year, rnd in jobs:
         t0 = time.perf_counter()
         try:

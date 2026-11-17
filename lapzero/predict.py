@@ -226,6 +226,11 @@ def fingerprint(body: dict) -> str:
     return hashlib.sha256(_canonical(body).encode()).hexdigest()
 
 
+def _utc(ts) -> pd.Timestamp:
+    t = pd.Timestamp(ts)
+    return t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")
+
+
 def path_for(year: int, rnd: int, backtest: bool = False) -> Path:
     return (BACKTEST_DIR if backtest else PREDICTIONS_DIR) / f"{year}_{rnd}.json"
 
@@ -241,8 +246,7 @@ def lock(year: int, rnd: int, now: datetime | None = None, backtest: bool = Fals
     body = predict(year, rnd, **kw)
     start = body.get("race_start_utc")
     if not backtest and start:
-        start_dt = pd.Timestamp(start).tz_localize("UTC") if pd.Timestamp(start).tzinfo is None else pd.Timestamp(start)
-        if now >= start_dt:
+        if now >= _utc(start):
             raise PredictionLocked(f"The {body['event']} has started ({start}). Predictions are locked "
                                    "and can't be created or changed after the start.")
     body["created_utc"] = now.isoformat()
@@ -297,8 +301,17 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--year", type=int, default=DEMO_YEAR)
     p.add_argument("--round", type=int, default=1)
     p.add_argument("--backtest", action="store_true", help="predict a past race from its practice only")
+    p.add_argument("--next", action="store_true", help="lock the next upcoming race (for automation)")
     a = p.parse_args(argv)
     year = DEMO_YEAR if a.demo else a.year
+    if a.next:
+        year = a.year if a.year != DEMO_YEAR else datetime.now(timezone.utc).year
+        upcoming = [r for r in schedule(year) if r.get("race_start_utc") is None
+                    or _utc(r["race_start_utc"]) > pd.Timestamp.now(tz="UTC")]
+        if not upcoming:
+            print(f"No upcoming {year} race.")
+            return
+        a.round = upcoming[0]["round"]
     try:
         rec = lock(year, a.round, backtest=a.backtest or year == DEMO_YEAR)
     except PredictionLocked as exc:
