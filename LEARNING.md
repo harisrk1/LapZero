@@ -478,3 +478,33 @@ plus `config` and `home`. Interactive docs are at `/docs`.
   wrong type (year=abc).
 - *Why cache live calls?* The same driver/lap is asked for repeatedly while scrubbing
   the replay, and each call is ~40 ms of maths.
+
+---
+
+## Phase 12: Web shell, routing and Replay (`web/`)
+
+**What:** the dashboard: top bar (LAP ZERO wordmark, season and race pickers,
+Beginner/Expert toggle), tabs, a Home page, the legal footer on every page, a hash
+router with deep links, and the Replay tab.
+
+**Key ideas**
+- **No build step, no framework:** plain HTML, CSS and JavaScript **ES modules**
+  (`import`/`export` natively in the browser). Each tab is a module in `js/views/`,
+  loaded only when opened (`import()`), so the first page loads fast.
+- **Hash router:** the part of the URL after `#` holds the whole view state, e.g.
+  `#/replay/0/1?driver=KAI&lap=31`. Changing it doesn't reload the page, and any
+  view can be shared by copying the link. While scrubbing laps, `history.replaceState`
+  updates the URL without filling the back-button history.
+- **Replay:** the timing tower is computed in the browser from the race's laps
+  (gaps = difference in elapsed time at the line). The engineer panel calls
+  `/api/call` for the focused driver and lap; the radio feed logs each new call
+  while playing. The stint chart only shows laps up to the cursor (no spoilers),
+  with the SC shaded. Keyboard: ←/→ and space.
+- **Beginner/Expert:** one toggle switches every message between its two variants.
+  The choice is remembered (in `localStorage`, wrapped in try/catch so private
+  browsing doesn't break it).
+
+**Interview questions**
+- *Why hash routing instead of server routes?* The server only serves static
+  files and the API; the browser handles navigation and every state is a shareable URL.
+- *Why lazy-load views?* The Home page shouldn't wait for the What-If code.
