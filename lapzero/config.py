@@ -47,6 +47,21 @@ PIT_LOSS_MAX = 35.0
 PIT_LOSS_WINDOW = 5            # reference pace = driver's median clean lap within +/-5 laps
 PIT_LOSS_FACTOR_SC = 0.45      # a stop under the safety car costs 45% of a green stop
 PIT_LOSS_FACTOR_VSC = 0.60     # ... and 60% under a virtual safety car
+PIT_LOSS_MIN_STOPS = 3         # need this many green-flag stops to trust the estimate
+
+MAD_SCALE = 1.4826             # MAD x 1.4826 = standard deviation for normal noise, so
+                               # "3 x MAD" drops laps more than ~3 sigma from the fit
+MIN_SHARED_DRIVERS = 3         # a compound's pace offset is only *fitted* if at least
+                               # this many drivers also ran the reference compound;
+                               # otherwise drivers' pace and compound pace can't be told apart
+
+# Typical dry-compound behaviour, used only when a race has too little data on a
+# compound (and as weak priors for predictions). offset is relative to SOFT.
+COMPOUND_PRIORS = {
+    "SOFT":   {"offset": 0.0, "b": 0.070, "q": 0.0020, "max_stint": 22},
+    "MEDIUM": {"offset": 0.5, "b": 0.045, "q": 0.0010, "max_stint": 32},
+    "HARD":   {"offset": 0.9, "b": 0.030, "q": 0.0005, "max_stint": 42},
+}
 
 # --------------------------------------------------------------------------- strategy (strategy.py)
 MIN_STINT = 5                  # laps

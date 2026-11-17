@@ -62,3 +62,55 @@ timing.
   run, so results and tests are reproducible.
 - *Why isolate FastF1 in one module?* Separation of concerns: the data source
   can change without touching the maths.
+
+---
+
+## Phase 2: Tyre model (`model.py`)
+
+**What:** cleans laps, removes the fuel effect, fits one joint tyre model for
+the whole race, estimates pit loss, and gives `predict_lap` and `stint_cost`.
+
+**Key ideas**
+- **Clean laps:** only laps that show true pace. No lap 1, in- or out-laps, SC/VSC
+  or red-flag laps, missing times, or laps slower than 107% of that driver's median.
+- **Fuel correction:** a car with more fuel is slower. `corrected = time - 0.06 x
+  laps_of_fuel_left`, so every lap is compared on an "empty tank" basis.
+- **Least squares:** we want numbers (driver pace, compound offsets, wear rates)
+  that make predicted lap times as close as possible to the real ones. Least
+  squares picks the numbers that minimise the *sum of squared errors*.
+  `numpy.linalg.lstsq` solves it in one step from a matrix `X` (one column per
+  unknown) and a vector `y` (the corrected lap times).
+- **The model:** `corrected = driver_offset + compound_offset + b x age + q x age²`.
+  `b` is steady wear and `q` makes wear speed up as the tyre ages (the "cliff").
+  The most-used compound is the reference (offset 0).
+- **Robust refit:** fit, drop laps whose error is more than 3 x MAD (median
+  absolute deviation, a spread measure that outliers can't drag around), then
+  refit. If a compound's `q` comes out negative (unphysical), refit it as a straight
+  line. If `b` is negative, clamp it to 0.
+- **Standard errors:** how sure we are about each number. Later phases (predictions,
+  verdict confidence) use them.
+- **Identifiability (an extra safeguard):** early in a race, before any stops,
+  each driver has only used one compound. Then "is this car fast, or is its
+  compound fast?" can't be answered from data. In that case the compound offset
+  is fixed at a typical value (`COMPOUND_PRIORS` in `config.py`) and the model
+  says so in `notes`.
+- **Pit loss:** for each green-flag stop, `(in-lap + out-lap) - 2 x driver's
+  normal lap`. Take the median (robust to one slow stop) and clamp to 15–35 s. Under
+  SC it's x0.45, under VSC x0.6, because everyone else is driving slowly too.
+- **Closed-form stint cost:** a stint's tyre time is a sum over ages. Using
+  `1+2+...+n = n(n+1)/2` and `1²+...+n² = n(n+1)(2n+1)/6`, any stint costs a few
+  multiplications instead of a loop. That's what makes Phase 3 fast.
+
+**Check result:** pit loss is 21.9 / 21.5 / 21.4 s on the three demo rounds
+(truth: 22.0). Wear curves are within 0.35 s of the truth at every age. Lap-time
+RMSE is ~0.26 s (demo noise: 0.25 s).
+
+**Interview questions**
+- *Why fit all drivers together instead of one by one?* Every lap teaches the
+  model about tyres, and driver pace is separated out by its own column.
+- *Why a fixed fuel effect instead of fitting it?* Before stops, fuel burn and
+  tyre wear both grow by one per lap, so the data can't tell them apart.
+- *Why median for pit loss?* One botched stop (a slow wheel nut) would drag a
+  mean but barely moves a median.
+- *What does RMSE 0.26 s mean?* A typical prediction is about a quarter of a
+  second off a real lap.
