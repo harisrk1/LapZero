@@ -254,3 +254,43 @@ match how fast the field really lapped. Using observed SC lap times fixed it.
   alternatives mean nothing.
 - *What made it 40x faster?* Not repeating work: cache what doesn't change between
   runs, vectorise with numpy, and keep the hot loop on plain Python floats.
+
+---
+
+## Phase 6: Accuracy Record (`accuracy.py`)
+
+**What:** measures how good Lap Zero is, and lists its biggest misses.
+
+**Key ideas**
+- **Train/test split:** fit the tyre model on laps up to 60% of the race, then
+  predict the last 40% and measure the error (RMSE). Testing on the same laps the
+  model was fitted on would flatter it; holding data back is how you get an honest
+  number.
+- **Pit-window hit rate:** of the real *green-flag* first stops, how many fell
+  inside our window? SC stops are excluded because nobody plans those. When a
+  locked pre-race prediction exists (Phase 9) its windows are used; otherwise the
+  race model's windows, clearly labelled "hindsight".
+- **Simulator validation** comes from Phase 5.
+- **"Where we got it wrong":** misses from all three checks are scored on one
+  severity scale (2 places = 3 laps off a window = 0.3 s/lap bias) and the worst 3
+  are listed, each with a likely reason.
+
+**The one-sentence answer (demo season):**
+> Across 3 races, Lap Zero predicts unseen lap times to within 0.36 s (RMSE),
+> gets 45% of real first stops inside its pit window, and reproduces finishing
+> orders with 0.98 rank correlation.
+
+**Why 45% is fine to publish:** the demo teams follow fixed, deliberately imperfect
+plans (some stop 7 laps early to cover a rival, some extend). A model that
+*recommends* the optimal stop shouldn't match teams that don't follow it. The
+"wrong" list says exactly that. Publishing a modest number with reasons is more
+credible than a suspiciously perfect one.
+
+**Interview questions**
+- *Why not test on all laps?* The model was fitted on them, so it would partly
+  measure memory, not prediction.
+- *Why only green-flag first stops?* SC stops are reactions to a random event; no
+  pre-race window could predict them, and including them would punish the model
+  for the wrong thing.
+- *Why rank misses on a common scale?* So the list shows the most important
+  failures, not just the most numerous kind.
