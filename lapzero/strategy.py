@@ -26,8 +26,9 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .config import (
-    COMPOUND_LETTER, DEMO_YEAR, DRY_COMPOUNDS, FUEL_EFFECT, MAX_STOPS, MIN_STINT,
-    PIT_WINDOW_TOLERANCE, THREE_STOP_GRID, TOP_PLANS,
+    COMPOUND_LETTER, DEMO_YEAR, DRY_COMPOUNDS, FUEL_EFFECT, LIVE_LOOKAHEAD, LOW_CONFIDENCE_DELTA,
+    MAX_STOPS, MEDIUM_CONFIDENCE_DELTA, MIN_STINT, OUTLAP_PENALTY, PIT_WINDOW_TOLERANCE,
+    THREE_STOP_GRID, TOP_PLANS,
 )
 from .data import RaceData, load_race
 from .model import TyreModel, model_for
@@ -78,13 +79,14 @@ def _window(cost_by_lap: np.ndarray, laps: np.ndarray, best: float) -> tuple[int
 
 
 def search(model: TyreModel, driver: str | None, start: Start, pit_loss: np.ndarray | None = None,
-           max_stops: int = MAX_STOPS, need_two_compounds: bool = True):
+           max_stops: int = MAX_STOPS, need_two_compounds: bool = True, first_stop: int | None = None):
     """Score every plan from ``start``.
 
     Returns (plans, first_stop_curve):
     - plans: best Plan per compound sequence, fastest first
     - first_stop_curve: {lap: best total time if the *next* stop is on that lap}
     ``pit_loss[lap]`` is the cost of stopping at the end of ``lap`` (cheap under SC).
+    ``first_stop`` forces the next stop onto that lap (used by live calls).
     """
     T, L0 = model.total_laps, start.lap
     if T - L0 <= 0:
@@ -96,7 +98,8 @@ def search(model: TyreModel, driver: str | None, start: Start, pit_loss: np.ndar
     openings = ([(c, 0, frozenset({c})) for c in DRY_COMPOUNDS] if start.compound is None
                 else [(start.compound, start.age, frozenset(start.used) | {start.compound})])
     # Earliest first stop: mid-race you may box next lap; at the start a stint is >= MIN_STINT.
-    p_lo = L0 + 1 if start.compound is not None else L0 + MIN_STINT
+    # A fresh set always runs at least MIN_STINT laps (nobody stops twice in a row).
+    p_lo = L0 + max(1, MIN_STINT - start.age) if start.compound is not None else L0 + MIN_STINT
 
     plans: list[Plan] = []
     curve = {}
@@ -117,15 +120,18 @@ def search(model: TyreModel, driver: str | None, start: Start, pit_loss: np.ndar
         def ok(seq):
             return not need_two_compounds or len(used0 | set(seq)) >= 2
 
+        def at_first(laps):
+            return np.ones_like(laps, dtype=bool) if first_stop is None else laps == first_stop
+
         # 0 stops
-        if ok(()) and T - L0 <= cap0:
+        if first_stop is None and ok(()) and T - L0 <= cap0:
             plans.append(Plan((c0,), (), base + float(first(T))))
         if max_stops < 1:
             continue
 
         # 1 stop: every lap
         p = np.arange(p_lo, T - MIN_STINT + 1)
-        p = p[p - L0 <= cap0]
+        p = p[(p - L0 <= cap0) & at_first(p)]
         for c1 in DRY_COMPOUNDS:
             if not ok((c1,)) or not len(p):
                 continue
@@ -142,7 +148,7 @@ def search(model: TyreModel, driver: str | None, start: Start, pit_loss: np.ndar
         # 2 stops: every pair of laps
         g = np.arange(p_lo, T - MIN_STINT + 1)
         p1, p2 = np.meshgrid(g, g, indexing="ij")
-        valid = (p2 - p1 >= MIN_STINT) & (p1 - L0 <= cap0)
+        valid = (p2 - p1 >= MIN_STINT) & (p1 - L0 <= cap0) & at_first(p1)
         for c1, c2 in itertools.product(DRY_COMPOUNDS, repeat=2):
             if not ok((c1, c2)):
                 continue
@@ -163,8 +169,11 @@ def search(model: TyreModel, driver: str | None, start: Start, pit_loss: np.ndar
 
         # 3 stops: 2-lap grid
         g3 = np.arange(p_lo, T - MIN_STINT + 1, THREE_STOP_GRID)
+        if first_stop is not None and first_stop not in g3:
+            g3 = np.sort(np.append(g3, first_stop))
         q1, q2, q3 = np.meshgrid(g3, g3, g3, indexing="ij")
-        valid3 = ((q2 - q1 >= MIN_STINT) & (q3 - q2 >= MIN_STINT) & (q1 - L0 <= cap0))
+        valid3 = ((q2 - q1 >= MIN_STINT) & (q3 - q2 >= MIN_STINT) & (q1 - L0 <= cap0)
+                  & at_first(q1))
         for c1, c2, c3 in itertools.product(DRY_COMPOUNDS, repeat=3):
             if not ok((c1, c2, c3)):
                 continue
@@ -233,6 +242,192 @@ def real_plan(race: RaceData, driver: str) -> Plan:
     stops = tuple(int(x) for x in d.loc[d["pit_in"], "lap"])
     stops = tuple(s for s in stops if s < race.total_laps)
     return Plan(comps, stops, float(d["time_s"].sum()))
+
+
+# --------------------------------------------------------------------------- live calls (Phase 4)
+def current_state(race: RaceData, driver: str, lap: int) -> Start:
+    """The driver's tyre situation at the end of ``lap``."""
+    d = race.driver_laps(driver)
+    d = d[d["lap"] <= lap].sort_values("lap")
+    if lap <= 0 or d.empty:
+        return Start()
+    row = d.iloc[-1]
+    used = set(d.loc[d["compound"].isin(DRY_COMPOUNDS), "compound"])
+    comp, age = str(row["compound"]), int(row["tyre_age"])
+    if bool(row["pit_in"]):                 # stopped at the end of this lap: fresh set
+        nxt = race.driver_laps(driver)
+        nxt = nxt[nxt["lap"] == lap + 1]
+        comp = str(nxt["compound"].iloc[0]) if len(nxt) else comp
+        age = 0
+    if comp in DRY_COMPOUNDS:
+        used.add(comp)
+    return Start(lap=int(lap), compound=comp, age=age, used=frozenset(used))
+
+
+def live_model(race: RaceData, lap: int) -> TyreModel:
+    """Model using only what was known at the end of ``lap`` (no peeking ahead)."""
+    return model_for(race, upto_lap=max(int(lap), 1))
+
+
+def _confidence(margin: float) -> str:
+    if margin < LOW_CONFIDENCE_DELTA:
+        return "low"
+    return "medium" if margin < MEDIUM_CONFIDENCE_DELTA else "high"
+
+
+def _neighbours(race: RaceData, driver: str, lap: int) -> tuple[dict | None, dict | None]:
+    """Cars directly ahead and behind on the road at the end of ``lap``."""
+    d = race.laps[race.laps["lap"] == lap].sort_values("end_time_s").reset_index(drop=True)
+    if driver not in set(d["driver"]):
+        return None, None
+    i = int(d.index[d["driver"] == driver][0])
+    me = d.loc[i, "end_time_s"]
+
+    def car(j):
+        if j < 0 or j >= len(d):
+            return None
+        r = d.loc[j]
+        return {"driver": r["driver"], "gap": round(float(abs(r["end_time_s"] - me)), 3),
+                "compound": r["compound"], "tyre_age": int(r["tyre_age"]), "pitting": bool(r["pit_in"])}
+    return car(i - 1), car(i + 1)
+
+
+def undercut(race: RaceData, model: TyreModel, driver: str, lap: int, new_compound: str) -> dict:
+    """Undercut on the car ahead, and the threat from the car behind.
+
+    If we box at the end of the next lap, our out-lap is on new tyres while
+    the rival does one more lap on old ones. gain = rival's next lap on old
+    tyres - (our out-lap on new tyres + OUTLAP_PENALTY). It's ON when the gain
+    beats the gap. The threat is the same sum from the car behind's side.
+    """
+    me = current_state(race, driver, lap)
+    ahead, behind = _neighbours(race, driver, lap)
+    target = lap + 2                                     # the out-lap after boxing next lap
+    out = {"ahead": None, "behind": None}
+    if me.compound not in DRY_COMPOUNDS or new_compound not in DRY_COMPOUNDS:
+        return out
+    our_new = float(model.predict_lap(driver, new_compound, 1, target)) + OUTLAP_PENALTY
+    if ahead and ahead["compound"] in DRY_COMPOUNDS and not ahead["pitting"]:
+        rival_old = float(model.predict_lap(ahead["driver"], ahead["compound"], ahead["tyre_age"] + 2, target))
+        gain = rival_old - our_new
+        out["ahead"] = {**ahead, "gain": round(gain, 3), "on": bool(gain > ahead["gap"])}
+    if behind and behind["compound"] in DRY_COMPOUNDS and not behind["pitting"] and me.compound in DRY_COMPOUNDS:
+        our_old = float(model.predict_lap(driver, me.compound, me.age + 2, target))
+        their_new = float(model.predict_lap(behind["driver"], new_compound, 1, target)) + OUTLAP_PENALTY
+        gain = our_old - their_new
+        out["behind"] = {**behind, "gain": round(gain, 3), "threat": bool(gain > behind["gap"])}
+    return out
+
+
+def live_call(race: RaceData, driver: str, lap: int, model: TyreModel | None = None) -> dict:
+    """The pit-wall call for ``driver`` at the end of ``lap``.
+
+    Compares boxing this lap, boxing in k laps (k <= 10), stopping later and
+    not stopping again, each with its best follow-up plan.
+    """
+    if driver not in race.drivers:
+        raise KeyError(driver)
+    T = race.total_laps
+    lap = max(0, min(int(lap), T - 1))
+    model = model or live_model(race, lap)
+    state = current_state(race, driver, lap)
+    status = race.neutralised(lap)
+    base = {"driver": driver, "lap": lap, "laps_left": T - lap, "status": status or "GREEN",
+            "tyre": {"compound": state.compound, "age": state.age, "used": sorted(state.used)}}
+    if lap > 0 and lap > int(race.driver_laps(driver)["lap"].max()):
+        return base | {"action": "OUT", "reason": "retired"}
+    if state.compound is not None and state.compound not in DRY_COMPOUNDS:
+        return base | {"action": "NO CALL", "reason": "Wet or unknown tyres: not modelled."}
+
+    loss = np.full(T + 1, model.pit_loss)
+    if status:
+        loss[lap + 1] = model.pit_loss_under(status)
+    plans, curve = search(model, driver, state, pit_loss=loss)
+    if not plans:
+        return base | {"action": "STAY OUT", "reason": "No legal plan found; run to the flag."}
+    best = plans[0]
+
+    nxt = lap + 1
+    options = {"box_now": curve.get(nxt)}
+    for k in range(1, LIVE_LOOKAHEAD + 1):
+        options[f"box_in_{k}"] = curve.get(nxt + k)
+    later = [v for p, v in curve.items() if p > nxt + LIVE_LOOKAHEAD]
+    options["box_later"] = min(later) if later else None
+    no_stop = next((pl for pl in plans if not pl.stops), None)
+    options["no_more_stops"] = no_stop.total_time if no_stop else None
+    valid = {k: v for k, v in options.items() if v is not None and np.isfinite(v)}
+    if not valid:
+        return base | {"action": "STAY OUT", "reason": "No legal plan found; run to the flag."}
+    choice = min(valid, key=valid.get)
+    best_t = valid[choice]
+    deltas = {k: round(v - best_t, 3) for k, v in valid.items()}
+
+    if choice == "box_now":
+        action, k = "BOX", 0
+    elif choice.startswith("box_in_"):
+        k = int(choice.rsplit("_", 1)[1])
+        action = f"BOX IN {k}"
+    else:
+        action, k = "STAY OUT", None
+    boxing = choice == "box_now"
+    alt = [v for kk, v in valid.items() if (kk == "box_now") != boxing]
+    margin = (min(alt) - best_t) if alt else float("inf")
+
+    box_now_plan = None
+    if "box_now" in valid:
+        fp, _ = search(model, driver, state, pit_loss=loss, first_stop=nxt)
+        box_now_plan = fp[0] if fp else None
+    follow = box_now_plan if boxing else best
+    new_comp = (follow.compounds[1] if follow and len(follow.compounds) > 1
+                else (box_now_plan.compounds[1] if box_now_plan else "HARD"))
+    uc = undercut(race, model, driver, lap, new_comp)
+
+    return base | {
+        "action": action, "box_in": k, "confidence": _confidence(margin),
+        "margin": round(float(margin), 3) if np.isfinite(margin) else None,
+        "deltas": deltas, "next_compound": new_comp,
+        "pit_loss": round(float(loss[nxt]), 2),
+        "best_plan": best.to_dict(), "box_now_plan": box_now_plan.to_dict() if box_now_plan else None,
+        "alternatives": [pl.to_dict() for pl in plans[:5]],
+        "undercut": uc, "model_upto_lap": model.fitted_upto_lap,
+    }
+
+
+def parse_plan(text: str) -> tuple[tuple[str, ...], tuple[int, ...]]:
+    """'M-H:24' or 'S-M-S:15,35' -> (compounds, stops)."""
+    letters = {v: k for k, v in COMPOUND_LETTER.items()}
+    try:
+        seq, _, laps = text.strip().upper().partition(":")
+        comps = tuple(letters[x] for x in seq.split("-"))
+        stops = tuple(int(x) for x in laps.split(",") if x.strip()) if laps else ()
+    except (KeyError, ValueError) as exc:
+        raise ValueError(f"Can't read plan {text!r}. Use a form like M-H:24 or S-M-S:15,35.") from exc
+    if len(stops) != len(comps) - 1 or list(stops) != sorted(stops):
+        raise ValueError(f"Plan {text!r} needs one increasing pit lap per tyre change.")
+    return comps, stops
+
+
+def simulate(race: RaceData, plan: str, driver: str | None = None, model: TyreModel | None = None) -> dict:
+    """Score a single-car plan against the optimum (no traffic: see sim.py for that)."""
+    model = model or model_for(race)
+    comps, stops = parse_plan(plan)
+    T = race.total_laps
+    if stops and (stops[0] < 1 or stops[-1] >= T):
+        raise ValueError(f"Pit laps must be between 1 and {T - 1}.")
+    warnings = []
+    bounds = [0] + list(stops) + [T]
+    for k, c in enumerate(comps):
+        n = bounds[k + 1] - bounds[k]
+        if n > model.compounds[c].max_stint:
+            warnings.append(f"{c} stint of {n} laps is past its max ({model.compounds[c].max_stint}).")
+        if n < MIN_STINT:
+            warnings.append(f"Stint {k + 1} is only {n} laps.")
+    if len(set(comps)) < 2:
+        warnings.append("A dry race needs two different compounds.")
+    t = plan_time(model, driver, comps, stops)
+    best = optimize(race, driver, model)[0]
+    return {"plan": Plan(comps, stops, t).to_dict(), "best": best.to_dict(),
+            "delta": round(t - best.total_time, 3), "warnings": warnings}
 
 
 def main(argv: list[str] | None = None) -> None:

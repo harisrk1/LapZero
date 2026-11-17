@@ -155,3 +155,50 @@ really happened under the SC looks worse here than it was. The race simulator
   break the tie, which is the simulator's job.
 - *What's a pit window for?* It turns one "optimal lap" into a range, which is
   what real strategists plan around, because the race rarely goes exactly to plan.
+
+---
+
+## Phase 4: Live calls and radio (`strategy.py`, `radio.py`)
+
+**What:** for any driver at any lap, the engine compares *box this lap*, *box in
+k laps* (k ≤ 10), *box later* and *no more stops*, each with its best follow-up
+plan. It outputs `BOX`, `BOX IN k` or `STAY OUT`, the time deltas, a confidence
+level, and the undercut/threat picture. `radio.py` turns that into Expert and
+Beginner text.
+
+**Key ideas**
+- **No peeking:** a call at lap L uses a model fitted only on laps ≤ L
+  (`live_model`). That's what a real pit wall would know, and Verdicts depend on it.
+- **SC discount:** if the current lap is under SC/VSC, boxing next lap costs
+  45%/60% of a normal stop. That's why most of the field gets `BOX` on demo lap 31.
+- **Confidence:** the gap between the best "box now" option and the best "don't
+  box now" option. Under 0.5 s is *low* ("marginal call"), under 1.5 s *medium*.
+- **Undercut:** if we box next lap, our out-lap is on new tyres while the car
+  ahead does one more lap on old ones. `gain = their old-tyre lap − (our new-tyre
+  out-lap + 1.0 s out-lap penalty)`. It's ON when gain > gap. The **threat** is the
+  same sum from the car behind's point of view.
+- **`simulate(plan)`:** scores any plan string like `M-H:24` against the optimum,
+  with warnings for illegal stints.
+- **Templates, not AI:** every radio word comes from a template filled with the
+  engine's numbers, so nothing is made up and it costs nothing to run.
+
+**Two bugs found and fixed while building this (good interview stories):**
+1. *Max stint mid-race.* At lap 10 nobody has done more than 10 laps on a set,
+   so "observed max × 1.1" said tyres last 11 laps and the engine told half the
+   field to box. Fix: mid-race, never go below the typical max stint, because
+   the stints are still running. (This is called *censored data*.)
+2. *Extrapolation.* A curve fitted on tyre ages 1–10 can do anything at age 25
+   (here it predicted an 8 s cliff). Fix: mid-race, the fitted curve is used only
+   up to the oldest age actually seen, then continues with the typical wear
+   shape. The stint cost is still closed form, done in two pieces.
+
+**Check result:** on the demo SC lap (31), 13 of 20 drivers get `BOX` (the
+others had just stopped or are on fresh tyres).
+
+**Interview questions**
+- *Why fit the model only on laps so far?* Otherwise the call would use future
+  information, which would make Verdicts unfair and accuracy numbers dishonest.
+- *What's extrapolation risk?* Models are trustworthy inside the data they saw.
+  Outside it, polynomials especially can swing wildly.
+- *Why template radio instead of an AI model?* It's deterministic, free and
+  explainable: every number in a message traces back to a calculation.

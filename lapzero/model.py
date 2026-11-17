@@ -75,11 +75,40 @@ class CompoundFit:
     fitted: bool          # True: from this race's data. False: prior (too few laps)
     offset_fitted: bool   # False when pace offset couldn't be separated from driver pace
     linear: bool = False  # True when q was forced to 0 (fit gave q < 0)
+    # Mid-race fits only: oldest tyre age seen in the data. Beyond it the curve
+    # continues with the *typical* wear shape instead of stretching the fit.
+    data_max_age: int | None = None
+    prior_b: float = 0.0
+    prior_q: float = 0.0
+
+    def _fit_delta(self, a):
+        return self.offset + self.b * a + self.q * a * a
 
     def delta(self, age):
         """Time this compound adds at a given tyre age (1 = first lap on the set)."""
         a = np.asarray(age, dtype=float)
-        return self.offset + self.b * a + self.q * a * a
+        if self.data_max_age is None:
+            return self._fit_delta(a)
+        A = float(self.data_max_age)
+        beyond = self._fit_delta(A) + self.prior_b * (a - A) + self.prior_q * (a * a - A * A)
+        return np.where(a <= A, self._fit_delta(a), beyond)
+
+    def cum(self, start_age, end_age):
+        """Sum of delta(a) for a = start_age+1 ... end_age, in closed form."""
+        s = np.asarray(start_age, dtype=float)
+        e = np.asarray(end_age, dtype=float)
+
+        def F(n):  # fitted curve summed over ages 1..n
+            return self.offset * n + self.b * _s1(n) + self.q * _s2(n)
+
+        if self.data_max_age is None:
+            return F(e) - F(s)
+        A = float(self.data_max_age)
+        e1, s1 = np.minimum(e, A), np.minimum(s, A)
+        e2, s2 = np.maximum(e, A), np.maximum(s, A)
+        tail_const = self._fit_delta(A) - self.prior_b * A - self.prior_q * A * A
+        return (F(e1) - F(s1)) + (e2 - s2) * tail_const \
+            + self.prior_b * (_s1(e2) - _s1(s2)) + self.prior_q * (_s2(e2) - _s2(s2))
 
 
 def _s1(n):
@@ -129,10 +158,8 @@ class TyreModel:
         numpy arrays, which lets the optimizer cost thousands of plans at once.
         Driver pace and fuel are left out: they're the same whatever the strategy.
         """
-        c = self.compounds[compound]
         s = np.asarray(start_age, dtype=float)
-        e = s + np.asarray(length, dtype=float)
-        return c.offset * (e - s) + c.b * (_s1(e) - _s1(s)) + c.q * (_s2(e) - _s2(s))
+        return self.compounds[compound].cum(s, s + np.asarray(length, dtype=float))
 
     def pit_loss_under(self, status: str | None) -> float:
         if status == "SC":
@@ -158,6 +185,16 @@ def _prior(compound: str, ref: str, laps: int = 0) -> CompoundFit:
     p, r = COMPOUND_PRIORS[compound], COMPOUND_PRIORS.get(ref, COMPOUND_PRIORS["MEDIUM"])
     return CompoundFit(p["offset"] - r["offset"], p["b"], p["q"], None, None, None, laps,
                        p["max_stint"], fitted=False, offset_fitted=False)
+
+
+def _max_stint(compound: str, observed_max_age: int, partial: bool) -> int:
+    """Observed max age x 1.1, at least 10 laps.
+
+    Mid-race (``partial``), stints are still running, so the longest *observed*
+    stint understates what the tyre can do: never go below the typical value.
+    """
+    est = max(MIN_MAX_STINT, int(round(observed_max_age * MAX_STINT_FACTOR)))
+    return max(est, COMPOUND_PRIORS[compound]["max_stint"]) if partial else est
 
 
 def _solve(X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -255,15 +292,18 @@ def fit_tyre_model(race: RaceData, upto_lap: int | None = None) -> TyreModel:
             notes.append(f"{c}: fitted wear was negative, clamped to 0.")
             b = 0.0
         max_age = int(d.loc[d["compound"] == c, "tyre_age"].max())
-        all_age = int(race.laps.loc[race.laps["compound"] == c, "tyre_age"].max())
+        seen = race.laps if upto_lap is None else race.laps[race.laps["lap"] <= upto_lap]
+        all_age = int(seen.loc[seen["compound"] == c, "tyre_age"].max())
         comps[c] = CompoundFit(
             offset=float(off), b=float(b), q=0.0 if linear[c] else float(val[("q", c)]),
             se_offset=(0.0 if c == ref else float(err[("off", c)]) if offset_fitted[c] else None),
             se_b=float(err[("b", c)]),
             se_q=None if linear[c] else float(err[("q", c)]),
             laps=int((d["compound"] == c).sum()),
-            max_stint=max(MIN_MAX_STINT, int(round(max(max_age, all_age) * MAX_STINT_FACTOR))),
+            max_stint=_max_stint(c, max(max_age, all_age), partial=upto_lap is not None and upto_lap < total),
             fitted=True, offset_fitted=bool(offset_fitted[c]), linear=linear[c],
+            data_max_age=max_age if (upto_lap is not None and upto_lap < total) else None,
+            prior_b=COMPOUND_PRIORS[c]["b"], prior_q=COMPOUND_PRIORS[c]["q"],
         )
         if not offset_fitted[c]:
             notes.append(f"{c}: too few drivers ran it and {ref} to separate its pace; offset is typical.")

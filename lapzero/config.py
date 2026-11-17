@@ -58,9 +58,9 @@ MIN_SHARED_DRIVERS = 3         # a compound's pace offset is only *fitted* if at
 # Typical dry-compound behaviour, used only when a race has too little data on a
 # compound (and as weak priors for predictions). offset is relative to SOFT.
 COMPOUND_PRIORS = {
-    "SOFT":   {"offset": 0.0, "b": 0.070, "q": 0.0020, "max_stint": 22},
-    "MEDIUM": {"offset": 0.5, "b": 0.045, "q": 0.0010, "max_stint": 32},
-    "HARD":   {"offset": 0.9, "b": 0.030, "q": 0.0005, "max_stint": 42},
+    "SOFT":   {"offset": 0.0, "b": 0.070, "q": 0.0020, "max_stint": 25},
+    "MEDIUM": {"offset": 0.5, "b": 0.045, "q": 0.0010, "max_stint": 35},
+    "HARD":   {"offset": 0.9, "b": 0.030, "q": 0.0005, "max_stint": 45},
 }
 
 # --------------------------------------------------------------------------- strategy (strategy.py)
@@ -71,6 +71,7 @@ TOP_PLANS = 8
 PIT_WINDOW_TOLERANCE = 1.0     # s: laps within +1.0 s of a plan's best form its window
 LIVE_LOOKAHEAD = 10            # live call compares "box in k" for k <= 10
 LOW_CONFIDENCE_DELTA = 0.5     # s: calls closer than this are flagged low confidence
+MEDIUM_CONFIDENCE_DELTA = 1.5  # s: closer than this is medium confidence, else high
 OUTLAP_PENALTY = 1.0           # s added to an out-lap on cold new tyres (undercut maths)
 OPTIMIZER_TIME_BUDGET = 2.0    # s, target runtime for the race-start optimizer
 
