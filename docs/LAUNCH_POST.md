@@ -1,7 +1,7 @@
 # Portfolio post (LinkedIn, or r/learnprogramming / r/Python "show your project")
 
 Before posting:
-- Replace `<your-username>` with your GitHub username, and add the live link if you deploy it.
+- Add the live link if you deploy it.
 - On Reddit, check the subreddit's rules for project posts first.
 - Brand rule from CLAUDE.md: Lap Zero's marketing never uses "F1" or "Formula 1".
   The post says "race strategy" and "motorsport"; the only mention is the FastF1 library credit.
@@ -36,7 +36,7 @@ and a vanilla-JavaScript dashboard with hand-written SVG charts. Lighthouse scor
 Bugs I learned the most from: censored data (mid-race tyre stints are still running),
 polynomial extrapolation blowing up, and Python's `hash()` silently breaking reproducibility.
 
-Code: https://github.com/<your-username>/lapzero
+Code: https://github.com/harisrk1/LapZero
 
 The pipeline is built for real timing data via the FastF1 library; this version runs fully offline
 on the simulated season.
