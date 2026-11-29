@@ -2,8 +2,10 @@
 # before the race starts. The committed file + its SHA-256 hash is the proof.
 name: Lock prediction
 on:
-  schedule:
-    - cron: "43 20 * * 6"
+  # Schedule switched off while Lap Zero runs on the demo season (no F1TV login).
+  # To turn it back on, restore:
+  #   schedule:
+  #   - cron: "43 20 * * 6"
   workflow_dispatch:
 permissions:
   contents: write

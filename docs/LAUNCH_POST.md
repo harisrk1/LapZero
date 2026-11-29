@@ -1,36 +1,42 @@
-# Launch post draft (r/F1Technical)
+# Portfolio post (LinkedIn, or r/learnprogramming / r/Python "show your project")
 
 Before posting:
-- Read the subreddit's current rules on self-promotion; some subs want this in a weekly thread.
-- Replace every **[bracket]** with the live numbers from your Accuracy page once real races are published.
-- Post from your own account and stay around to answer questions for the first few hours.
+- Replace `<your-username>` with your GitHub username, and add the live link if you deploy it.
+- On Reddit, check the subreddit's rules for project posts first.
+- Brand rule from CLAUDE.md: Lap Zero's marketing never uses "F1" or "Formula 1".
+  The post says "race strategy" and "motorsport"; the only mention is the FastF1 library credit.
 
 ---
 
-**Title:** I built a strategy model that grades every pit call, lets you re-run races with one decision changed, and publishes its own misses
+**I built Lap Zero: a race strategy engine that grades pit-stop decisions, re-runs races with one call changed, and publishes its own error rate.**
 
-**Body:**
-
-Hi all. I'm a first-year computer engineering student, and I've spent the last few months building **Lap Zero**, an open-source strategy tool built on public timing data (via the FastF1 library).
+As a first-semester computer engineering student, I wanted a project where I had to *prove* the
+model works, not just show charts. So Lap Zero runs on a simulated three-race season with a
+**known ground truth**: every lap was generated from known tyre and fuel parameters, which lets me
+check that the model recovers them.
 
 What it does:
+- **Tyre model:** one joint least-squares fit over every clean lap
+  (`driver pace + compound offset + b·age + q·age²`, fuel-corrected), with a robust refit and
+  standard errors. It recovers the true pit loss to within 0.6 s and wear curves to within 0.35 s.
+- **Strategy optimizer:** closed-form stint costs (sums of a and a²) score every 1- and 2-stop
+  plan exactly in ~70 ms.
+- **Race simulator:** all cars lap by lap, with traffic, overtaking thresholds learned from real
+  passes, safety car bunching and Monte Carlo mode. It reproduces finishing orders with 0.98 rank
+  correlation, and I sped it up 40× (64 ms to 1.5 ms per race) by profiling.
+- **Verdicts and what-ifs:** every pit decision is graded by re-running the race from that lap
+  with everyone else's decisions fixed.
+- **Locked predictions:** made from practice data, then fingerprinted with SHA-256 so they can't be
+  edited after the start.
+- **Honest accuracy page:** it leads with "where we got it wrong".
 
-- **Replay** a race lap by lap with an "engineer" making BOX / STAY OUT calls, using only the information available at that lap.
-- **Verdicts:** every real pit stop (and every driver who stayed out under a safety car) gets a grade: what the model would have called at the time, and how much the best alternative would have gained once the race is re-simulated with everyone else's real decisions.
-- **What-If Machine:** change one decision ("pit on lap 18 instead of 24", "take the SC stop") and re-run the whole field, traffic included.
-- **Pre-race predictions** from practice long runs, locked with a SHA-256 hash before lights out (the files are in the git history).
-- **Accuracy record:** [lap-time RMSE on unseen laps], [% of first stops inside the predicted window], [simulator rank correlation], plus a "where we got it wrong" list at the top.
+Engineering: Python, numpy, FastAPI, 103 tests (88% coverage), byte-identical publishing runs,
+and a vanilla-JavaScript dashboard with hand-written SVG charts. Lighthouse scores 98–100.
 
-How the model works, briefly:
-- A joint least-squares tyre model, `driver + compound offset + b·age + q·age²`, on fuel-corrected clean laps, with a robust refit and standard errors.
-- Closed-form stint costs (sums of a and a²), so every 1- and 2-stop plan is scored exactly in ~70 ms.
-- A multi-car simulator where passing needs a per-race pace threshold estimated from real passes, plus safety car bunching and Monte Carlo mode.
+Bugs I learned the most from: censored data (mid-race tyre stints are still running),
+polynomial extrapolation blowing up, and Python's `hash()` silently breaking reproducibility.
 
-Things I'd love feedback on:
-1. Is a single per-race overtaking threshold too crude? What would you use instead?
-2. How would you judge an SC decision when the SC timing itself was luck?
-3. The obvious thing it gets wrong that I haven't spotted yet.
+Code: https://github.com/<your-username>/lapzero
 
-Link: **[your deployed URL]** · Code: **[your GitHub repo URL]**
-
-It's unofficial, uses only public timing data, and every verdict is a model estimate, not a judgement of any team.
+The pipeline is built for real timing data via the FastF1 library; this version runs fully offline
+on the simulated season.

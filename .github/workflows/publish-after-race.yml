@@ -4,8 +4,10 @@
 # unavailable and changes nothing.
 name: Publish after race
 on:
-  schedule:
-    - cron: "17 6 * * 1"
+  # Schedule switched off while Lap Zero runs on the demo season (no F1TV login).
+  # To turn it back on, restore:
+  #   schedule:
+  #   - cron: "17 6 * * 1"
   workflow_dispatch:
 permissions:
   contents: write
