@@ -40,7 +40,7 @@ python -m lapzero.pipeline --year 2026 --round 20
 
 > **Data access:** since FastF1 3.9, the full timing feed (tyre compounds, track status, practice sessions) requires signing in with an F1 account that has F1TV. Set `F1_USERNAME` and `F1_PASSWORD` in your environment. Without them, real races report "data unavailable" and the demo season still works.
 
-Tests (103, all offline):
+Tests (109, all offline):
 
 ```bash
 pytest -q --cov=lapzero

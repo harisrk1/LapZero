@@ -30,7 +30,7 @@ What it does:
   edited after the start.
 - **Honest accuracy page:** it leads with "where we got it wrong".
 
-Engineering: Python, numpy, FastAPI, 103 tests (88% coverage), byte-identical publishing runs,
+Engineering: Python, numpy, FastAPI, 109 tests (88% coverage), byte-identical publishing runs,
 and a vanilla-JavaScript dashboard with hand-written SVG charts. Lighthouse scores 98–100.
 
 Bugs I learned the most from: censored data (mid-race tyre stints are still running),
