@@ -112,7 +112,8 @@ def search(model: TyreModel, driver: str | None, start: Start, pit_loss: np.ndar
     for c0, a0, used0 in openings:
         if c0 not in DRY_COMPOUNDS:
             continue
-        cap0 = max(max_len[c0] - a0, 0)            # laps the current set can still do
+        cap0 = max(max_len[c0] - a0, 1)            # laps the current set can still do
+                                                    # (>= 1: a set past its limit can still box next lap)
 
         def first(p):                               # cost of the opening stint up to lap p
             return model.stint_cost(c0, a0, p - L0)
@@ -337,7 +338,10 @@ def live_call(race: RaceData, driver: str, lap: int, model: TyreModel | None = N
     status = assume_status or race.neutralised(lap)
     base = {"driver": driver, "lap": lap, "laps_left": T - lap, "status": status or "GREEN",
             "tyre": {"compound": state.compound, "age": state.age, "used": sorted(state.used)}}
-    if lap > 0 and lap > int(race.driver_laps(driver)["lap"].max()):
+    driven = race.driver_laps(driver)
+    if driven.empty:
+        return base | {"action": "OUT", "reason": "did not start"}
+    if lap > 0 and lap > int(driven["lap"].max()):
         return base | {"action": "OUT", "reason": "retired"}
     if state.compound is not None and state.compound not in DRY_COMPOUNDS:
         return base | {"action": "NO CALL", "reason": "Wet or unknown tyres: not modelled."}

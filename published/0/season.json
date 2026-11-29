@@ -740,34 +740,6 @@
     "agreed_with_call": false,
     "best_alternative": null,
     "call_at_time": {
-     "action": "BOX IN 2",
-     "confidence": "medium"
-    },
-    "confidence": "n/a",
-    "confidence_share": null,
-    "cost_positions": 0,
-    "cost_s": 0.0,
-    "decision": "Pitted on lap 15 for hards",
-    "driver": "NOV",
-    "event": "Port Aurora Grand Prix",
-    "grade": "A+",
-    "kind": "pit",
-    "lap": 15,
-    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
-    "radio": {
-     "beginner": "Pitted on lap 15 for hards looks like a good call for Novak: the best alternative gains under 1.5s.",
-     "expert": "NOV L15: A+. Cost 0.0s. Call then: BOX IN 2."
-    },
-    "round": 1,
-    "tags": [
-     "Gamble paid off"
-    ],
-    "team": "Kestrel"
-   },
-   {
-    "agreed_with_call": false,
-    "best_alternative": null,
-    "call_at_time": {
      "action": "BOX",
      "confidence": "high"
     },
@@ -824,6 +796,34 @@
      "Gamble paid off"
     ],
     "team": "Ironbark"
+   },
+   {
+    "agreed_with_call": false,
+    "best_alternative": null,
+    "call_at_time": {
+     "action": "BOX IN 6",
+     "confidence": "high"
+    },
+    "confidence": "n/a",
+    "confidence_share": null,
+    "cost_positions": 0,
+    "cost_s": 0.0,
+    "decision": "Pitted on lap 16 for hards",
+    "driver": "TAN",
+    "event": "Valmora Grand Prix",
+    "grade": "A+",
+    "kind": "pit",
+    "lap": 16,
+    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+    "radio": {
+     "beginner": "Pitted on lap 16 for hards looks like a good call for Tanabe: the best alternative gains under 1.5s.",
+     "expert": "TAN L16: A+. Cost 0.0s. Call then: BOX IN 6."
+    },
+    "round": 2,
+    "tags": [
+     "Gamble paid off"
+    ],
+    "team": "Cobalt"
    }
   ],
   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",

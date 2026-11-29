@@ -64,34 +64,29 @@
   },
   {
    "agreed_with_call": true,
-   "best_alternative": {
-    "change": "move:18>17",
-    "description": "pitting on lap 17 instead of 18",
-    "positions": 0,
-    "time_gain": -0.0
-   },
+   "best_alternative": null,
    "call_at_time": {
-    "action": "BOX",
-    "confidence": "low"
+    "action": "BOX IN 2",
+    "confidence": "medium"
    },
    "confidence": "high",
-   "confidence_share": 0.87,
+   "confidence_share": 1.0,
    "cost_positions": 0,
    "cost_s": 0.0,
-   "decision": "Pitted on lap 18 for hards",
-   "driver": "TAN",
+   "decision": "Pitted on lap 15 for hards",
+   "driver": "NOV",
    "grade": "A+",
    "kind": "pit",
-   "lap": 18,
+   "lap": 15,
    "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
    "radio": {
-    "beginner": "Pitted on lap 18 for hards looks like a good call for Tanabe: the best alternative gains under 1.5s.",
-    "expert": "TAN L18: A+. Cost 0.0s. Call then: BOX."
+    "beginner": "Pitted on lap 15 for hards looks like a good call for Novak: the best alternative gains under 1.5s.",
+    "expert": "NOV L15: A+. Cost 0.0s. Call then: BOX IN 2."
    },
    "tags": [
     "Textbook"
    ],
-   "team": "Cobalt"
+   "team": "Kestrel"
   }
  ],
  "event": "Port Aurora Grand Prix",
@@ -105,7 +100,7 @@
    "team": "Kestrel",
    "verdicts": [
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": null,
      "call_at_time": {
       "action": "BOX IN 2",
@@ -126,7 +121,7 @@
       "expert": "NOV L15: A+. Cost 0.0s. Call then: BOX IN 2."
      },
      "tags": [
-      "Gamble paid off"
+      "Textbook"
      ],
      "team": "Kestrel"
     },
@@ -356,7 +351,7 @@
      "team": "Vortex GP"
     },
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": {
       "change": "tyre:2:S",
       "description": "softs for stint 2",
@@ -382,7 +377,7 @@
       "expert": "BRA L19: A+. Cost 0.3s. Best alt: softs for stint 2. Call then: BOX IN 2."
      },
      "tags": [
-      "Gamble paid off"
+      "Textbook"
      ],
      "team": "Vortex GP"
     },
@@ -584,7 +579,7 @@
    "team": "Apex Racing",
    "verdicts": [
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": {
       "change": "move:20>25",
       "description": "pitting on lap 25 instead of 20",
@@ -1489,7 +1484,7 @@
    "team": "Halcyon"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": null,
    "call_at_time": {
     "action": "BOX IN 2",
@@ -1510,7 +1505,7 @@
     "expert": "NOV L15: A+. Cost 0.0s. Call then: BOX IN 2."
    },
    "tags": [
-    "Gamble paid off"
+    "Textbook"
    ],
    "team": "Kestrel"
   },
@@ -1695,7 +1690,7 @@
    "team": "Cobalt"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "tyre:2:S",
     "description": "softs for stint 2",
@@ -1721,12 +1716,12 @@
     "expert": "BRA L19: A+. Cost 0.3s. Best alt: softs for stint 2. Call then: BOX IN 2."
    },
    "tags": [
-    "Gamble paid off"
+    "Textbook"
    ],
    "team": "Vortex GP"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "move:20>25",
     "description": "pitting on lap 25 instead of 20",

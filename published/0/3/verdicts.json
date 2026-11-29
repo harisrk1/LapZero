@@ -30,6 +30,37 @@
     "Textbook"
    ],
    "team": "Nordlys"
+  },
+  {
+   "agreed_with_call": true,
+   "best_alternative": {
+    "change": "move:41>42",
+    "description": "pitting on lap 42 instead of 41",
+    "positions": 0,
+    "time_gain": 0.13
+   },
+   "call_at_time": {
+    "action": "BOX IN 2",
+    "confidence": "low"
+   },
+   "confidence": "medium",
+   "confidence_share": 0.67,
+   "cost_positions": 0,
+   "cost_s": 0.13,
+   "decision": "Pitted on lap 41 for softs",
+   "driver": "OKO",
+   "grade": "A+",
+   "kind": "pit",
+   "lap": 41,
+   "note": "Model estimate, not a judgement of the team. It uses public timing data only.",
+   "radio": {
+    "beginner": "Pitted on lap 41 for softs looks like a good call for Okoye: the best alternative gains under 1.5s.",
+    "expert": "OKO L41: A+. Cost 0.1s. Best alt: pitting on lap 42 instead of 41. Call then: BOX IN 2."
+   },
+   "tags": [
+    "Textbook"
+   ],
+   "team": "Vortex GP"
   }
  ],
  "event": "Cedar Ridge Grand Prix",
@@ -375,7 +406,7 @@
      "team": "Meridian"
     },
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": {
       "change": "move:32>35",
       "description": "pitting on lap 35 instead of 32",
@@ -404,7 +435,7 @@
      "team": "Meridian"
     },
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": {
       "change": "tyre:3:M",
       "description": "mediums for stint 3",
@@ -955,7 +986,7 @@
      "team": "Vortex GP"
     },
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": {
       "change": "move:41>42",
       "description": "pitting on lap 42 instead of 41",
@@ -981,7 +1012,7 @@
       "expert": "OKO L41: A+. Cost 0.1s. Best alt: pitting on lap 42 instead of 41. Call then: BOX IN 2."
      },
      "tags": [
-      "Gamble paid off"
+      "Textbook"
      ],
      "team": "Vortex GP"
     }
@@ -1530,7 +1561,7 @@
    "team": "Ironbark"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "move:32>35",
     "description": "pitting on lap 35 instead of 32",
@@ -1619,7 +1650,7 @@
    "team": "Kestrel"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "tyre:3:M",
     "description": "mediums for stint 3",
@@ -1830,7 +1861,7 @@
    "team": "Tempest"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "move:41>42",
     "description": "pitting on lap 42 instead of 41",
@@ -1856,7 +1887,7 @@
     "expert": "OKO L41: A+. Cost 0.1s. Best alt: pitting on lap 42 instead of 41. Call then: BOX IN 2."
    },
    "tags": [
-    "Gamble paid off"
+    "Textbook"
    ],
    "team": "Vortex GP"
   }

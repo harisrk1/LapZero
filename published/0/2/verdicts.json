@@ -900,7 +900,7 @@
      "team": "Vortex GP"
     },
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": {
       "change": "move:16>17",
       "description": "pitting on lap 17 instead of 16",
@@ -1061,7 +1061,7 @@
      "team": "Nordlys"
     },
     {
-     "agreed_with_call": false,
+     "agreed_with_call": true,
      "best_alternative": {
       "change": "move:16>17",
       "description": "pitting on lap 17 instead of 16",
@@ -1696,7 +1696,7 @@
    "team": "Nordlys"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "move:16>17",
     "description": "pitting on lap 17 instead of 16",
@@ -1727,7 +1727,7 @@
    "team": "Vortex GP"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "move:16>17",
     "description": "pitting on lap 17 instead of 16",
@@ -2818,7 +2818,7 @@
    "team": "Ironbark"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "move:16>17",
     "description": "pitting on lap 17 instead of 16",
@@ -2849,7 +2849,7 @@
    "team": "Vortex GP"
   },
   {
-   "agreed_with_call": false,
+   "agreed_with_call": true,
    "best_alternative": {
     "change": "move:16>17",
     "description": "pitting on lap 17 instead of 16",

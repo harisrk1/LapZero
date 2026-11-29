@@ -34,8 +34,9 @@ import pandas as pd
 
 from .config import (
     CLEAN_LAP_MAX_RATIO, COMPOUND_PRIORS, DEFAULT_SC_PROBABILITY, DEMO_YEAR, DRY_COMPOUNDS,
-    FUEL_EFFECT, LONG_RUN_MIN_LAPS, OFFSET_PRIOR_SE, PIT_LOSS_DEFAULT, PIT_LOSS_PRIOR_SE,
-    PREDICT_MAX_STOPS_MC, PREDICT_MC_RUNS, PREDICTIONS_DIR, PRIOR_LAPS,
+    FUEL_EFFECT, LONG_RUN_MIN_LAPS, MIN_STINT, NO_SC_HISTORY_PROBABILITY, OFFSET_PRIOR_SE,
+    PIT_LOSS_DEFAULT, PIT_LOSS_FACTOR_SC, PIT_LOSS_FLOOR, PIT_LOSS_PRIOR_SE, PREDICT_MAX_STOPS_MC,
+    PREDICT_MC_RUNS, PREDICTIONS_DIR, PRIOR_LAPS, TEAM_WEAR_RANGE, TEAM_WEAR_SHRINK_RUNS,
 )
 from .data import DataUnavailable, PracticeData, RaceData, load_practice, load_race, schedule
 from .model import CompoundFit, TyreModel, fit_tyre_model
@@ -97,10 +98,10 @@ def fit_long_runs(runs: pd.DataFrame) -> dict:
                 ratios.append(slope / field[c])
         if ratios:
             # Few runs = noisy, so shrink toward the field (1.0): with n runs the
-            # team's own number gets weight n / (n + 3).
-            raw = float(np.clip(np.median(ratios), 0.6, 1.6))
+            # team's own number gets weight n / (n + TEAM_WEAR_SHRINK_RUNS).
+            raw = float(np.clip(np.median(ratios), *TEAM_WEAR_RANGE))
             n = len(ratios)
-            out["teams"][team] = 1.0 + (raw - 1.0) * n / (n + 3)
+            out["teams"][team] = 1.0 + (raw - 1.0) * n / (n + TEAM_WEAR_SHRINK_RUNS)
     return out
 
 
@@ -121,7 +122,7 @@ def _previous_race(year: int, location: str) -> RaceData | None:
 def sc_probability(prev: RaceData | None) -> float:
     if prev is None:
         return DEFAULT_SC_PROBABILITY
-    return 1.0 if any(s in ("SC", "VSC") for s in prev.track_status_by_lap.values()) else 0.25
+    return 1.0 if any(s in ("SC", "VSC") for s in prev.track_status_by_lap.values()) else NO_SC_HISTORY_PROBABILITY
 
 
 def build_model(total_laps: int, lr: dict, prev: RaceData | None) -> TyreModel:
@@ -156,7 +157,7 @@ def _sample(model: TyreModel, rng: np.random.Generator) -> TyreModel:
     for c, f in model.compounds.items():
         comps[c] = replace(f, offset=f.offset + rng.normal(0, f.se_offset or OFFSET_PRIOR_SE),
                            b=max(0.0, f.b + rng.normal(0, f.se_b or 0.01)))
-    return replace(model, compounds=comps, pit_loss=max(10.0, model.pit_loss + rng.normal(0, PIT_LOSS_PRIOR_SE)))
+    return replace(model, compounds=comps, pit_loss=max(PIT_LOSS_FLOOR, model.pit_loss + rng.normal(0, PIT_LOSS_PRIOR_SE)))
 
 
 def _plan_key(p) -> str:
@@ -186,7 +187,7 @@ def predict(year: int, rnd: int, runs: int = PREDICT_MC_RUNS, seed: int = 2026) 
         m = _sample(model, rng)
         loss = np.full(total + 1, m.pit_loss)
         if rng.random() < p_sc:                       # an SC somewhere: one cheap lap to pit on
-            loss[int(rng.integers(5, total - 5))] *= 0.45
+            loss[int(rng.integers(MIN_STINT, total - MIN_STINT))] *= PIT_LOSS_FACTOR_SC
         plans, _ = search(m, None, Start(), pit_loss=loss, max_stops=PREDICT_MAX_STOPS_MC)
         if plans:
             wins[_plan_key(plans[0])] += 1

@@ -100,7 +100,7 @@ def _alternatives(race: RaceData, dec: dict) -> list[dict]:
 def _agrees(call: dict, dec: dict) -> bool:
     a = call.get("action", "")
     if dec["kind"] == "pit":
-        return a == "BOX" or (a.startswith("BOX IN") and call.get("box_in", 99) <= VERDICT_AGREE_WITHIN - 1)
+        return a == "BOX" or (a.startswith("BOX IN") and call.get("box_in", 99) <= VERDICT_AGREE_WITHIN)
     return not a.startswith("BOX")
 
 

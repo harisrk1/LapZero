@@ -82,8 +82,12 @@ def _lap_status(codes: pd.Series) -> str:
     return "GREEN"
 
 
-def normalize_laps(raw: pd.DataFrame) -> pd.DataFrame:
-    """FastF1-shaped laps -> our LAP_COLUMNS. Handles NaT/NaN anywhere."""
+def normalize_laps(raw: pd.DataFrame, is_race: bool = True) -> pd.DataFrame:
+    """FastF1-shaped laps -> our LAP_COLUMNS. Handles NaT/NaN anywhere.
+
+    ``is_race``: in a race, a pit-out flag on lap 1 is just the start from the
+    grid. In practice, lap 1 really is an out-lap from the garage, so it stays.
+    """
     if raw is None or len(raw) == 0:
         return pd.DataFrame(columns=LAP_COLUMNS)
     df = pd.DataFrame({
@@ -117,9 +121,10 @@ def normalize_laps(raw: pd.DataFrame) -> pd.DataFrame:
                               df["session_start"] - t0)
     recovered = df["end_time_s"] - prev_end
     df["time_s"] = df["time_s"].where(df["time_s"].notna(), recovered)
-    # A pit-out on a driver's very first lap is the start from the grid or garage.
-    first = df["lap"] == df.groupby("driver")["lap"].transform("min")
-    df.loc[first & (df["lap"] == 1), "pit_out"] = False
+    # In a race, a pit-out flag on lap 1 is the start from the grid, not a stop.
+    if is_race:
+        first = df["lap"] == df.groupby("driver")["lap"].transform("min")
+        df.loc[first & (df["lap"] == 1), "pit_out"] = False
 
     # Stint and tyre age: fill gaps from pit-in markers.
     if df["stint"].isna().any():
@@ -161,7 +166,7 @@ def normalize(meta: dict, laps: pd.DataFrame, results: pd.DataFrame) -> RaceData
 def normalize_practice(meta: dict, sessions: dict[str, pd.DataFrame]) -> PracticeData:
     parts = []
     for name, raw in sessions.items():
-        df = normalize_laps(raw)
+        df = normalize_laps(raw, is_race=False)
         df["session"] = name
         parts.append(df)
     laps = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=LAP_COLUMNS + ["session"])

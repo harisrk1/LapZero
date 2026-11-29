@@ -132,10 +132,10 @@ def apply_change(plan: PlanSpec, c: dict, total_laps: int) -> tuple[PlanSpec, in
         if c["compound"] not in DRY_COMPOUNDS:
             raise WhatIfError(f"Unknown compound {c['compound']}.")
         comps[k] = c["compound"]
-        first = stops[k - 1] if k > 0 else 1      # the decision is made at the stop before
+        first = stops[k - 1] if k > 0 else 0      # decided at the stop before (0 = on the grid)
     else:
         raise WhatIfError(f"Unknown change type {t!r}.")
-    return (tuple(comps), tuple(stops)), max(int(first), 1)
+    return (tuple(comps), tuple(stops)), max(int(first), 0)
 
 
 def check_plan(plan: PlanSpec, model, total_laps: int) -> list[str]:
@@ -173,7 +173,8 @@ def run(race: RaceData, changes: list[dict], mc: bool = False, runs: int = WHATI
     last_real = int(race.driver_laps(me)["lap"].max())
     if first_lap > last_real:
         raise WhatIfError(f"{me} had already retired by lap {first_lap}.")
-    start = max(first_lap - 1, 1)
+    # Re-run from the lap before the change; a starting-tyre change re-runs from the grid.
+    start = 0 if first_lap == 0 else max(first_lap - 1, 1)
     od = estimate_overtake_delta(race)[0]
     base = _baseline(race, start, od)
     alt = simulate_race(race, plans, model=model, start_lap=start, overtake_delta=od)

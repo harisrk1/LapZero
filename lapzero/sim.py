@@ -29,7 +29,7 @@ import numpy as np
 from .config import (
     DEMO_YEAR, DIRTY_AIR_GAP, DRY_COMPOUNDS, GRID_GAP, LAP1_EXTRA,
     OVERTAKE_DELTA_DEFAULT, OVERTAKE_DELTA_RANGE, OVERTAKE_MIN_PASSES, OVERTAKE_PERCENTILE,
-    PASS_GAP_MAX, PASS_PROBABILITY_SCALE, PIT_IN_SHARE, SC_PACE_FACTOR, SC_RESTART_GAP,
+    PASS_GAP_MAX, PASS_IGNORE_MARGIN, PASS_PROBABILITY_SCALE, PIT_IN_SHARE, SC_PACE_FACTOR, SC_RESTART_GAP,
     VSC_PACE_FACTOR,
 )
 from .data import RaceData, load_race
@@ -263,7 +263,7 @@ def simulate_race(race: RaceData, plans: dict[str, PlanSpec] | None = None,
                 for k in reversed(placed):                       # try to pass, one car at a time
                     if n_i >= new[k] + DIRTY_AIR_GAP:
                         break
-                    if pit_now or lap in stop_laps[k] or (lap - 1) in stop_laps[k] or n_i < new[k] - 5.0:
+                    if pit_now or lap in stop_laps[k] or (lap - 1) in stop_laps[k] or n_i < new[k] - PASS_IGNORE_MARGIN:
                         continue                                 # pit-lane swaps aren't overtakes
                     advantage = (new[k] - cur[k]) - (n_i - cur[i])
                     if mc:

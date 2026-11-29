@@ -79,7 +79,7 @@
         }
       ]
     },
-    "created_utc": "2026-11-17T15:53:28.448000+00:00",
+    "created_utc": "2026-11-29T17:05:13.923776+00:00",
     "event": "Cedar Ridge Grand Prix",
     "inputs": {
       "long_runs": {
@@ -308,5 +308,5 @@
     "total_laps": 61,
     "year": 0
   },
-  "sha256": "1c150c508f1a64ea89c84b5cf8601fc8eff2bc4add13bb400d7aa0251608d296"
+  "sha256": "7b326f0f42b59ba3003bfc89293ada34074a94b3d41d384f648f40aaf8188f31"
 }

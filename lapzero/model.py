@@ -235,9 +235,11 @@ def fit_tyre_model(race: RaceData, upto_lap: int | None = None) -> TyreModel:
     d["y"] = fuel_correct(d["time_s"], d["lap"], total)
 
     # Which non-reference offsets can be separated from driver pace?
-    drivers_on = {c: set(d.loc[d["compound"] == c, "driver"]) for c in modeled}
-    offset_fitted = {c: (c == ref) or len(drivers_on[c] & drivers_on[ref]) >= MIN_SHARED_DRIVERS
-                     for c in modeled}
+    def identifiable(df) -> dict[str, bool]:
+        on = {c: set(df.loc[df["compound"] == c, "driver"]) for c in modeled}
+        return {c: (c == ref) or len(on[c] & on[ref]) >= MIN_SHARED_DRIVERS for c in modeled}
+
+    offset_fitted = identifiable(d)
     linear = {c: False for c in modeled}
 
     def build(df):
@@ -268,6 +270,7 @@ def fit_tyre_model(race: RaceData, upto_lap: int | None = None) -> TyreModel:
     keep = np.abs(resid - np.median(resid)) <= MAD_OUTLIER_K * max(mad, 1e-6)
     dropped = int((~keep).sum())
     d = d[keep]
+    offset_fitted = identifiable(d)                    # re-check: dropped laps may break it
     for _ in range(len(modeled) + 1):
         X, y, names = build(d)
         coef, resid, se = _solve(X, y)
