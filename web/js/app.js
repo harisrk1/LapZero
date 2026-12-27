@@ -44,6 +44,7 @@ async function render() {
   else if (!state.schedule.some((r) => r.round === state.round)) state.round = state.schedule[0]?.round ?? 1;
   document.getElementById("round").value = String(state.round);
   state.view = route.view;
+  document.documentElement.classList.toggle("landing", route.view === "home");
   state.params = route.params;
   document.querySelectorAll(".tabs a").forEach((a) => {
     const tab = a.dataset.tab;
@@ -61,6 +62,7 @@ async function render() {
     main.innerHTML = "";
     cleanup = (await mod.render(main, { year: state.year, round: state.round, params: route.params, race: state.race })) || null;
     document.title = `Lap Zero · ${route.view === "home" ? "race strategy, judged" : route.view[0].toUpperCase() + route.view.slice(1)}`;
+    window.dispatchEvent(new Event("lapzero:rendered"));
   } catch (e) {
     if (id === renderId) main.innerHTML = errorBox(e.message || e);
   }
@@ -110,6 +112,25 @@ async function boot() {
   document.addEventListener("focusout", (e) => { if (e.target.closest?.("abbr.g")) hideTip(); });
 
   window.addEventListener("hashchange", render);
+
+  // Smooth page-to-page transitions (View Transitions API), skipped for reduced motion.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#/"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const target = a.getAttribute("href");
+    if (target === location.hash) return;
+    // Only the front page <-> app crossing gets a transition; tab switches stay instant.
+    const isHome = (h) => !h || h === "#/" || h === "#";
+    if (isHome(location.hash) === isHome(target.split("?")[0])) return;
+    e.preventDefault();
+    document.startViewTransition(() => new Promise((done) => {
+      const finish = () => { clearTimeout(timer); done(); };
+      const timer = setTimeout(finish, 1200);
+      window.addEventListener("lapzero:rendered", finish, { once: true });
+      location.hash = target;
+    }));
+  });
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => window.dispatchEvent(new Event("lapzero:resize")), 150); });
   render();

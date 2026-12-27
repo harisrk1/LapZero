@@ -19,11 +19,13 @@ from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
 from . import radio
 from .accuracy import race_accuracy, season_accuracy
-from .config import DEMO_YEAR, FOOTER_DISCLAIMER, PUBLISHED_DIR, WEB_DIR
+from .config import (DEMO_YEAR, FOOTER_DISCLAIMER, GZIP_MIN_BYTES, PUBLISHED_DIR,
+                     STATIC_ASSET_MAX_AGE, WEB_DIR)
 from .data import DataUnavailable, load_race, schedule as load_schedule
 from .pipeline import clean, presets_json, race_json, strategies_json
 from .predict import load_prediction, score
@@ -33,6 +35,17 @@ from .whatif import WhatIfError, parse_change, run as run_whatif
 
 app = FastAPI(title="Lap Zero API", version="1.0.0",
               description="Strategy calls, verdicts, what-ifs, predictions and the accuracy record.")
+# Compress responses (JSON, JS, CSS): the 3D library shrinks from ~690 KB to ~170 KB.
+app.add_middleware(GZipMiddleware, minimum_size=GZIP_MIN_BYTES)
+
+
+@app.middleware("http")
+async def cache_static_assets(request: Request, call_next):
+    """Let browsers keep the vendored 3D library and the fonts: they only change with a release."""
+    response = await call_next(request)
+    if request.url.path.startswith(("/vendor/", "/fonts/")) and response.status_code == 200:
+        response.headers["Cache-Control"] = f"public, max-age={STATIC_ASSET_MAX_AGE}"
+    return response
 
 
 class FriendlyError(Exception):

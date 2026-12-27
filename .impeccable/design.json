@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T20:03:10+00:00",
+  "title": "Design System: Lap Zero",
+  "extensions": {
+    "colorMeta": {
+      "ground-night": {
+        "role": "neutral",
+        "displayName": "Ground Night",
+        "canonical": "#05070a",
+        "tonalRamp": [
+          "#090b0f",
+          "#232529",
+          "#404245",
+          "#5f6164",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#edeef0"
+        ]
+      },
+      "pitwall-black": {
+        "role": "neutral",
+        "displayName": "Pit-wall Black",
+        "canonical": "#07090c",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#edeef0"
+        ]
+      },
+      "bar-black": {
+        "role": "neutral",
+        "displayName": "Bar Black",
+        "canonical": "#090c10",
+        "tonalRamp": [
+          "#080b0f",
+          "#222529",
+          "#3f4246",
+          "#5f6165",
+          "#808285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#0d1116",
+        "tonalRamp": [
+          "#080b10",
+          "#21252a",
+          "#3f4247",
+          "#5e6166",
+          "#808286",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Panel Raised",
+        "canonical": "#121820",
+        "tonalRamp": [
+          "#070b12",
+          "#20262d",
+          "#3d424a",
+          "#5d6268",
+          "#7f8388",
+          "#a2a5a9",
+          "#c7c9cc",
+          "#eceff2"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#1e2630",
+        "tonalRamp": [
+          "#060c13",
+          "#1e2630",
+          "#3b434c",
+          "#5b626a",
+          "#7d838a",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#eceff2"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#2a3440",
+        "tonalRamp": [
+          "#060c14",
+          "#1d2630",
+          "#39434f",
+          "#59626d",
+          "#7b838c",
+          "#9fa6ad",
+          "#c5cacf",
+          "#ebeff3"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#e8edf2",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#5f6163",
+          "#808385",
+          "#a2a5a9",
+          "#c5cace",
+          "#eaeff4"
+        ]
+      },
+      "text-landing": {
+        "role": "neutral",
+        "displayName": "Text (front page)",
+        "canonical": "#eef2f6",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#808285",
+          "#a3a5a8",
+          "#c6c9cd",
+          "#ebeff3"
+        ]
+      },
+      "text-body-landing": {
+        "role": "neutral",
+        "displayName": "Body Copy (front page)",
+        "canonical": "#b8c3ce",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3e4347",
+          "#5c6268",
+          "#7c838b",
+          "#9da6b0",
+          "#c0cbd5",
+          "#e6f0f9"
+        ]
+      },
+      "text-muted-landing": {
+        "role": "neutral",
+        "displayName": "Muted (front page)",
+        "canonical": "#a3afbb",
+        "tonalRamp": [
+          "#090b0e",
+          "#222629",
+          "#3d4348",
+          "#5b626a",
+          "#7a848d",
+          "#9ba7b2",
+          "#c0cbd6",
+          "#e6f0f9"
+        ]
+      },
+      "text-note-landing": {
+        "role": "neutral",
+        "displayName": "Note (front page)",
+        "canonical": "#8b98a5",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262b",
+          "#3c434a",
+          "#59626c",
+          "#78848f",
+          "#9aa7b3",
+          "#c0cbd6",
+          "#e6f0f9"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "#9aa6b2",
+        "tonalRamp": [
+          "#090b0e",
+          "#21262a",
+          "#3d4349",
+          "#5a626a",
+          "#7a848e",
+          "#9ba7b3",
+          "#c0cbd5",
+          "#e6f0f9"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#7d8996",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262c",
+          "#3b434b",
+          "#59626d",
+          "#788490",
+          "#9ba6b2",
+          "#c1cad5",
+          "#e7eff8"
+        ]
+      },
+      "signal-red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#ff3355",
+        "tonalRamp": [
+          "#270000",
+          "#52000a",
+          "#81001e",
+          "#b41134",
+          "#e92a4b",
+          "#ff5c6f",
+          "#ff929a",
+          "#ffc3c7"
+        ]
+      },
+      "button-red": {
+        "role": "primary",
+        "displayName": "Button Red",
+        "canonical": "#e0123f",
+        "tonalRamp": [
+          "#2b0000",
+          "#560004",
+          "#860018",
+          "#b8002e",
+          "#e82e4a",
+          "#ff6b74",
+          "#ff9ca0",
+          "#ffcccd"
+        ]
+      },
+      "button-red-deep": {
+        "role": "primary",
+        "displayName": "Button Red Deep",
+        "canonical": "#c40e36",
+        "tonalRamp": [
+          "#2b0000",
+          "#570004",
+          "#850019",
+          "#b60230",
+          "#da4654",
+          "#f7787d",
+          "#ffa6a7",
+          "#ffd4d4"
+        ]
+      },
+      "trace-unridden": {
+        "role": "neutral",
+        "displayName": "Trace Unridden",
+        "canonical": "#94404f",
+        "tonalRamp": [
+          "#200005",
+          "#450e1b",
+          "#6c2735",
+          "#964251",
+          "#b46974",
+          "#d39098",
+          "#f1b8be",
+          "#ffe1e6"
+        ]
+      },
+      "car-white": {
+        "role": "neutral",
+        "displayName": "Car White",
+        "canonical": "#f4f7fa",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818284",
+          "#a3a5a7",
+          "#c7c9cc",
+          "#eceff2"
+        ]
+      },
+      "green-flag": {
+        "role": "secondary",
+        "displayName": "Green Flag",
+        "canonical": "#2fd68a",
+        "tonalRamp": [
+          "#001005",
+          "#002e18",
+          "#00502e",
+          "#0a7447",
+          "#199a61",
+          "#28c27c",
+          "#5ce8a0",
+          "#9bffcb"
+        ]
+      },
+      "neutralised-amber": {
+        "role": "secondary",
+        "displayName": "Neutralised Amber",
+        "canonical": "#ffb224",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#593b03",
+          "#815809",
+          "#ac7612",
+          "#d8961c",
+          "#ffb936",
+          "#ffe17e"
+        ]
+      },
+      "info-blue": {
+        "role": "secondary",
+        "displayName": "Info Blue",
+        "canonical": "#5aa9ff",
+        "tonalRamp": [
+          "#000b1e",
+          "#082644",
+          "#1b436f",
+          "#2e639c",
+          "#4485cc",
+          "#5aa9ff",
+          "#8aceff",
+          "#baf4ff"
+        ]
+      },
+      "purple": {
+        "role": "secondary",
+        "displayName": "Purple",
+        "canonical": "#b98cff",
+        "tonalRamp": [
+          "#0f051d",
+          "#2b1b43",
+          "#4b346d",
+          "#6d4f9a",
+          "#916cc9",
+          "#b68afb",
+          "#d8b2ff",
+          "#fbdcff"
+        ]
+      },
+      "compound-soft": {
+        "role": "tertiary",
+        "displayName": "Soft",
+        "canonical": "#ff4b4b",
+        "tonalRamp": [
+          "#240000",
+          "#4e0004",
+          "#7c1016",
+          "#ad272a",
+          "#e13e3f",
+          "#ff6460",
+          "#ff978e",
+          "#ffc7bd"
+        ]
+      },
+      "compound-medium": {
+        "role": "tertiary",
+        "displayName": "Medium",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#120a00",
+          "#2d240a",
+          "#4f4013",
+          "#745f1d",
+          "#9b7f27",
+          "#c4a131",
+          "#eec43b",
+          "#ffea6f"
+        ]
+      },
+      "compound-hard": {
+        "role": "tertiary",
+        "displayName": "Hard",
+        "canonical": "#e8e8e8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "compound-inter": {
+        "role": "tertiary",
+        "displayName": "Intermediate",
+        "canonical": "#39b54a",
+        "tonalRamp": [
+          "#001100",
+          "#003003",
+          "#025114",
+          "#177527",
+          "#2c9b3c",
+          "#4fc15b",
+          "#86e38b",
+          "#b8ffbb"
+        ]
+      },
+      "compound-wet": {
+        "role": "tertiary",
+        "displayName": "Wet",
+        "canonical": "#3d7cff",
+        "tonalRamp": [
+          "#000430",
+          "#021d5d",
+          "#123a8e",
+          "#2659c3",
+          "#3b79fa",
+          "#66a0ff",
+          "#93c7ff",
+          "#c2efff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per front page chapter."
+      },
+      "call": {
+        "displayName": "Call",
+        "purpose": "The BOX call and the result figure on the front page."
+      },
+      "grade-landing": {
+        "displayName": "Grade Landing",
+        "purpose": "The single verdict letter on the front page."
+      },
+      "body-landing": {
+        "displayName": "Body Landing",
+        "purpose": "Front page body copy."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Every number on the front page: HUD, tags, call meta."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "App UI text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pit-wall small-caps labels and panel titles."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Engineer call word in Replay."
+      },
+      "grade": {
+        "displayName": "Grade",
+        "purpose": "Verdict card grades."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "LAP ZERO wordmark in the app bar."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tooltip",
+        "value": "0 6px 18px rgba(0,0,0,.5)",
+        "purpose": "Hover tooltip above dense charts; the only shadow in the app."
+      },
+      {
+        "name": "copy-pool",
+        "value": "radial-gradient(closest-side, rgba(5,7,10,.88) 55%, rgba(5,7,10,0))",
+        "purpose": "Front page legibility pool behind chapter copy (HUD: .9 at 50%)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "camera-follow",
+        "value": "1 - exp(-dt * 9)",
+        "purpose": "Front page camera damping, about 0.3 s catch-up."
+      },
+      {
+        "name": "copy-rise",
+        "value": "opacity var(--o); translateY((1-o)*28px); blur((1-o)*8px)",
+        "purpose": "Chapter copy in and out with scroll."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "HUD (450ms) and view transition in (240ms)."
+      },
+      {
+        "name": "view-out",
+        "value": "95ms cubic-bezier(.4, 0, 1, 1)",
+        "purpose": "Old page fade, landing to app only."
+      },
+      {
+        "name": "view-in",
+        "value": "240ms cubic-bezier(.16, 1, .3, 1) 40ms, +10px rise",
+        "purpose": "New page fade, landing to app only."
+      },
+      {
+        "name": "feedback",
+        "value": "150ms ease (colour, background, border)",
+        "purpose": "Buttons, tabs, toggles, tower rows, chips; tabs switch instantly."
+      },
+      {
+        "name": "label-fade",
+        "value": "300ms ease",
+        "purpose": "Front page scene labels."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "fixed camera per chapter; no halo pulse; opacity-only copy; no view transitions; app transitions off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "767px"
+      },
+      {
+        "name": "tablet",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled red action in the app.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Run what-if</button>",
+      "css": ".ds-btn{font:14px/1.45 var(--sans,system-ui);background:#121820;color:#e8edf2;border:1px solid #2a3440;border-radius:4px;padding:6px 12px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}.ds-btn-primary{background:#e0123f;border-color:#e0123f;color:#fff;font-weight:600}.ds-btn:hover{border-color:#9aa6b2}.ds-btn:focus-visible{outline:2px solid #5aa9ff;outline-offset:2px}.ds-btn:active{background:#c40e36}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default app control.",
+      "html": "<button class=\"ds-btn2\">Play</button>",
+      "css": ".ds-btn2{font:14px/1.45 system-ui,sans-serif;background:#121820;color:#e8edf2;border:1px solid #2a3440;border-radius:4px;padding:6px 12px;cursor:pointer;transition:border-color .15s ease}.ds-btn2:hover{border-color:#9aa6b2}.ds-btn2:focus-visible{outline:2px solid #5aa9ff;outline-offset:2px}.ds-btn2:active{background:#0d1116}.ds-btn2[disabled]{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Front Page CTA",
+      "kind": "button",
+      "refersTo": "landing-cta",
+      "description": "The one pill on the front page: Enter the pit wall.",
+      "html": "<a class=\"ds-cta\" href=\"#\">Enter the pit wall</a> <a class=\"ds-link\" href=\"#\">View the code</a>",
+      "css": ".ds-cta{display:inline-block;background:#e0123f;color:#fff;text-decoration:none;font:700 17px/1.2 Archivo,system-ui,sans-serif;padding:17px 32px;border-radius:999px;transition:background-color .15s ease}.ds-cta:hover{background:#c40e36}.ds-cta:active{background:#c40e36}.ds-cta:focus-visible,.ds-link:focus-visible{outline:2px solid #5aa9ff;outline-offset:4px}.ds-link{margin-left:26px;color:#eef2f6;font:17px Archivo,system-ui,sans-serif;text-decoration:underline;text-decoration-color:#4a5561;text-underline-offset:6px;text-decoration-thickness:1px;transition:text-decoration-color .15s ease}.ds-link:hover{text-decoration-color:#ff3355}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "App section tabs; current tab underlined in red.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\">Replay</a><a href=\"#\">What-If</a><a href=\"#\">Verdicts</a></nav>",
+      "css": ".ds-tabs{display:flex;gap:2px;padding:0 16px;background:#090c10;border-bottom:1px solid #1e2630;font:13px system-ui,sans-serif}.ds-tabs a{padding:10px 12px;color:#9aa6b2;text-decoration:none;border-bottom:2px solid transparent;transition:color .15s ease}.ds-tabs a:hover{color:#e8edf2}.ds-tabs a:focus-visible{outline:2px solid #5aa9ff;outline-offset:2px}.ds-tabs a:active{color:#e8edf2}.ds-tabs a[aria-current=page]{color:#e8edf2;border-bottom-color:#ff3355}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "App panel with a small-caps title.",
+      "html": "<section class=\"ds-panel\"><h2>Timing tower</h2><p>Lap <b class=\"ds-num\">31/57</b></p></section>",
+      "css": ".ds-panel{background:#0d1116;border:1px solid #1e2630;border-radius:6px;padding:12px;color:#e8edf2;font:14px/1.45 system-ui,sans-serif}.ds-panel h2{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6b2;font-weight:600}.ds-num{font-family:ui-monospace,'JetBrains Mono',Menlo,monospace;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Status chip with good, bad and warn variants.",
+      "html": "<span class=\"ds-chip\">Model estimate</span> <span class=\"ds-chip ds-bad\">Costly</span> <span class=\"ds-chip ds-good\">Textbook</span>",
+      "css": ".ds-chip{display:inline-block;padding:1px 7px;border-radius:10px;border:1px solid #2a3440;font:12px system-ui,sans-serif;color:#9aa6b2;white-space:nowrap}.ds-good{color:#2fd68a;border-color:#1d5c40}.ds-bad{color:#ff3355;border-color:#6a1f2d}.ds-warn{color:#ffb224;border-color:#6b4c12}"
+    },
+    {
+      "name": "Engineer Call",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "The live pit call in Replay.",
+      "html": "<div class=\"ds-call\"><div class=\"ds-action\">BOX</div><div class=\"ds-msg\">Box this lap. Hards. Δ vs stay out −2.3s.</div></div>",
+      "css": ".ds-call{border-left:6px solid #ff3355;background:#121820;padding:12px 14px;border-radius:4px;color:#e8edf2;font:14px system-ui,sans-serif}.ds-action{font:800 30px/1.1 ui-monospace,'JetBrains Mono',monospace;letter-spacing:.06em;color:#ff3355}.ds-msg{margin-top:6px}"
+    },
+    {
+      "name": "Tyre Badge",
+      "kind": "custom",
+      "refersTo": "tyre-badge",
+      "description": "Compound shown by letter and colour.",
+      "html": "<span class=\"ds-tyre ds-s\">S</span> <span class=\"ds-tyre ds-m\">M</span> <span class=\"ds-tyre ds-h\">H</span>",
+      "css": ".ds-tyre{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:3px solid currentColor;font:800 10px/1 system-ui,sans-serif}.ds-s{color:#ff4b4b}.ds-m{color:#ffd23f}.ds-h{color:#e8e8e8}"
+    },
+    {
+      "name": "Race HUD",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Front page mono readout of the ridden car.",
+      "html": "<aside class=\"ds-hud\"><div class=\"ds-hud-name\">KAI</div><div class=\"ds-row\"><span>LAP</span><b>31/57</b></div><div class=\"ds-row\"><span>POS</span><b>P4</b></div><div class=\"ds-flag\">SAFETY CAR</div></aside>",
+      "css": ".ds-hud{width:220px;background:#05070a;padding:12px;font:13px 'JetBrains Mono',ui-monospace,monospace;color:#a3afbb}.ds-hud-name{font:700 13px Archivo,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#eef2f6;padding-bottom:8px;border-bottom:1px solid #2a3440;margin-bottom:6px}.ds-row{display:flex;justify-content:space-between;padding:3px 0}.ds-row b{color:#eef2f6;font-variant-numeric:tabular-nums}.ds-flag{margin-top:8px;font-weight:700;letter-spacing:.1em;color:#ffb224}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pit Wall at Night",
+    "overview": "Lap Zero has two rooms under one roof. The **front page** (Home route, mode: Persuade) is a single lap-time trace you ride in 3D: the race's real data is the world, and scrolling is time. The **app** (Replay, Planner, What-If, Verdicts, Predictions, Accuracy, Model, About; mode: Operate) is a dense pit-wall engineer screen: timing tower, engineer call, stint charts, 1px borders. The front page sells the judgement; the app lets you check it.\n\nBoth rooms share the same night: a near-black ground, one signal red that means \"the call\" or \"the cost\", amber for neutralised laps (safety car, VSC), and monospace figures for every number. The front page is loud with one voice (giant wide Archivo, one glowing red trace, almost nothing else). The app is quiet and dense, and colour appears only where it carries meaning. Neither room decorates: no stock imagery, no generated pictures, no feature-card grids on the front page, no glass panels anywhere.\n\nThe world was dealt as \"Ride the data\" (seed 124e8101c08a413f, form position 7). It rejects the category default of a headline, three feature cards and a screenshot.",
+    "keyCharacteristics": [
+      "Night ground (#05070a on the front page, #07090c in the app) with thin hairlines, not boxes, doing the structure.",
+      "One red (#ff3355) for the call, the cost and the active state; a deeper red (#e0123f) only as a filled button, because it passes AA with white text.",
+      "Every figure set in monospace with tabular digits, so numbers line up and read as data.",
+      "Scroll is time on the front page; the app responds instantly.",
+      "Every number on the front page comes from the API; the demo season is labelled simulated."
+    ],
+    "rules": [
+      {
+        "name": "The Meaning-Only Rule",
+        "body": "Colour appears only where it carries meaning: a call, a flag state, a compound, a grade, a gain. If you remove the colour and nothing is lost, it should not have been there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Reds Rule",
+        "body": "Signal Red (#ff3355) is for text, lines and marks; Button Red (#e0123f) is for filled buttons with white text. Do not swap them: white text on #ff3355 fails AA.",
+        "section": "colors"
+      },
+      {
+        "name": "The Letter-and-Colour Rule",
+        "body": "A tyre compound is never shown by colour alone; the letter S/M/H/I/W always goes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Figures Rule",
+        "body": "Any number a visitor might compare (lap, position, time, delta, percentage) is set in monospace with tabular digits.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow-Means-Now Rule",
+        "body": "On the front page, light means the present: the trace glows only at the car's position (an additive halo and a bright head on the ribbon). Everything behind is solid red; everything ahead is the dim unridden colour.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Instant Tool Rule",
+        "body": "The app never animates content into place. Speed is the feature (interactions under 100 ms); motion is reserved for the front page and the one doorway between them.",
+        "section": "motion"
+      }
+    ],
+    "dos": [
+      "**Do** keep the night ground (#05070a front page, #07090c app) and structure with 1px hairlines (#1e2630, #2a3440).",
+      "**Do** use Signal Red (#ff3355) only for the call, the cost, the current state and the wordmark's ZERO; use Button Red (#e0123f) for filled buttons with white text.",
+      "**Do** use amber (#ffb224) for safety car and VSC, everywhere, and nothing else decorative.",
+      "**Do** set every comparable number in monospace with tabular digits.",
+      "**Do** show tyre compounds with both letter and colour (S #ff4b4b, M #ffd23f, H #e8e8e8, I #39b54a, W #3d7cff).",
+      "**Do** pull every figure on the front page from the API, label the demo season as simulated, and phrase verdicts as model estimates.",
+      "**Do** keep the footer disclaimer on every page, the front page included.",
+      "**Do** give every motion a reduced-motion version and keep text contrast at WCAG AA."
+    ],
+    "donts": [
+      "**Don't** put feature-card grids, glass panels or screenshots on the front page; the data trace is the picture.",
+      "**Don't** hardcode figures in front page copy; if the API cannot supply a number, the sentence does without it.",
+      "**Don't** animate content in the app tabs; switch instantly with a 150ms colour change at most.",
+      "**Don't** use \"F1\", \"Formula 1\", the F1 logo, team logos or official fonts anywhere in Lap Zero's name, logo or marketing.",
+      "**Don't** put white text on #ff3355, or show a compound by colour alone.",
+      "**Don't** ship generated rasters; everything visual is drawn in code (SVG, Canvas, WebGL).",
+      "**Don't** add small uppercase lines above headlines as decoration; uppercase mono is for data labels (the HUD, scene tags, panel titles, figure captions)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "c7183805228b40eb763ed3b35b265e44da155aeff0acfcf25f95338ed23046f3"
+  }
+}

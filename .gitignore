@@ -17,3 +17,6 @@ published/*
 
 # Secrets
 .env
+
+# Design review captures (large screenshots, regenerated on demand)
+.impeccable/review/

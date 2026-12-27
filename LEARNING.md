@@ -656,3 +656,47 @@ names, text size, and tests for the real FastF1 path using a fake FastF1 (covera
   that it was never edited.
 - *What's a cron schedule?* A time rule like `43 20 * * 6` (20:43 UTC every Saturday)
   that tells the scheduler when to run a job.
+
+## After launch: the 3D front page
+
+Lap Zero now opens on a scroll-driven 3D story (`web/js/views/home.js` +
+`web/js/landing/scene.js`). It rides one real driver's race from the demo season:
+KAI's lap-31 safety car, the engineer's BOX call, the team staying out, the re-run
+race (P4 → P2), the verdict, and the accuracy record. "Enter the pit wall" drops
+you into Replay at that exact lap.
+
+- **Three.js (the only new library, 3D only):** a JavaScript library that draws 3D
+  scenes with the GPU through WebGL. It's vendored as one file in `web/vendor/`
+  (copied from npm, MIT licence) and loaded with an **import map**, a small JSON
+  block in `index.html` that tells the browser where `import "three"` lives, so
+  there's still no build step.
+- **The trace is real data:** one point per lap, x = lap number, height =
+  `log(1 + |lap time − median|)`. The log squashes huge laps, like a 127 s
+  safety-car lap, so normal 0.5 s differences still show.
+- **A tube along a curve:** a Catmull-Rom spline (a smooth curve through every point)
+  wrapped in a `TubeGeometry`. A small shader (a GPU program) colours the part the
+  car has already driven red, the part ahead dim, and the safety-car laps amber.
+- **Scroll is time:** each chapter turns "how far you've scrolled" into
+  `{lap, camera shot, split reveal}`. The camera eases toward its target with
+  exponential damping, `k = 1 − e^(−9·dt)`, so it glides instead of snapping.
+- **Honesty:** every number comes from the API. The what-if tests the exact stop
+  the engineer called (mediums), and the verdict names its own best alternative
+  (hards) separately. There are no hard-coded claims.
+- **Reduced motion:** if the OS asks for less motion, each chapter gets one still
+  camera, text appears with no slide or blur, and page transitions are off.
+- **Smooth page changes:** the **View Transitions API** fades between the front page
+  and the app (95 ms out, 240 ms in). Tab switches inside the app stay instant.
+- **Speed:** the server now **gzips** responses (Three.js goes from 690 KB to 170 KB)
+  and lets browsers cache `/vendor` and `/fonts` for a week. Heavy work is split
+  into short tasks and shaders compile asynchronously, so a phone stays responsive.
+  Lighthouse: desktop 99–100 across the board, mobile 90–91 performance and 100 for
+  the rest.
+
+**Interview questions**
+- *Why vendor Three.js instead of using a CDN?* No build step, it works offline
+  in `--demo` mode, and it doesn't depend on another site staying up.
+- *What's damping?* Each frame the camera moves a fixed fraction of the remaining
+  distance, so it starts fast and slows down near the target, like an ease-out.
+- *What did the design review catch?* The engineer called mediums, but the what-if
+  tested hards. The page was "proving" a different call from the one it showed,
+  and fixing that kept the story honest.

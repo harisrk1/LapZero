@@ -126,3 +126,7 @@ FOOTER_DISCLAIMER = (
     "F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related "
     "marks are trade marks of Formula One Licensing B.V. Data via FastF1."
 )
+
+# --------------------------------------------------------------------------- web serving
+GZIP_MIN_BYTES = 1000                # compress responses bigger than this
+STATIC_ASSET_MAX_AGE = 7 * 24 * 3600  # seconds browsers may cache /vendor and /fonts

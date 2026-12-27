@@ -71,3 +71,17 @@ def test_whatif_errors_are_friendly():
     r = client.post("/api/whatif", json={"year": 0, "round": 1,
                                          "changes": [{"driver": "KAI", "change": "remove:3"}]})
     assert r.status_code == 400 and "didn't stop" in r.json()["error"]
+
+
+def test_landing_assets_are_compressed_and_cached():
+    """The 3D front page's library and fonts ship gzipped and cacheable."""
+    r = client.get("/vendor/three.module.min.js", headers={"Accept-Encoding": "gzip"})
+    assert r.status_code == 200
+    assert r.headers.get("content-encoding") == "gzip"
+    assert "max-age=" in r.headers.get("cache-control", "")
+    f = client.get("/fonts/archivo-var-latin.woff2")
+    assert f.status_code == 200 and "max-age=" in f.headers.get("cache-control", "")
+    # App pages and data are not long-cached: they change with each publish.
+    assert "max-age" not in client.get("/api/config").headers.get("cache-control", "")
+    page = client.get("/").text
+    assert '"three": "/vendor/three.module.min.js"' in page
