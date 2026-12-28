@@ -108,6 +108,14 @@ def checkout_url(user: dict, interval: str, base_url: str) -> str:
         raise BillingError(409, "You already have Pro. Use Manage billing to change your plan.")
     price = os.environ["STRIPE_PRICE_MONTHLY" if interval == "month" else "STRIPE_PRICE_YEARLY"]
     uid = str(user["id"])
+    # Create the Stripe customer first and always check out *as* that customer. Stripe can then
+    # stop a second subscription (Settings → Checkout: "Limit customers to one subscription"),
+    # so two tabs or a double click can't charge someone twice.
+    customer = user.get("stripe_customer")
+    if not customer:
+        customer = stripe_request("POST", "/customers", {"email": user["email"],
+                                                        "metadata": {"user_id": uid}})["id"]
+        accounts.set_customer(user["id"], customer)
     params = {
         "mode": "subscription",
         "line_items": [{"price": price, "quantity": 1}],
@@ -117,11 +125,8 @@ def checkout_url(user: dict, interval: str, base_url: str) -> str:
         "metadata": {"user_id": uid},
         "subscription_data": {"metadata": {"user_id": uid}},   # links the subscription even if events race
         "allow_promotion_codes": True,
+        "customer": customer,
     }
-    if user.get("stripe_customer"):
-        params["customer"] = user["stripe_customer"]
-    else:
-        params["customer_email"] = user["email"]
     return stripe_request("POST", "/checkout/sessions", params)["url"]
 
 

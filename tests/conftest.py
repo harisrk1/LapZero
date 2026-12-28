@@ -7,6 +7,6 @@ import pytest
 def _fresh_db(tmp_path, monkeypatch):
     monkeypatch.setenv("LAPZERO_DB", str(tmp_path / "test.db"))
     monkeypatch.setenv("LAPZERO_SECRET", "test-secret")
-    monkeypatch.delenv("LAPZERO_PRO_EMAILS", raising=False)
     from lapzero import accounts
-    accounts.login_limiter.clear(*list(accounts.login_limiter._hits))
+    for limiter in (accounts.login_limiter, accounts.signup_limiter):
+        limiter.clear(*list(limiter._hits))

@@ -20,6 +20,7 @@ Pushed to https://github.com/harisrk1/LapZero and the tests pass on GitHub Actio
    $4.99 USD monthly and $49 USD yearly. Copy each **price ID** (`price_...`).
 3. **Developers → API keys**: copy the **Secret key** (`sk_test_...`).
 4. **Settings → Billing → Customer portal**: turn it on, and allow cancelling and switching between the two prices.
+5. **Settings → Checkout and Payment Links**: turn on **"Limit customers to one subscription"**. With this on, a double click or a second tab can't charge someone twice.
 
 **B. Render (paid, about $7/month plus $0.25 for the disk)**
 1. render.com → sign in with GitHub → **New → Blueprint** → pick `LapZero` → **Apply**.
@@ -28,7 +29,6 @@ Pushed to https://github.com/harisrk1/LapZero and the tests pass on GitHub Actio
    - `LAPZERO_PUBLIC_URL`: your site's address, e.g. `https://lapzero.onrender.com`
    - `LAPZERO_CONTACT_EMAIL`: an address you check, for refunds and password resets
    - `LAPZERO_OPERATOR`: your name (it appears on the terms page)
-   - `LAPZERO_PRO_EMAILS`: your own email, so you get Pro free
    - `STRIPE_SECRET_KEY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`: from step A
 3. Leave `STRIPE_WEBHOOK_SECRET` until step C.
 
@@ -38,6 +38,10 @@ Pushed to https://github.com/harisrk1/LapZero and the tests pass on GitHub Actio
    `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`,
    `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`.
 2. Copy the endpoint's **Signing secret** (`whsec_...`) into Render as `STRIPE_WEBHOOK_SECRET`, then save. Render redeploys on its own.
+
+**Give yourself free Pro:** open the site, create your own account, then in Render open the
+service's **Shell** tab and run `python -m lapzero.admin grant-pro your@email.com`.
+(`stats` counts accounts; `reset-password someone@email.com` prints a new password when a customer asks you for one.)
 
 **D. Test it end to end (still test mode)**
 1. Open the site → **Pro** → create an account with a different email from yours → **Continue to payment**.
@@ -50,6 +54,10 @@ Pushed to https://github.com/harisrk1/LapZero and the tests pass on GitHub Actio
 1. In Stripe, finish **Activate payments** (business details, bank account, ID).
 2. Turn Test mode OFF and redo A2–A4 and C in live mode. Live mode has its own keys, prices and webhook.
 3. Put the live values into Render. Do one real purchase yourself, then refund it from Stripe.
+
+**Taxes:** selling digital subscriptions can mean charging sales tax or VAT, and in the EU and UK that can apply from the very first sale. The simple route is to turn on **Stripe Tax**, or to use a "merchant of record" service that handles tax for you. Ask Claude to switch over if you'd prefer that.
+
+**Backups:** Render takes a daily snapshot of the disk with your accounts (service → Disks → Snapshots), so you can restore it if something goes wrong.
 
 **F. Before you take real money, read `#/legal`** on your site and change anything that isn't true for you. It's a plain-English starting point, not legal advice.
 

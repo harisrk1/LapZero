@@ -149,12 +149,12 @@ web/           vanilla JS ES modules, hand-written SVG charts, Canvas share card
 
 Free: Replay, Planner, single what-ifs, every race's verdicts, the locked predictions and the full Accuracy Record. **Pro** ($4.99/month or $49/year) adds Monte Carlo what-ifs, rival what-ifs, the season verdict table and the printable Strategy Report.
 
-- **Accounts** (`lapzero/accounts.py`): email + password in SQLite, passwords hashed with scrypt, sign-in kept in an HTTP-only cookie signed with HMAC-SHA256, failed sign-ins rate-limited, "sign out everywhere" and self-service account deletion.
-- **Payments** (`lapzero/billing.py`): Stripe Checkout and the Stripe billing portal, called with Python's standard library (no SDK). Webhooks are signature-checked, replay-protected and applied once; the subscription state is always re-read from Stripe, so duplicate or out-of-order events can't grant or remove access wrongly.
+- **Accounts** (`lapzero/accounts.py`): email + password in SQLite, passwords hashed with scrypt, sign-in kept in an HTTP-only cookie signed with HMAC-SHA256, failed sign-ins and new accounts rate-limited, password change (signs out other devices), "sign out everywhere", self-service account deletion, and automatic database upgrades.
+- **Payments** (`lapzero/billing.py`): a Stripe customer is created before checkout (so Stripe can block a second subscription), then Stripe Checkout and the Stripe billing portal, called with Python's standard library (no SDK). Webhooks are signature-checked, replay-protected and applied once; the subscription state is always re-read from Stripe, so duplicate or out-of-order events can't grant or remove access wrongly.
 - **Paywall**: enforced in the API (HTTP 402 with `code: "pro_required"`), not just hidden in the page.
-- Without Stripe settings the app runs as before, with upgrades shown as "not switched on". `LAPZERO_PRO_EMAILS` gives complimentary Pro for testing.
+- Without Stripe settings the app runs as before, with upgrades shown as "not switched on". Owner commands (run on the server): `python -m lapzero.admin stats | grant-pro EMAIL | revoke-pro EMAIL | reset-password EMAIL`.
 
-Settings (environment variables): `LAPZERO_SECRET`, `LAPZERO_DB`, `LAPZERO_PUBLIC_URL`, `LAPZERO_CONTACT_EMAIL`, `LAPZERO_OPERATOR`, `LAPZERO_PRO_EMAILS`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`. Setup steps: [YOUR_TODO.md](YOUR_TODO.md).
+Settings (environment variables): `LAPZERO_SECRET`, `LAPZERO_DB`, `LAPZERO_PUBLIC_URL`, `LAPZERO_CONTACT_EMAIL`, `LAPZERO_OPERATOR`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`. Setup steps: [YOUR_TODO.md](YOUR_TODO.md).
 
 ## Deploy
 

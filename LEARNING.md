@@ -732,3 +732,13 @@ Monte Carlo what-ifs, rival what-ifs, the season verdict table and the Strategy 
   we always fetch the subscription's current state from Stripe, so order doesn't matter.
 - *Why no Stripe SDK?* A deliberate choice to avoid a dependency: the API is plain HTTPS form posts,
   and the webhook check is about ten lines of `hmac`. The trade-off is more code we own and test.
+
+**Hardening pass (things a reviewer would poke at)**
+- *Free Pro by email was unsafe:* emails aren't verified, so anyone could sign up with the owner's
+  address first. Free Pro is now a database flag that only someone with server access can set
+  (`python -m lapzero.admin grant-pro`).
+- *Double charges:* we create the Stripe customer before checkout, so Stripe's "one subscription
+  per customer" setting can refuse a second one.
+- *Abuse limits:* sign-ups per IP per hour, sign-in failures per email and IP, a cap on changes
+  per what-if, and a rate limiter whose memory can't grow forever.
+- *Migrations:* when a new column is added, older databases get it automatically on first open.

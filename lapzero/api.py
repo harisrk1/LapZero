@@ -11,6 +11,7 @@ human-readable ``error`` message, never a stack trace.
 from __future__ import annotations
 
 import json
+import logging
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -28,7 +29,7 @@ from .accounts import AccountError
 from .accuracy import race_accuracy, season_accuracy
 from .config import (DEMO_YEAR, FOOTER_DISCLAIMER, GZIP_MIN_BYTES, PRO_PRICE_MONTHLY_USD,
                      PRO_PRICE_YEARLY_USD, PUBLISHED_DIR, SESSION_COOKIE, SESSION_DAYS,
-                     STATIC_ASSET_MAX_AGE, WEB_DIR)
+                     STATIC_ASSET_MAX_AGE, WEB_DIR, WHATIF_MAX_CHANGES)
 from .data import DataUnavailable, load_race, schedule as load_schedule
 from .pipeline import clean, presets_json, race_json, strategies_json
 from .predict import load_prediction, score
@@ -36,6 +37,8 @@ from .report import build as build_report
 from .strategy import live_call, simulate as simulate_plan
 from .verdicts import race_verdicts, season_table
 from .whatif import WhatIfError, parse_change, run as run_whatif
+
+log = logging.getLogger("lapzero.api")
 
 app = FastAPI(title="Lap Zero API", version="1.0.0",
               description="Strategy calls, verdicts, what-ifs, predictions and the accuracy record.")
@@ -85,6 +88,14 @@ async def _friendly(_: Request, exc: FriendlyError):
     if exc.code:
         body["code"] = exc.code
     return JSONResponse(body, status_code=exc.status)
+
+
+@app.exception_handler(Exception)
+async def _unexpected(_: Request, exc: Exception):
+    """A bug, not the visitor's fault: log the details, show a calm message."""
+    log.exception("Unhandled error", exc_info=exc)
+    return JSONResponse({"error": "Something went wrong on our side. Please try again in a minute."},
+                        status_code=500)
 
 
 @app.exception_handler(AccountError)
@@ -202,6 +213,11 @@ class PasswordOnly(BaseModel):
     password: str = Field(max_length=400)
 
 
+class NewPassword(BaseModel):
+    current: str = Field(max_length=400)
+    new: str = Field(max_length=400)
+
+
 class CheckoutBody(BaseModel):
     interval: str = "month"
 
@@ -224,7 +240,7 @@ def me(request: Request):
 
 @app.post("/api/account/signup")
 def signup(body: Credentials, request: Request):
-    user = accounts.create_user(body.email, body.password)
+    user = accounts.create_user(body.email, body.password, request.client.host if request.client else "")
     return _with_session(_me(user), request, user)
 
 
@@ -238,6 +254,12 @@ def login(body: Credentials, request: Request):
 @app.post("/api/account/logout")
 def logout(request: Request):
     return _with_session(_me(None), request, None)
+
+
+@app.post("/api/account/password")
+def change_password(body: NewPassword, request: Request):
+    user = accounts.change_password(_signed_in(request)["id"], body.current, body.new)
+    return _with_session(_me(user), request, user)        # this device stays signed in
 
 
 @app.post("/api/account/logout-all")
@@ -328,7 +350,7 @@ class Change(BaseModel):
 class WhatIfBody(BaseModel):
     year: int = DEMO_YEAR
     round: int = 1
-    changes: list[Change]
+    changes: list[Change] = Field(min_length=1, max_length=WHATIF_MAX_CHANGES)
     mc: bool = False
 
 

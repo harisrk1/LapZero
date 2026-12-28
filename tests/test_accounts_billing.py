@@ -8,7 +8,7 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
-from lapzero import accounts, billing
+from lapzero import accounts, admin, billing
 from lapzero.api import app
 from lapzero.config import SESSION_COOKIE
 
@@ -131,9 +131,10 @@ def test_free_features_stay_free(client):
     assert client.get("/api/prediction", params={"year": 0, "round": 1}).status_code == 200
 
 
-def test_complimentary_pro_unlocks_everything(client, monkeypatch):
-    monkeypatch.setenv("LAPZERO_PRO_EMAILS", "owner@example.com")
-    me = signup(client, "owner@example.com")
+def test_complimentary_pro_unlocks_everything(client):
+    assert not signup(client, "owner@example.com")["pro"]
+    assert admin.main(["grant-pro", "owner@example.com"]) == 0
+    me = client.get("/api/me").json()
     assert me["pro"] and me["complimentary"]
     assert client.post("/api/whatif", json=MC).json()["monte_carlo"]
     assert client.post("/api/whatif", json=RIVAL).status_code == 200
@@ -154,6 +155,8 @@ class FakeStripe:
 
     def __call__(self, method, path, params=None):
         self.calls.append((method, path, params or {}))
+        if path == "/customers":
+            return {"id": "cus_new"}
         if path == "/checkout/sessions":
             return {"url": "https://checkout.stripe.test/c/1"}
         if path == "/billing_portal/sessions":
@@ -210,7 +213,11 @@ def test_checkout_needs_sign_in_and_valid_interval(client, stripe):
     r = client.post("/api/billing/checkout", json={"interval": "year"})
     assert r.json()["url"].startswith("https://checkout.stripe.test")
     _, path, params = stripe.calls[-1]
-    assert params["line_items"][0]["price"] == "price_y" and params["customer_email"] == "fan@example.com"
+    assert params["line_items"][0]["price"] == "price_y" and params["customer"] == "cus_new"
+    assert ("POST", "/customers", {"email": "fan@example.com", "metadata": {"user_id": params["client_reference_id"]}}) in stripe.calls
+    assert accounts.get_by_email("fan@example.com")["stripe_customer"] == "cus_new"
+    client.post("/api/billing/checkout", json={"interval": "month"})     # second try reuses the customer
+    assert sum(1 for c in stripe.calls if c[1] == "/customers") == 1
     assert params["subscription_data"]["metadata"]["user_id"] == params["client_reference_id"]
 
 
@@ -336,3 +343,74 @@ def test_portal_needs_billing_account_and_unknown_customer_is_ignored(client, st
 def test_security_headers(client):
     h = client.get("/api/config").headers
     assert h["x-frame-options"] == "DENY" and h["x-content-type-options"] == "nosniff"
+
+
+# --------------------------------------------------------------------------- hardening
+def test_change_password_signs_out_other_devices(client):
+    signup(client)
+    other = TestClient(app)
+    other.post("/api/account/login", json={"email": "fan@example.com", "password": PW})
+    assert other.get("/api/me").json()["signed_in"]
+    bad = client.post("/api/account/password", json={"current": "wrong one", "new": "a brand new password"})
+    assert bad.status_code == 401
+    assert client.post("/api/account/password", json={"current": PW, "new": "short"}).status_code == 400
+    ok = client.post("/api/account/password", json={"current": PW, "new": "a brand new password"})
+    assert ok.status_code == 200 and client.get("/api/me").json()["signed_in"]     # this device stays in
+    assert not other.get("/api/me").json()["signed_in"]                             # the other is out
+    client.post("/api/account/logout")
+    assert client.post("/api/account/login", json={"email": "fan@example.com", "password": "a brand new password"}).status_code == 200
+
+
+def test_signup_is_rate_limited_per_ip(client):
+    for i in range(5):
+        signup(client, f"fan{i}@example.com")
+    r = client.post("/api/account/signup", json={"email": "fan9@example.com", "password": PW})
+    assert r.status_code == 429
+
+
+def test_limiter_memory_is_bounded(monkeypatch):
+    monkeypatch.setattr(accounts, "LIMITER_MAX_KEYS", 50)
+    lim = accounts.RateLimiter(limit=3, window=0.001)
+    for i in range(200):
+        lim.fail(f"ip:{i}")
+        time.sleep(0.00002)
+    assert len(lim._hits) < 120
+
+
+def test_admin_commands(capsys):
+    accounts.create_user("cust@example.com", PW)
+    assert admin.main(["reset-password", "cust@example.com"]) == 0
+    new_pw = capsys.readouterr().out.split(": ", 1)[1].split()[0]
+    assert accounts.authenticate("cust@example.com", new_pw)["email"] == "cust@example.com"
+    assert admin.main(["grant-pro", "cust@example.com"]) == 0 and accounts.is_pro(accounts.get_by_email("cust@example.com"))
+    assert admin.main(["stats"]) == 0 and "1 accounts" in capsys.readouterr().out
+    assert admin.main(["revoke-pro", "cust@example.com"]) == 0 and not accounts.is_pro(accounts.get_by_email("cust@example.com"))
+    assert admin.main(["grant-pro", "nobody@example.com"]) == 1
+
+
+def test_old_database_is_migrated(tmp_path, monkeypatch):
+    import sqlite3
+    path = tmp_path / "old.db"
+    old = sqlite3.connect(path)
+    old.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE COLLATE NOCASE, "
+                "pw_hash TEXT NOT NULL, created_at INTEGER NOT NULL, session_epoch INTEGER NOT NULL DEFAULT 0, "
+                "stripe_customer TEXT UNIQUE, sub_id TEXT, sub_status TEXT, sub_interval TEXT, "
+                "current_period_end INTEGER, cancel_at_period_end INTEGER NOT NULL DEFAULT 0)")
+    old.execute("INSERT INTO users (email, pw_hash, created_at) VALUES ('early@example.com', 'x', 0)")
+    old.commit()
+    old.close()
+    monkeypatch.setenv("LAPZERO_DB", str(path))
+    assert accounts.get_by_email("early@example.com")["comp"] == 0
+
+
+def test_whatif_change_count_is_capped(client):
+    many = [{"driver": "KAI", "change": "add:31:M"}] * 5
+    assert client.post("/api/whatif", json={"year": 0, "round": 1, "changes": many}).status_code == 422
+    assert client.post("/api/whatif", json={"year": 0, "round": 1, "changes": []}).status_code == 422
+
+
+def test_unexpected_errors_are_friendly(monkeypatch):
+    import lapzero.api as api
+    monkeypatch.setattr(api, "_me", lambda user: 1 / 0)
+    r = TestClient(app, raise_server_exceptions=False).get("/api/me")
+    assert r.status_code == 500 and "on our side" in r.json()["error"] and "Traceback" not in r.text

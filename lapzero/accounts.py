@@ -30,7 +30,8 @@ import threading
 import time
 from pathlib import Path
 
-from .config import (DEFAULT_DB_PATH, EMAIL_MAX_LENGTH, LOGIN_MAX_FAILS, LOGIN_WINDOW_S,
+from .config import (DEFAULT_DB_PATH, EMAIL_MAX_LENGTH, LIMITER_MAX_KEYS, LOGIN_MAX_FAILS,
+                     LOGIN_WINDOW_S, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_S,
                      PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, PRO_STATUSES, SCRYPT_KEY_BYTES,
                      SCRYPT_N, SCRYPT_P, SCRYPT_R, SCRYPT_SALT_BYTES, SESSION_DAYS)
 
@@ -50,7 +51,8 @@ CREATE TABLE IF NOT EXISTS users (
     sub_status         TEXT,                         -- Stripe's word: active, canceled, ...
     sub_interval       TEXT,                         -- month / year
     current_period_end INTEGER,                      -- unix time the paid period ends
-    cancel_at_period_end INTEGER NOT NULL DEFAULT 0
+    cancel_at_period_end INTEGER NOT NULL DEFAULT 0,
+    comp               INTEGER NOT NULL DEFAULT 0    -- complimentary Pro, set by the owner (admin.py)
 );
 CREATE TABLE IF NOT EXISTS stripe_events (            -- each webhook is applied once
     id          TEXT PRIMARY KEY,
@@ -89,8 +91,21 @@ def connect() -> sqlite3.Connection:
         with _ready_lock:
             conn.execute("PRAGMA journal_mode=WAL")   # readers never block the writer
             conn.executescript(SCHEMA)
+            _migrate(conn)
             _ready.add(key)
     return conn
+
+
+# Columns added after the first release. A database made by an older version gets
+# them on first open, so an upgrade never needs a manual step (a "migration").
+MIGRATIONS = {"comp": "ALTER TABLE users ADD COLUMN comp INTEGER NOT NULL DEFAULT 0"}
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    have = {r["name"] for r in conn.execute("PRAGMA table_info(users)")}
+    for col, sql in MIGRATIONS.items():
+        if col not in have:
+            conn.execute(sql)
 
 
 def _one(sql: str, args: tuple = ()) -> dict | None:
@@ -169,6 +184,8 @@ class RateLimiter:
     def fail(self, *keys: str) -> None:
         now = time.time()
         with self._lock:
+            if len(self._hits) > LIMITER_MAX_KEYS:          # drop keys with no recent hits
+                self._hits = {k: v for k, v in self._hits.items() if v and now - v[-1] < self.window}
             for k in keys:
                 self._recent(k, now).append(now)
 
@@ -179,12 +196,17 @@ class RateLimiter:
 
 
 login_limiter = RateLimiter()
+signup_limiter = RateLimiter(SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_S)
 
 
 # --------------------------------------------------------------------------- users
-def create_user(email: str, password: str) -> dict:
+def create_user(email: str, password: str, ip: str = "") -> dict:
     e = normalize_email(email)
     check_password_rules(password)
+    if ip and signup_limiter.blocked(f"ip:{ip}"):
+        raise AccountError(429, "Too many new accounts from this network. Please try again in an hour.")
+    if ip:
+        signup_limiter.fail(f"ip:{ip}")
     try:
         _run("INSERT INTO users (email, pw_hash, created_at) VALUES (?, ?, ?)",
              (e, hash_password(password), int(time.time())))
@@ -219,6 +241,41 @@ def authenticate(email: str, password: str, ip: str = "") -> dict:
     return user
 
 
+def change_password(uid: int, current: str, new: str) -> dict:
+    """Change a password (the current one is required) and sign out every other device."""
+    user = get_user(uid)
+    if not user or not verify_password(current or "", user["pw_hash"]):
+        raise AccountError(401, "Your current password isn't right.")
+    check_password_rules(new)
+    _run("UPDATE users SET pw_hash = ?, session_epoch = session_epoch + 1 WHERE id = ?",
+         (hash_password(new), uid))
+    return get_user(uid)
+
+
+def set_password(email: str, new: str) -> None:
+    """Owner-only reset (admin.py): no current password needed; signs out every device."""
+    check_password_rules(new)
+    if not _run("UPDATE users SET pw_hash = ?, session_epoch = session_epoch + 1 WHERE email = ?",
+                (hash_password(new), (email or "").strip().lower())):
+        raise AccountError(404, f"No account for {email}.")
+
+
+def set_comp(email: str, on: bool) -> None:
+    if not _run("UPDATE users SET comp = ? WHERE email = ?", (int(on), (email or "").strip().lower())):
+        raise AccountError(404, f"No account for {email}.")
+
+
+def stats() -> dict:
+    c = connect()
+    try:
+        row = c.execute(f"""SELECT COUNT(*) AS accounts,
+            SUM(sub_status IN ({",".join("?" * len(PRO_STATUSES))})) AS paying,
+            SUM(comp) AS complimentary FROM users""", PRO_STATUSES).fetchone()
+    finally:
+        c.close()
+    return {k: int(row[k] or 0) for k in ("accounts", "paying", "complimentary")}
+
+
 def sign_out_everywhere(uid: int) -> None:
     _run("UPDATE users SET session_epoch = session_epoch + 1 WHERE id = ?", (uid,))
 
@@ -228,15 +285,12 @@ def delete_user(uid: int) -> None:
 
 
 # --------------------------------------------------------------------------- Pro
-def _comp_emails() -> set[str]:
-    """Complimentary Pro (the owner, testers): LAPZERO_PRO_EMAILS=a@x.com,b@y.com"""
-    return {x.strip().lower() for x in os.environ.get("LAPZERO_PRO_EMAILS", "").split(",") if x.strip()}
-
-
 def is_pro(user: dict | None) -> bool:
+    """Paying (per Stripe) or given Pro by the owner. Never decided by an email address
+    alone: emails aren't verified, so anyone could sign up with someone else's."""
     if not user:
         return False
-    return (user.get("sub_status") in PRO_STATUSES) or user["email"] in _comp_emails()
+    return user.get("sub_status") in PRO_STATUSES or bool(user.get("comp"))
 
 
 def public(user: dict | None) -> dict:
@@ -245,7 +299,7 @@ def public(user: dict | None) -> dict:
         return {"signed_in": False, "pro": False}
     return {
         "signed_in": True, "email": user["email"], "pro": is_pro(user),
-        "complimentary": user["email"] in _comp_emails() and user.get("sub_status") not in PRO_STATUSES,
+        "complimentary": bool(user.get("comp")) and user.get("sub_status") not in PRO_STATUSES,
         "subscription": {
             "status": user.get("sub_status"), "interval": user.get("sub_interval"),
             "period_end": user.get("current_period_end"),

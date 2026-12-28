@@ -122,7 +122,16 @@ function draw(main, me, params) {
         <button class="btn" id="out" type="button">Sign out</button>
         <button class="btn" id="outall" type="button">Sign out on every device</button>
       </div>
-      <details style="margin-top:14px"><summary>Delete my account</summary>
+      <details style="margin-top:14px"><summary>Change password</summary>
+        <form id="pwf" class="grid" style="margin-top:10px">
+          <label class="field"><span class="label">Current password</span>
+            <input id="pwcur" type="password" autocomplete="current-password" required></label>
+          <label class="field"><span class="label">New password</span>
+            <input id="pwnew" type="password" autocomplete="new-password" required minlength="${MIN_PW}" maxlength="256">
+            <span class="note">At least ${MIN_PW} characters. Other devices will be signed out.</span></label>
+          <button class="btn" type="submit">Change password</button>
+        </form></details>
+      <details style="margin-top:10px"><summary>Delete my account</summary>
         <form id="del" class="grid" style="margin-top:10px">
           <p class="note">This deletes your account and cancels any subscription straight away. It can't be undone.</p>
           <label class="field"><span class="label">Confirm with your password</span>
@@ -142,6 +151,15 @@ function draw(main, me, params) {
   };
   $("#out").addEventListener("click", () => signOut("/api/account/logout"));
   $("#outall").addEventListener("click", () => signOut("/api/account/logout-all"));
+  $("#pwf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("#pwnew").value.length < MIN_PW) { fail({ message: `Use a password of at least ${MIN_PW} characters.` }); return; }
+    try {
+      await post("/api/account/password", { current: $("#pwcur").value, new: $("#pwnew").value });
+      $("#pwf").reset();
+      $("#msg").innerHTML = '<p class="chip good" role="status">Password changed. Other devices are signed out.</p>';
+    } catch (err) { fail(err); }
+  });
   $("#del").addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
