@@ -2,9 +2,9 @@
 // shared: #/whatif/0/1?driver=KAI&change=add:31:M
 
 export const VIEWS = ["home", "replay", "planner", "whatif", "verdicts", "predictions", "accuracy", "model", "about",
-  "report", "account", "pro", "legal"];
+  "report", "account", "pro", "legal", "notes"];
 // Pages that belong to no race: their URL has no year or round.
-export const NO_RACE = new Set(["home", "about", "account", "pro", "legal"]);
+export const NO_RACE = new Set(["home", "about", "account", "pro", "legal", "notes"]);
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");

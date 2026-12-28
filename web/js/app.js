@@ -5,6 +5,7 @@ import { TERMS } from "./glossary.js";
 import { hideTip, showTip } from "./charts.js";
 import { go, NO_RACE, parse } from "./router.js";
 import { refreshMe } from "./account.js";
+import { mountNotes } from "./notes.js";
 import { indexRace, onChange, setMode, state } from "./state.js";
 
 const main = document.getElementById("main");
@@ -18,7 +19,7 @@ const loaders = {
   accuracy: () => import("./views/accuracy.js"), model: () => import("./views/model.js"),
   about: () => import("./views/about.js"), report: () => import("./views/report.js"),
   account: () => import("./views/account.js"), pro: () => import("./views/pro.js"),
-  legal: () => import("./views/legal.js"),
+  legal: () => import("./views/legal.js"), notes: () => import("./views/notes.js"),
 };
 const NEEDS_RACE = new Set(["replay", "planner", "whatif", "model"]);
 
@@ -66,7 +67,7 @@ async function render() {
     if (id !== renderId) return;
     main.innerHTML = "";
     cleanup = (await mod.render(main, { year: state.year, round: state.round, params: route.params, race: state.race })) || null;
-    const TITLES = { home: "race strategy, judged", pro: "Pro", legal: "Terms and privacy", report: "Strategy Report" };
+    const TITLES = { home: "race strategy, judged", pro: "Pro", legal: "Terms and privacy", report: "Strategy Report", notes: "Preview notes" };
     document.title = `Lap Zero · ${TITLES[route.view] || route.view[0].toUpperCase() + route.view.slice(1)}`;
     window.dispatchEvent(new Event("lapzero:rendered"));
   } catch (e) {
@@ -87,6 +88,7 @@ async function boot() {
 
   try { state.config = await get("/api/config"); } catch { state.config = { default_year: 0 }; }
   refreshMe();                       // fills the header's Sign in / Account / Pro link
+  if (state.config.private) mountNotes();   // private preview: the owner's Note button
   const route = parse();
   state.year = route.year ?? state.config.default_year ?? 0;
   const yearSel = document.getElementById("year");

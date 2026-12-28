@@ -421,9 +421,9 @@ def test_private_mode_locks_everything_but_stripe_and_health(monkeypatch):
     monkeypatch.setenv("LAPZERO_SITE_PASSWORD", "let me in please")
     c = TestClient(app)
     home = c.get("/")
-    assert home.status_code == 401 and "Private preview" in home.text and "Formula One Licensing" in home.text
+    assert home.status_code == 200 and "Private preview" in home.text and home.headers["x-robots-tag"].startswith("noindex") and "Formula One Licensing" in home.text
     assert c.get("/api/race", params={"year": 0, "round": 1}).json()["code"] == "private"
-    assert c.get("/js/app.js").status_code == 401
+    assert "Private preview" in c.get("/js/app.js").text          # the code itself is locked too
     assert c.get("/api/config").status_code == 200                       # Render's health check
     assert c.post("/api/billing/webhook", content=b"{}").status_code != 401   # Stripe still gets through
     bad = c.post("/private/unlock", content=b"password=nope", headers={"Content-Type": "application/x-www-form-urlencoded"})
@@ -436,9 +436,9 @@ def test_private_mode_locks_everything_but_stripe_and_health(monkeypatch):
     assert private.next_url("https://evil.example") == "/" and private.next_url("//evil") == "/"
     r = c.get("/api/race", params={"year": 0, "round": 1})
     assert r.status_code == 200 and r.headers["x-robots-tag"] == "noindex, nofollow"
-    assert c.get("/").status_code == 200
+    assert "Private preview" not in c.get("/").text
     monkeypatch.setenv("LAPZERO_SITE_PASSWORD", "a new password")          # changing it locks old browsers out
-    assert c.get("/").status_code == 401
+    assert "Private preview" in c.get("/").text
 
 
 def test_private_mode_is_rate_limited(monkeypatch):
@@ -452,3 +452,19 @@ def test_private_mode_is_rate_limited(monkeypatch):
 
 def test_site_is_open_without_the_setting():
     assert TestClient(app).get("/").status_code == 200
+
+
+def test_preview_notes_only_in_private_mode(monkeypatch):
+    c = TestClient(app)
+    assert c.get("/api/notes").status_code == 404 and c.get("/api/config").json()["private"] is False
+    monkeypatch.setenv("LAPZERO_SITE_PASSWORD", "let me in please")
+    assert c.get("/api/notes").status_code == 401                          # still behind the gate
+    c.post("/private/unlock", content=b"password=let+me+in+please", headers={"Content-Type": "application/x-www-form-urlencoded"})
+    assert c.get("/api/config").json()["private"] is True
+    assert c.post("/api/notes", json={"page": "#/replay/0/1", "viewport": "390×844", "text": "  "}).status_code == 400
+    assert c.post("/api/notes", json={"text": "x" * 2001}).status_code == 400
+    n = c.post("/api/notes", json={"page": "#/replay/0/1", "viewport": "390×844", "text": "Bigger BOX call"}).json()
+    c.post("/api/notes", json={"page": "#/pro", "text": "Show yearly first"})
+    assert [x["text"] for x in c.get("/api/notes").json()["notes"]] == ["Bigger BOX call", "Show yearly first"]
+    assert len(c.post("/api/notes/delete", json={"id": n["id"]}).json()["notes"]) == 1
+    assert c.post("/api/notes/delete", json={}).json()["notes"] == []

@@ -31,7 +31,7 @@ import time
 from pathlib import Path
 
 from .config import (DEFAULT_DB_PATH, EMAIL_MAX_LENGTH, LIMITER_MAX_KEYS, LOGIN_MAX_FAILS,
-                     LOGIN_WINDOW_S, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_S,
+                     LOGIN_WINDOW_S, NOTE_MAX_LENGTH, NOTES_MAX, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_S,
                      PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, PRO_STATUSES, SCRYPT_KEY_BYTES,
                      SCRYPT_N, SCRYPT_P, SCRYPT_R, SCRYPT_SALT_BYTES, SESSION_DAYS)
 
@@ -53,6 +53,13 @@ CREATE TABLE IF NOT EXISTS users (
     current_period_end INTEGER,                      -- unix time the paid period ends
     cancel_at_period_end INTEGER NOT NULL DEFAULT 0,
     comp               INTEGER NOT NULL DEFAULT 0    -- complimentary Pro, set by the owner (admin.py)
+);
+CREATE TABLE IF NOT EXISTS notes (                   -- the owner's preview feedback (private mode)
+    id         INTEGER PRIMARY KEY,
+    created_at INTEGER NOT NULL,
+    page       TEXT NOT NULL,
+    viewport   TEXT NOT NULL,
+    text       TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS stripe_events (            -- each webhook is applied once
     id          TEXT PRIMARY KEY,
@@ -274,6 +281,34 @@ def stats() -> dict:
     finally:
         c.close()
     return {k: int(row[k] or 0) for k in ("accounts", "paying", "complimentary")}
+
+
+# --------------------------------------------------------------------------- preview notes
+def add_note(page: str, viewport: str, text: str) -> dict:
+    text = (text or "").strip()
+    if not text:
+        raise AccountError(400, "Write what you'd like changed first.")
+    if len(text) > NOTE_MAX_LENGTH:
+        raise AccountError(400, f"Keep a note under {NOTE_MAX_LENGTH} characters, or split it in two.")
+    if _one("SELECT COUNT(*) AS n FROM notes")["n"] >= NOTES_MAX:
+        raise AccountError(409, "That's a lot of notes. Copy them for Claude and clear some first.")
+    _run("INSERT INTO notes (created_at, page, viewport, text) VALUES (?, ?, ?, ?)",
+         (int(time.time()), (page or "#/")[:300], (viewport or "")[:40], text))
+    return list_notes()[-1]
+
+
+def list_notes() -> list[dict]:
+    c = connect()
+    try:
+        return [dict(r) for r in c.execute("SELECT * FROM notes ORDER BY id")]
+    finally:
+        c.close()
+
+
+def delete_note(note_id: int | None = None) -> None:
+    """Delete one note, or all of them when ``note_id`` is None."""
+    _run("DELETE FROM notes" + (" WHERE id = ?" if note_id is not None else ""),
+         (note_id,) if note_id is not None else ())
 
 
 def sign_out_everywhere(uid: int) -> None:

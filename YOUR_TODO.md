@@ -24,7 +24,12 @@ Pushed to https://github.com/harisrk1/LapZero and the tests pass on GitHub Actio
 
 **Your private link:** after step B, Render shows your address at the top of the service page
 (like `https://lapzero.onrender.com`). That's your link. With `LAPZERO_SITE_PASSWORD` set, only
-you can get past the lock screen. Browse it, note what you'd change, and tell Claude.
+you can get past the lock screen.
+
+**Reviewing it:** in private mode every page has an amber **Note** button (bottom right). Tap it on
+anything you'd change and write what and how ("make the BOX call bigger on my phone"). Each note
+remembers the page and your screen size. When you're done, open **All notes → Copy all for Claude**
+and paste the list into this chat. Claude makes the changes and you clear the list.
 
 **B. Render (paid, about $7/month plus $0.25 for the disk)**
 1. render.com → sign in with GitHub → **New → Blueprint** → pick `LapZero` → **Apply**.

@@ -103,7 +103,8 @@ async def private_gate(request: Request, call_next):
         return response
     if path.startswith("/api/"):
         return JSONResponse({"error": "This Lap Zero preview is private.", "code": "private"}, status_code=401)
-    return HTMLResponse(private.page(), status_code=401)
+    # The lock screen itself is a normal page (200); its noindex tags keep it out of search.
+    return HTMLResponse(private.page(), headers={"X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store"})
 
 
 class FriendlyError(Exception):
@@ -247,6 +248,12 @@ class NewPassword(BaseModel):
     new: str = Field(max_length=400)
 
 
+class NoteBody(BaseModel):
+    page: str = Field(default="#/", max_length=300)
+    viewport: str = Field(default="", max_length=40)
+    text: str = Field(max_length=4000)
+
+
 class CheckoutBody(BaseModel):
     interval: str = "month"
 
@@ -259,6 +266,7 @@ def config():
             "billing_ready": billing.ready(),
             "prices": {"month": PRO_PRICE_MONTHLY_USD, "year": PRO_PRICE_YEARLY_USD},
             "operator": os.environ.get("LAPZERO_OPERATOR", ""),
+            "private": private.enabled(),
             "contact_email": os.environ.get("LAPZERO_CONTACT_EMAIL", "")}
 
 
@@ -305,6 +313,32 @@ def delete_account(body: PasswordOnly, request: Request):
     billing.cancel_now(user)          # stop charging before the account disappears
     accounts.delete_user(user["id"])
     return _with_session(_me(None), request, None)
+
+
+# Preview notes exist only in private mode, where the gate already limits who can reach them.
+def _notes_on() -> None:
+    if not private.enabled():
+        raise FriendlyError(404, "Notes are only available in private preview mode.")
+
+
+@app.get("/api/notes")
+def notes_list():
+    _notes_on()
+    return {"notes": accounts.list_notes()}
+
+
+@app.post("/api/notes")
+def notes_add(body: NoteBody):
+    _notes_on()
+    return accounts.add_note(body.page, body.viewport, body.text)
+
+
+@app.post("/api/notes/delete")
+def notes_delete(body: dict):
+    _notes_on()
+    nid = body.get("id")
+    accounts.delete_note(int(nid) if nid is not None else None)
+    return {"notes": accounts.list_notes()}
 
 
 @app.post("/api/billing/checkout")
