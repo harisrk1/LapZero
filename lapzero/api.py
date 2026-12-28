@@ -15,16 +15,16 @@ import logging
 import os
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
-from . import accounts, billing, radio
+from . import accounts, billing, private, radio
 from .accounts import AccountError
 from .accuracy import race_accuracy, season_accuracy
 from .config import (DEMO_YEAR, FOOTER_DISCLAIMER, GZIP_MIN_BYTES, PRO_PRICE_MONTHLY_USD,
@@ -75,6 +75,35 @@ async def same_origin_writes(request: Request, call_next):
     response.headers.setdefault("X-Frame-Options", "DENY")          # no hidden-frame click tricks
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     return response
+
+
+@app.middleware("http")
+async def private_gate(request: Request, call_next):
+    """Private mode (LAPZERO_SITE_PASSWORD set): one password in front of the whole site.
+    Registered last, so it runs first: nothing behind it is reachable without the cookie."""
+    if not private.enabled():
+        return await call_next(request)
+    path = request.url.path
+    if path == private.GATE_PATH and request.method == "POST":
+        ip = f"gate:{request.client.host if request.client else ''}"
+        form = parse_qs((await request.body()).decode(errors="ignore")[:4000])
+        if accounts.login_limiter.blocked(ip):
+            return HTMLResponse(private.page("Too many tries. Please wait 15 minutes."), status_code=429)
+        attempt = form.get("password", [""])[0]
+        if not private.check(attempt):
+            accounts.login_limiter.fail(ip)
+            return HTMLResponse(private.page("That password isn't right.", form.get("next", [""])[0]), status_code=401)
+        res = RedirectResponse(private.next_url(form.get("next", [""])[0]), status_code=303)
+        res.set_cookie(private.GATE_COOKIE, private.gate_token(), max_age=private.GATE_DAYS * 86400,
+                       httponly=True, secure=_base_url(request).startswith("https://"), samesite="lax", path="/")
+        return res
+    if private.is_open(path) or private.unlocked(request.cookies.get(private.GATE_COOKIE)):
+        response = await call_next(request)
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"     # keep the preview out of search results
+        return response
+    if path.startswith("/api/"):
+        return JSONResponse({"error": "This Lap Zero preview is private.", "code": "private"}, status_code=401)
+    return HTMLResponse(private.page(), status_code=401)
 
 
 class FriendlyError(Exception):

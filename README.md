@@ -152,9 +152,11 @@ Free: Replay, Planner, single what-ifs, every race's verdicts, the locked predic
 - **Accounts** (`lapzero/accounts.py`): email + password in SQLite, passwords hashed with scrypt, sign-in kept in an HTTP-only cookie signed with HMAC-SHA256, failed sign-ins and new accounts rate-limited, password change (signs out other devices), "sign out everywhere", self-service account deletion, and automatic database upgrades.
 - **Payments** (`lapzero/billing.py`): a Stripe customer is created before checkout (so Stripe can block a second subscription), then Stripe Checkout and the Stripe billing portal, called with Python's standard library (no SDK). Webhooks are signature-checked, replay-protected and applied once; the subscription state is always re-read from Stripe, so duplicate or out-of-order events can't grant or remove access wrongly.
 - **Paywall**: enforced in the API (HTTP 402 with `code: "pro_required"`), not just hidden in the page.
-- Without Stripe settings the app runs as before, with upgrades shown as "not switched on". Owner commands (run on the server): `python -m lapzero.admin stats | grant-pro EMAIL | revoke-pro EMAIL | reset-password EMAIL`.
+- Without Stripe settings the app runs as before, with upgrades shown as "not switched on". **Private preview:** set `LAPZERO_SITE_PASSWORD` and the whole site (pages and API) sits behind one password, with `noindex` so search engines skip it; Stripe's webhook and the health check stay reachable. Remove the setting to go public.
 
-Settings (environment variables): `LAPZERO_SECRET`, `LAPZERO_DB`, `LAPZERO_PUBLIC_URL`, `LAPZERO_CONTACT_EMAIL`, `LAPZERO_OPERATOR`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`. Setup steps: [YOUR_TODO.md](YOUR_TODO.md).
+Owner commands (run on the server): `python -m lapzero.admin stats | grant-pro EMAIL | revoke-pro EMAIL | reset-password EMAIL`.
+
+Settings (environment variables): `LAPZERO_SITE_PASSWORD`, `LAPZERO_SECRET`, `LAPZERO_DB`, `LAPZERO_PUBLIC_URL`, `LAPZERO_CONTACT_EMAIL`, `LAPZERO_OPERATOR`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`. Setup steps: [YOUR_TODO.md](YOUR_TODO.md).
 
 ## Deploy
 

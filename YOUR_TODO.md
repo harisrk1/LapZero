@@ -22,10 +22,17 @@ Pushed to https://github.com/harisrk1/LapZero and the tests pass on GitHub Actio
 4. **Settings → Billing → Customer portal**: turn it on, and allow cancelling and switching between the two prices.
 5. **Settings → Checkout and Payment Links**: turn on **"Limit customers to one subscription"**. With this on, a double click or a second tab can't charge someone twice.
 
+**Your private link:** after step B, Render shows your address at the top of the service page
+(like `https://lapzero.onrender.com`). That's your link. With `LAPZERO_SITE_PASSWORD` set, only
+you can get past the lock screen. Browse it, note what you'd change, and tell Claude.
+
 **B. Render (paid, about $7/month plus $0.25 for the disk)**
 1. render.com → sign in with GitHub → **New → Blueprint** → pick `LapZero` → **Apply**.
    It creates the `lapzero` service on the Starter plan with a 1 GB disk, and generates `LAPZERO_SECRET` for you.
 2. When it asks for the blank settings (or later, under **Environment**), fill in:
+   - `LAPZERO_SITE_PASSWORD`: **makes the site private to you.** Pick a long password only you know.
+     Every page then shows a lock screen first; search engines won't list it. Delete this value
+     when you're ready for the public.
    - `LAPZERO_PUBLIC_URL`: your site's address, e.g. `https://lapzero.onrender.com`
    - `LAPZERO_CONTACT_EMAIL`: an address you check, for refunds and password resets
    - `LAPZERO_OPERATOR`: your name (it appears on the terms page)

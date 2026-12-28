@@ -24,6 +24,8 @@ services:
       - key: LAPZERO_SECRET
         generateValue: true  # Render creates a long random signing key
       # Filled in by you in the Render dashboard (never committed):
+      - key: LAPZERO_SITE_PASSWORD   # private preview: only people with this password get in.
+        sync: false                  # Delete the value to open the site to everyone.
       - key: LAPZERO_PUBLIC_URL      # e.g. https://lapzero.onrender.com (no trailing slash)
         sync: false
       - key: LAPZERO_CONTACT_EMAIL   # shown on the terms page for refunds and resets

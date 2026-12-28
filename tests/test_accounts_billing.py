@@ -414,3 +414,41 @@ def test_unexpected_errors_are_friendly(monkeypatch):
     monkeypatch.setattr(api, "_me", lambda user: 1 / 0)
     r = TestClient(app, raise_server_exceptions=False).get("/api/me")
     assert r.status_code == 500 and "on our side" in r.json()["error"] and "Traceback" not in r.text
+
+
+# --------------------------------------------------------------------------- private mode
+def test_private_mode_locks_everything_but_stripe_and_health(monkeypatch):
+    monkeypatch.setenv("LAPZERO_SITE_PASSWORD", "let me in please")
+    c = TestClient(app)
+    home = c.get("/")
+    assert home.status_code == 401 and "Private preview" in home.text and "Formula One Licensing" in home.text
+    assert c.get("/api/race", params={"year": 0, "round": 1}).json()["code"] == "private"
+    assert c.get("/js/app.js").status_code == 401
+    assert c.get("/api/config").status_code == 200                       # Render's health check
+    assert c.post("/api/billing/webhook", content=b"{}").status_code != 401   # Stripe still gets through
+    bad = c.post("/private/unlock", content=b"password=nope", headers={"Content-Type": "application/x-www-form-urlencoded"})
+    assert bad.status_code == 401 and "password isn" in bad.text and 'role="alert"' in bad.text
+    ok = c.post("/private/unlock", content=b"password=let+me+in+please&next=%23%2Fwhatif%2F0%2F1",
+                headers={"Content-Type": "application/x-www-form-urlencoded"}, follow_redirects=False)
+    assert ok.status_code == 303 and "httponly" in ok.headers["set-cookie"].lower()
+    assert ok.headers["location"] == "/#/whatif/0/1"
+    from lapzero import private
+    assert private.next_url("https://evil.example") == "/" and private.next_url("//evil") == "/"
+    r = c.get("/api/race", params={"year": 0, "round": 1})
+    assert r.status_code == 200 and r.headers["x-robots-tag"] == "noindex, nofollow"
+    assert c.get("/").status_code == 200
+    monkeypatch.setenv("LAPZERO_SITE_PASSWORD", "a new password")          # changing it locks old browsers out
+    assert c.get("/").status_code == 401
+
+
+def test_private_mode_is_rate_limited(monkeypatch):
+    monkeypatch.setenv("LAPZERO_SITE_PASSWORD", "let me in please")
+    c = TestClient(app)
+    for _ in range(8):
+        c.post("/private/unlock", content=b"password=x", headers={"Content-Type": "application/x-www-form-urlencoded"})
+    r = c.post("/private/unlock", content=b"password=let+me+in+please", headers={"Content-Type": "application/x-www-form-urlencoded"})
+    assert r.status_code == 429
+
+
+def test_site_is_open_without_the_setting():
+    assert TestClient(app).get("/").status_code == 200
