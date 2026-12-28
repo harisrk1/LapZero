@@ -51,7 +51,9 @@ async function render() {
     a.href = tab === "about" ? "#/about" : `#/${tab}/${state.year}${["accuracy"].includes(tab) ? "" : "/" + state.round}`;
     if (tab === route.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  main.innerHTML = '<p class="loading" aria-live="polite">Loading…</p>';
+  // App tabs get placeholder panels while loading; the 3D front page draws its own first screen.
+  main.innerHTML = route.view === "home" ? '<p class="sr" aria-live="polite">Loading…</p>'
+    : '<div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="sr" aria-live="polite">Loading…</p>';
   try {
     if (NEEDS_RACE.has(route.view)) {
       const race = await get("/api/race", { year: state.year, round: state.round });

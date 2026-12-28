@@ -32,34 +32,34 @@ colors:
   compound-wet: "#3d7cff"
 typography:
   display:
-    fontFamily: "Archivo, Inter, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, Segoe UI, sans-serif"
     fontSize: "clamp(60px, 8vw, 6rem)"
     fontWeight: 900
     lineHeight: 0.88
     letterSpacing: "-0.035em"
     fontVariation: "\"wdth\" 118"
   headline:
-    fontFamily: "Archivo, Inter, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, Segoe UI, sans-serif"
     fontSize: "clamp(38px, 4.6vw, 4.25rem)"
     fontWeight: 900
     lineHeight: 0.95
     letterSpacing: "-0.03em"
     fontVariation: "\"wdth\" 112"
   call:
-    fontFamily: "Archivo, Inter, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, Segoe UI, sans-serif"
     fontSize: "clamp(46px, 6.2vw, 88px)"
     fontWeight: 900
     lineHeight: 0.95
     letterSpacing: "0.01em"
     fontVariation: "\"wdth\" 125"
   grade-landing:
-    fontFamily: "Archivo, Inter, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, Segoe UI, sans-serif"
     fontSize: "clamp(150px, 19vw, 280px)"
     fontWeight: 900
     lineHeight: 0.8
     fontVariation: "\"wdth\" 125"
   body-landing:
-    fontFamily: "Archivo, Inter, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, Segoe UI, sans-serif"
     fontSize: "clamp(18px, 1.45vw, 21px)"
     fontWeight: 400
     lineHeight: 1.5
@@ -69,12 +69,12 @@ typography:
     fontWeight: 700
     fontFeature: "\"tnum\" 1"
   body:
-    fontFamily: "Inter, Segoe UI, system-ui, -apple-system, Roboto, sans-serif"
+    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.45
   label:
-    fontFamily: "Inter, Segoe UI, system-ui, -apple-system, Roboto, sans-serif"
+    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "12px"
     fontWeight: 600
     letterSpacing: "0.12em"
@@ -90,7 +90,7 @@ typography:
     fontWeight: 800
     lineHeight: 1
   wordmark:
-    fontFamily: "Inter, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, Segoe UI, sans-serif"
     fontSize: "18px"
     fontWeight: 800
     lineHeight: 1
@@ -181,9 +181,9 @@ A night palette with one signal colour and a small set of meaning colours borrow
 
 ### Neutral
 - **Ground Night** (#05070a): the front page's sky, fog colour, scrims and footer there.
-- **Pit-wall Black** (#07090c): the app background (also the browser theme colour). **Bar Black** (#090c10) under the top bar and tabs.
-- **Panel** (#0d1116) and **Panel Raised** (#121820): app panels, then inputs, buttons, key-value tiles and call boxes inside them.
-- **Hairline** (#1e2630) and **Hairline Strong** (#2a3440): all borders and dividers.
+- **Pit-wall Black** (#07090c): the app background (also the browser theme colour). The top bar and tabs share one sticky bar of **Bar Black** at 82% opacity with a 14px backdrop blur, so content scrolls under it.
+- **Panel** (#0d1116), **Panel Raised** (#121820) and **Panel Hover** (#161d27): app panels; then inputs, buttons and key-value tiles inside them; then a hovered control.
+- **Hairline** (#1e2630) and **Hairline Strong** (#2a3440): all borders and dividers. **Hairline Bright** (#4a5561): link underlines and hovered control borders.
 - **Text** (#e8edf2 app, #eef2f6 front page); **Dim** (#9aa6b2, 7.9:1) for labels; **Faint** (#7d8996, 5.4:1) for notes, axis text and the footer.
 - Front page body copy (#b8c3ce), muted nav/tags (#a3afbb), the synthetic-data note (#8b98a5).
 - **Trace Unridden** (#94404f): the part of the 3D trace still ahead of the car. **Car White** (#f4f7fa): the car itself and the "Rewrite" line.
@@ -199,9 +199,9 @@ A night palette with one signal colour and a small set of meaning colours borrow
 
 **Display font (front page):** Archivo variable, self-hosted (`/fonts/archivo-var-latin.woff2`, width 62–125%, weight 100–900, preloaded, `font-display: swap`). It is set heavy (900) and wide (112–125%) so headlines feel like a timing screen shouted across a garage.
 
-**Figure font:** JetBrains Mono, self-hosted (latin and latin-ext subsets). Every number on the front page uses it. In the app, numbers use the `--mono` stack (`ui-monospace, SF Mono, JetBrains Mono, …`) with tabular digits (`.num`).
+**Figure font:** JetBrains Mono, self-hosted (latin and latin-ext subsets). Every number on the front page uses it. The app uses it too: `--mono` leads with JetBrains Mono, with tabular digits (`.num`).
 
-**App UI font:** the `--sans` stack (`Inter, Segoe UI, system-ui, …`) at 14px / 1.45. Inter is not shipped, so most visitors see their system UI font. That is the incumbent behaviour, recorded as is.
+**App UI font:** Archivo, the same self-hosted file as the front page, at normal width, 14px / 1.5. One family across the front page and the app, so entering the pit wall does not feel like a different site.
 
 ### Hierarchy (front page)
 - **Display** (Archivo 900, wdth 118, clamp(60px, 8vw, 6rem), line-height 0.88, tracking -0.035em): the hero headline "Box, box. / Prove it." only.
@@ -217,14 +217,14 @@ A night palette with one signal colour and a small set of meaning colours borrow
 - **Big** (sans 700, 22px / 1.25): headline numbers in panels. Page titles clamp(22px, 4vw, 34px).
 - **Body** (sans 14px / 1.45); tables 12–13px with mono cells in the tower.
 - **Label** (sans 600, 12px, 0.12–0.14em, uppercase, Dim): panel titles and field labels; this is the pit-wall small-caps label.
-- **Wordmark**: `LAP ZERO`, ZERO in Signal Red. App: sans 800, 18px, 0.28em. Front page: Archivo 900, wdth 125, 15px, 0.3em.
+- **Wordmark**: `LAP ZERO`, ZERO in Signal Red, Archivo 900, wdth 125, 15px, 0.3em, identical in the app and on the front page.
 
 ### Named Rules
 **The Mono Figures Rule.** Any number a visitor might compare (lap, position, time, delta, percentage) is set in monospace with tabular digits.
 
 ## Layout
 
-**App:** 16px gutter, content capped at 1600px. Panels sit in CSS grid with 10px gaps; inner rows use 8px gaps; panels pad 12px. Replay is a three-column grid (tower | call | feed, stints and scrubber spanning), two columns under 1100px, and a single column under 768px (call first, then scrubber, tower, feed, stints). Cards use `auto-fill, minmax(290px, 1fr)`. Density is deliberate: it is a working screen.
+**App:** 16px gutter, content capped at 1600px. Panels sit in CSS grid with 12px gaps; inner rows use 8px gaps; panels pad 14px. Replay is a three-column grid (tower | call | feed, stints and scrubber spanning), two columns under 1100px, and a single column under 768px (call first, then scrubber, tower, feed, stints). Cards use `auto-fill, minmax(290px, 1fr)`. Density is deliberate: it is a working screen.
 
 **Front page:** seven full-height scroll chapters (`--h` from 120 to 240 viewport heights each), each with a sticky stage. Copy sits in the left column (max 600px, stage padding clamp(16px, 5.5vw, 80px)) over a left-to-right scrim; the 3D trace fills the right two-thirds. Under 768px the copy drops to the bottom of the viewport (9vh padding) over a bottom-up scrim, the HUD moves to the top right, and the nav keeps only GitHub. The synthetic-data note sits directly under the CTAs so it is visible without scrolling at every size.
 
@@ -235,36 +235,41 @@ Works from 360px phones to 4K.
 Flat. Structure comes from tonal layers (Ground Night → Panel → Panel Raised) and 1px hairlines, not shadows. On the front page, depth comes from the 3D scene itself: fog from 40 to 210 world units fades the trace and the floor grid into the night.
 
 **Shadow Vocabulary**
-- Tooltip (`0 6px 18px rgba(0,0,0,.5)`): the only shadow in the app, so a hover tooltip lifts above dense charts.
+- Tooltip (`0 6px 18px rgba(0,0,0,.5)`): the only drop shadow in the app, so a hover tooltip lifts above dense charts.
+- Panel top edge (`inset 0 1px 0 rgba(255,255,255,.025)`): a barely visible lit edge, so panels read as surfaces rather than outlines.
 - Front page "pools": a radial gradient of Ground Night (88–90% at the centre, fading out) behind each chapter's copy and the HUD, so the trace can pass behind text without cutting through it. This is legibility, not elevation.
 
 **The Glow-Means-Now Rule.** On the front page, light means the present: the trace glows only at the car's position (an additive halo and a bright head on the ribbon). Everything behind is solid red; everything ahead is the dim unridden colour.
 
 ## Shapes
 
-Small, quiet corners in the app: 3px for flags, 4px for controls and inputs, 6px for panels and the error box, 10px for chips, full circles for tyre badges (20px, 3px ring in the compound colour). The front page has almost no boxes; its one shape is the full pill (999px) of the main CTA. Links on the front page are thin underlines (1px, offset 6px) that turn red on hover. Call boxes in the app carry a 6px left bar in the call's colour; radio feed items a 3px left bar.
+Quiet corners in the app: 3px for flags, 6px for controls, inputs, call boxes and feed items (`--radius-s`), 8px for panels (`--radius`), full pills for chips and the two segmented switches, full circles for tyre badges (20px, 3px ring in the compound colour). The front page has almost no boxes; its one shape is the full pill (999px) of the main CTA. Links everywhere are thin underlines in Hairline Bright that turn red on hover. No side bars: a call box or a highlighted feed item is tinted on all four sides in its meaning colour.
 
 ## Components
 
 ### Buttons
 Plain and functional in the app, one loud pill on the front page.
-- **App button** (`.btn`): Panel Raised fill, Hairline Strong 1px border, 4px radius, 6px 12px. Hover: border lightens to Dim. Disabled: 50% opacity.
-- **App primary** (`.btn.primary`): Button Red fill and border, white 600 text.
+- **App button** (`.btn`): Panel Raised fill, Hairline Strong 1px border, 6px radius, 34px tall, 13.5px 500 text. Hover: Panel Hover fill, Hairline Bright border. Selected (`aria-pressed=true`, the What-If presets): red border and a 8% red tint. Disabled: 50% opacity.
+- **App primary** (`.btn.primary`): Button Red fill and border, white 600 text; darker red on hover. One per screen, for the action that runs something (Re-run the race, Score it).
+- **Segmented switch** (`.mode`, `.seg`): a pill track in Panel with a Hairline Strong border; the chosen side fills with Hairline Strong. Used for Beginner/Expert and This race/Season table, never red.
 - **Front page CTA** (`.lz-btn`, "Enter the pit wall"): Button Red, white 700 17px, 17px 32px, full pill. Hover Button Red Deep. Focus: 2px Info Blue outline, 4px offset. It opens Replay on demo round 1 at KAI, lap 31.
 - **Front page link** (`.lz-link`, "View the code"): white 17px text, 1px #4a5561 underline at 6px offset, red underline on hover.
 
 ### Navigation
-- **App top bar**: wordmark, season/race pickers, Beginner/Expert segmented toggle (`aria-pressed`), on Bar Black with a bottom hairline.
-- **Tabs**: 13px Dim text, 10px 12px; the current tab turns Text with a 2px Signal Red underline. Scrolls sideways on phones. Hidden on the front page.
+- **App bar** (`.appbar`): one sticky translucent bar holding the top row (wordmark, season/race pickers, Beginner/Expert switch) and the tabs, with a single bottom hairline. Not sticky on phones, where screen height matters more.
+- **Selects**: 34px tall, Panel Raised fill, 6px radius, the browser arrow replaced by a thin Dim chevron.
+- **Tabs**: 13.5px 500 Dim text, Text on hover; the current tab turns Text with a 2px Signal Red underline. Scrolls sideways on phones. Hidden on the front page.
 - **Front page nav**: fixed, transparent-to-night gradient, Archivo wordmark left, five quiet text links right (#a3afbb, white on hover).
 
 ### Panels and chips (app)
-- **Panel**: Panel fill, Hairline border, 6px radius, 12px padding, a Label-style uppercase title.
-- **Chip**: 12px Dim text in a 10px-radius hairline outline; good / bad / warn variants colour the text and border green, red or amber.
+- **Panel**: Panel fill, Hairline border, 8px radius, 14px padding, a Label-style uppercase title.
+- **Chip**: 12px Dim text in a pill hairline outline; good / bad / warn variants colour the text and border green, red or amber over a 6% tint of the same colour.
+- **Loading** (`.skel`): placeholder panels in the shape of the coming screen with a slow 1.4s sheen, instead of a line of "Loading…" text. The front page skips them; it draws its own first screen.
+- **Never empty**: What-If opens with its most interesting preset already run, and Replay's radio feed opens with the engineer's last few calls before the chosen lap.
 - **Error**: dark red box (#1a0b10, border #6a1f2d, text #ffc3cd) with a human message.
 
 ### Signature components
-- **Engineer call** (app): Panel Raised box with a 6px left bar and a mono 800 action word; green STAY OUT, red BOX, amber BOX IN k.
+- **Engineer call** (app): a box tinted and outlined in the call's colour (green STAY OUT, red BOX, amber BOX IN k) with a mono 800 action word.
 - **Timing tower** (app): mono 13px tabular rows, a 3px team-colour bar, row hover in Panel Raised, the focused driver tinted red at 12%.
 - **Tyre badge** (app): 20px ring in the compound colour with the letter inside.
 - **The ridden trace** (front page, `landing/scene.js`, Three.js r170 vendored, MIT, loaded through an importmap, lazy-imported): one driver's lap times as a ribbon, height = lap time on a log scale so a 1 s change reads and the safety car spikes. Ridden part Signal Red, unridden part #94404f, safety-car laps amber, car and rewrite line white, a floor grid (#34404e / #222b36) fading into fog. At the what-if it splits into "Reality" and "Rewrite". If WebGL fails, a 2D SVG fallback draws the same trace; if the API fails, the copy still reads.
@@ -279,7 +284,7 @@ Plain and functional in the app, one loud pill on the front page.
 - **Tabs**: switch instantly; buttons, tabs, toggles, tower rows and chips get a 150ms colour feedback only.
 - **Reduced motion**: one fixed camera per chapter, no halo pulse, opacity-only copy, no view transitions, and all app transitions off.
 
-**The Instant Tool Rule.** The app never animates content into place. Speed is the feature (interactions under 100 ms); motion is reserved for the front page and the one doorway between them.
+**The Instant Tool Rule.** The app never animates content into place (the loading sheen is a placeholder, not content). Speed is the feature (interactions under 100 ms); motion is reserved for the front page and the one doorway between them.
 
 ## Do's and Don'ts
 

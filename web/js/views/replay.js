@@ -145,5 +145,22 @@ export async function render(main, { year, round, params, race }) {
   const onResize = () => drawStints();
   window.addEventListener("lapzero:resize", onResize);
   refresh();
+  prefillFeed();
+
+  // Open with the engineer's recent calls already in the radio feed, not an empty panel.
+  async function prefillFeed() {
+    const from = Math.max(2, lap - 6), laps = [];
+    for (let l = from; l < Math.min(lap, total - 1); l++) laps.push(l);
+    const who = focus;
+    const calls = await Promise.all(laps.map((l) => get("/api/call", { year, round, driver: who, lap: l }).catch(() => null)));
+    if (who !== focus || feed.length) return;          // the user moved on, or play already started
+    let prev = null;
+    calls.forEach((c, i) => {
+      if (!c) return;
+      if (c.action !== prev || c.action === "BOX") feed.push({ lap: laps[i], text: say(c.radio), box: c.action.startsWith("BOX") });
+      prev = c.action;
+    });
+    $("#feed").innerHTML = feed.slice(-40).map((m) => `<div class="${m.box ? "box" : ""}"><span class="num faint">L${m.lap}</span> ${gloss(m.text)}</div>`).join("");
+  }
   return () => { stop(); document.removeEventListener("keydown", onKey); window.removeEventListener("lapzero:resize", onResize); };
 }

@@ -32,7 +32,7 @@ export async function render(main, { year, round, params, race }) {
   try { presets = await get("/api/whatif/presets", { year, round }); } catch { /* optional */ }
 
   main.innerHTML = `
-  <section class="panel"><h2>Try one of these</h2><div class="row" id="presets">${presets.map((p, i) => `<button class="btn" data-i="${i}" type="button">${esc(say(p.summary))}</button>`).join("") || '<span class="note">No presets for this race.</span>'}</div></section>
+  <section class="panel"><h2>Try one of these</h2><div class="row" id="presets">${presets.map((p, i) => `<button class="btn" data-i="${i}" type="button" aria-pressed="false">${esc(say(p.summary))}</button>`).join("") || '<span class="note">No presets for this race.</span>'}</div></section>
   <div class="grid two" style="margin-top:10px">
     <section class="panel"><h2>Change a decision</h2>
       <form id="form" class="grid" style="gap:10px">
@@ -139,12 +139,15 @@ export async function render(main, { year, round, params, race }) {
   $("#drv").addEventListener("change", (e) => { driver = e.target.value; fillDecisions(); });
   $("#dec").addEventListener("change", () => fillChange());
   $("#form").addEventListener("submit", (e) => { e.preventDefault(); const c = changeString(); if (c) runIt(c, $("#mc").checked); });
-  $("#presets").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-i]");
-    if (!b) return;
-    const p = presets[+b.dataset.i];
+  function runPreset(i) {
+    const p = presets[i];
+    $("#presets").querySelectorAll("button[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
     driver = p.driver; $("#drv").value = driver; fillDecisions();
     runIt(p.change, false);
+  }
+  $("#presets").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]");
+    if (b) runPreset(+b.dataset.i);
   });
 
   // Deep link: preselect and run.
@@ -156,5 +159,7 @@ export async function render(main, { year, round, params, race }) {
     if ([...$("#dec").options].some((o) => o.value === id)) { $("#dec").value = id; fillChange(kind === "move" ? { to: +rest.split(">")[1] } : null); }
     $("#mc").checked = params.mc === "1";
     runIt(params.change, params.mc === "1");
+  } else if (presets.length) {
+    runPreset(0);          // open on a real example, never an empty result
   }
 }

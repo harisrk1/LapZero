@@ -10,7 +10,8 @@ import { say } from "../state.js";
 
 const STORY = { year: 0, round: 1, driver: "KAI", lap: 31 };
 const GITHUB = "https://github.com/harisrk1/LapZero";
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reduced = () => motionQuery.matches;   // one query object, read each frame without re-parsing
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (x) => { const t = clamp(x); return t * t * (3 - 2 * t); };
 const TYRE = { SOFT: "softs", MEDIUM: "mediums", HARD: "hards" };
@@ -231,7 +232,8 @@ export async function render(main) {
   // ------------------------------------------------------------------ scroll -> story
   const secs = [...root.querySelectorAll(".lz-sec")].map((el) => ({ el, key: el.dataset.sec, copy: el.querySelector(".lz-copy") }));
   const hud = $(".lz-hud");
-  let copyRects = [];        // visible chapter text boxes, measured once per scroll (not per frame)
+  let copyRects = [], hudRect = null;        // visible chapter text boxes, measured once per scroll (not per frame)
+  let labelSize = new WeakMap();             // label element -> [width, height], reset on resize
   const labels = { l1: $("#lab-l1"), ln: $("#lab-ln"), call: $("#lab-call"), pit: $("#lab-pit"), sc: $("#lab-sc"), real: $("#lab-real"), alt: $("#lab-alt") };
   let story = { lap: 1, shot: 0, reveal: 0, sc: 0, preview: 1 };
   let active = "hero";
@@ -252,6 +254,7 @@ export async function render(main) {
       s.copy.style.setProperty("--o", o.toFixed(3));
     }
     // Read pass after all writes: one layout per scroll event, reused by every frame.
+    hudRect = window.innerWidth < 768 ? hud.getBoundingClientRect() : null;   // fixed panel: one read per scroll
     copyRects = secs.filter((s) => s.onScreen && +s.copy.style.getPropertyValue("--o") >= 0.2).map((s) => s.copy.getBoundingClientRect());
     // The section that owns the viewport drives the story.
     const owner = secs.find((s) => { const r = s.el.getBoundingClientRect(); return r.top <= 1 && r.bottom > 1; }) || secs[0];
@@ -275,7 +278,10 @@ export async function render(main) {
     const flag = $("#hud-flag");
     flag.textContent = neutral === "SC" ? "SAFETY CAR" : neutral === "VSC" ? "VSC" : "GREEN";
     flag.dataset.s = neutral === "SC" || neutral === "VSC" ? "sc" : "green";
-    hud.classList.toggle("on", active !== "hero" && active !== "enter");
+    // On phones the readout sits above the text; step it aside while a chapter's text passes under it.
+    const hb = hudRect;
+    const under = hb && copyRects.some((r) => r.top < hb.bottom + 8 && r.bottom > hb.top);
+    hud.classList.toggle("on", active !== "hero" && active !== "enter" && !under);
   }
 
   function place(el, v, show, strict = false) {
@@ -285,10 +291,14 @@ export async function render(main) {
     if (!p || (strict && (p.x < 0 || p.x > window.innerWidth || p.y < 0 || p.y > window.innerHeight))) { el.style.opacity = "0"; return; }
     el.style.opacity = "1";
     // Keep the label on screen: clamp its centre so it never runs off an edge.
-    const half = (el.offsetWidth || 0) / 2, vw = window.innerWidth;
+    // Label sizes are cached: reading offsetWidth right after writing another label's
+    // transform would force the browser to re-run layout every frame.
+    let size = labelSize.get(el);
+    if (!size) { size = [el.offsetWidth || 0, el.offsetHeight || 0]; if (size[0]) labelSize.set(el, size); }
+    const half = size[0] / 2, vw = window.innerWidth;
     const x = Math.min(Math.max(p.x, half + 12), vw - half - 12);
     // Never print a label over the chapter text: hide it while it would overlap.
-    const box = { l: x - half, r: x + half, t: p.y - (el.offsetHeight || 0), b: p.y };
+    const box = { l: x - half, r: x + half, t: p.y - size[1], b: p.y };
     const hit = copyRects.some((r) => box.l < r.right && box.r > r.left && box.t < r.bottom && box.b > r.top);
     if (hit) { el.style.opacity = "0"; return; }
     el.style.transform = `translate3d(${x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
@@ -319,7 +329,7 @@ export async function render(main) {
   function kick() { measure(); if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); } }
 
   const onScroll = () => kick();
-  const onResize = () => { scene?.resize(); kick(); };
+  const onResize = () => { labelSize = new WeakMap(); scene?.resize(); kick(); };
   const onVis = () => { visible = !document.hidden; if (visible) kick(); };
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize);

@@ -24,8 +24,10 @@ function verdictRow(v, year, round) {
 export async function render(main, { year, round, params }) {
   const season = params.view === "season";
   main.innerHTML = `<div class="row" style="margin-bottom:10px">
-      <a class="btn ${season ? "" : "primary"}" href="${href("verdicts", year, round)}">This race</a>
-      <a class="btn ${season ? "primary" : ""}" href="${href("verdicts", year, round, { view: "season" })}">Season table</a>
+      <span class="seg" role="group" aria-label="Verdicts view">
+        <a href="${href("verdicts", year, round)}" ${season ? "" : 'aria-current="page"'}>This race</a>
+        <a href="${href("verdicts", year, round, { view: "season" })}" ${season ? 'aria-current="page"' : ""}>Season table</a>
+      </span>
       <span class="note">Every grade is a model estimate from public timing data, not a judgement of a team's competence.</span></div><div id="v"></div>`;
   const box = main.querySelector("#v");
 

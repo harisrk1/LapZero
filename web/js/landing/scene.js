@@ -281,7 +281,13 @@ export function createScene(canvas, data, { reducedMotion = false } = {}) {
   /** Compile shaders off the main thread where the browser supports it, so loading never blocks input. */
   async function warm() {
     camera.position.copy(curPos); camera.lookAt(curLook);
-    try { await renderer.compileAsync(scene, camera); } catch { /* falls back to compiling on first frame */ }
+    // Compile one object's GPU program at a time, handing control back to the browser
+    // in between, so no single task blocks taps or scrolling for long.
+    const pause = () => new Promise((r) => setTimeout(r, 0));
+    for (const obj of [...scene.children]) {
+      try { renderer.compile(obj, camera, scene); } catch { /* compiled on first frame instead */ }
+      await pause();
+    }
   }
 
   resize();
