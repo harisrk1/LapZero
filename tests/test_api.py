@@ -45,7 +45,7 @@ def test_whatif_post_and_presets():
 
 def test_verdicts_prediction_accuracy_home():
     assert ok("/api/verdicts", year=0, round=1)["verdicts"]
-    assert ok("/api/verdicts/season", year=0)["table"]
+    assert client.get("/api/verdicts/season", params={"year": 0}).status_code == 402   # Pro only
     p = ok("/api/prediction", year=0, round=1)
     assert p["verified"] and p["score"]["stop_count_accuracy"] is not None
     a = ok("/api/accuracy", year=0)

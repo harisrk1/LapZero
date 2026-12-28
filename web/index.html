@@ -27,6 +27,7 @@ if (!location.hash || location.hash === "#/" || location.hash === "#") document.
     <button type="button" data-mode="beginner" aria-pressed="true">Beginner</button>
     <button type="button" data-mode="expert" aria-pressed="false">Expert</button>
   </div>
+  <a class="acct" id="acct" href="#/account">Sign in</a>
 </header>
 <nav class="tabs" aria-label="Sections">
   <a href="#/replay" data-tab="replay">Replay</a>
@@ -37,10 +38,12 @@ if (!location.hash || location.hash === "#/" || location.hash === "#") document.
   <a href="#/accuracy" data-tab="accuracy">Accuracy</a>
   <a href="#/model" data-tab="model">Model</a>
   <a href="#/about" data-tab="about">About</a>
+  <a href="#/report" data-tab="report">Report <span class="pro-mark">PRO</span></a>
 </nav>
 </div>
 <main id="main" tabindex="-1"></main>
 <footer class="footer">
+  <p class="footlinks"><a href="#/pro">Lap Zero Pro</a> · <a href="#/legal">Terms and privacy</a> · <a href="#/account">Account</a></p>
   <p id="disclaimer">Lap Zero is unofficial and not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. Data via FastF1.</p>
 </footer>
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>

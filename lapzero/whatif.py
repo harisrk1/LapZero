@@ -195,6 +195,7 @@ def run(race: RaceData, changes: list[dict], mc: bool = False, runs: int = WHATI
         "rival": rival,
         "order": order_diff,
         "summary": summary(race, me, changes, b_pos, a_pos, rival),
+        "also": [{"driver": c["driver"], "description": describe(c, race)} for c in changes[1:]],
         "warnings": check_plan(plans[me], model, T),
     }
     if mc:

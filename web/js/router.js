@@ -1,7 +1,10 @@
 // Hash router. The URL hash holds the full view state, so any view can be
 // shared: #/whatif/0/1?driver=KAI&change=add:31:M
 
-export const VIEWS = ["home", "replay", "planner", "whatif", "verdicts", "predictions", "accuracy", "model", "about"];
+export const VIEWS = ["home", "replay", "planner", "whatif", "verdicts", "predictions", "accuracy", "model", "about",
+  "report", "account", "pro", "legal"];
+// Pages that belong to no race: their URL has no year or round.
+export const NO_RACE = new Set(["home", "about", "account", "pro", "legal"]);
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -16,7 +19,7 @@ export function parse(hash = location.hash) {
 
 export function href(view, year, round, params = {}) {
   const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ""));
-  const path = view === "home" || view === "about" ? `#/${view === "home" ? "" : view}` : `#/${view}/${year}${round != null ? "/" + round : ""}`;
+  const path = NO_RACE.has(view) ? `#/${view === "home" ? "" : view}` : `#/${view}/${year}${round != null ? "/" + round : ""}`;
   return path + (q.toString() ? "?" + q : "");
 }
 

@@ -130,3 +130,27 @@ FOOTER_DISCLAIMER = (
 # --------------------------------------------------------------------------- web serving
 GZIP_MIN_BYTES = 1000                # compress responses bigger than this
 STATIC_ASSET_MAX_AGE = 7 * 24 * 3600  # seconds browsers may cache /vendor and /fonts
+
+# --------------------------------------------------------------------------- accounts + Pro (accounts.py, billing.py)
+# Settings that differ per deployment (secrets, Stripe ids, the site URL) come from
+# environment variables, never from this file: see README "Running the paid version".
+DATA_DIR = ROOT_DIR / "data"                 # local SQLite database (git-ignored)
+DEFAULT_DB_PATH = DATA_DIR / "lapzero.db"    # override with LAPZERO_DB (Render: the disk)
+PASSWORD_MIN_LENGTH = 10
+PASSWORD_MAX_LENGTH = 256                    # scrypt of huge inputs is a cheap DoS
+EMAIL_MAX_LENGTH = 254                       # the longest valid email address
+SCRYPT_N = 2 ** 14                           # scrypt cost: ~50 ms per hash, 16 MB memory
+SCRYPT_R = 8
+SCRYPT_P = 1
+SCRYPT_SALT_BYTES = 16
+SCRYPT_KEY_BYTES = 32
+SESSION_COOKIE = "lz_session"
+SESSION_DAYS = 30                            # sign-in lasts this long
+LOGIN_MAX_FAILS = 8                          # failed sign-ins allowed per window ...
+LOGIN_WINDOW_S = 15 * 60                     # ... per email and per IP address
+PRO_PRICE_MONTHLY_USD = 4.99                 # shown on the page; Stripe's price is the truth
+PRO_PRICE_YEARLY_USD = 49.00
+PRO_STATUSES = ("active", "trialing", "past_due")  # Stripe statuses that keep Pro on
+STRIPE_API_BASE = "https://api.stripe.com/v1"
+STRIPE_TIMEOUT_S = 15
+STRIPE_SIGNATURE_TOLERANCE_S = 300           # reject webhooks signed > 5 min ago (replays)

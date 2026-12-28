@@ -3,7 +3,8 @@
 import { get } from "./api.js";
 import { TERMS } from "./glossary.js";
 import { hideTip, showTip } from "./charts.js";
-import { go, parse } from "./router.js";
+import { go, NO_RACE, parse } from "./router.js";
+import { refreshMe } from "./account.js";
 import { indexRace, onChange, setMode, state } from "./state.js";
 
 const main = document.getElementById("main");
@@ -15,7 +16,9 @@ const loaders = {
   planner: () => import("./views/planner.js"), whatif: () => import("./views/whatif.js"),
   verdicts: () => import("./views/verdicts.js"), predictions: () => import("./views/predictions.js"),
   accuracy: () => import("./views/accuracy.js"), model: () => import("./views/model.js"),
-  about: () => import("./views/about.js"),
+  about: () => import("./views/about.js"), report: () => import("./views/report.js"),
+  account: () => import("./views/account.js"), pro: () => import("./views/pro.js"),
+  legal: () => import("./views/legal.js"),
 };
 const NEEDS_RACE = new Set(["replay", "planner", "whatif", "model"]);
 
@@ -63,7 +66,8 @@ async function render() {
     if (id !== renderId) return;
     main.innerHTML = "";
     cleanup = (await mod.render(main, { year: state.year, round: state.round, params: route.params, race: state.race })) || null;
-    document.title = `Lap Zero · ${route.view === "home" ? "race strategy, judged" : route.view[0].toUpperCase() + route.view.slice(1)}`;
+    const TITLES = { home: "race strategy, judged", pro: "Pro", legal: "Terms and privacy", report: "Strategy Report" };
+    document.title = `Lap Zero · ${TITLES[route.view] || route.view[0].toUpperCase() + route.view.slice(1)}`;
     window.dispatchEvent(new Event("lapzero:rendered"));
   } catch (e) {
     if (id === renderId) main.innerHTML = errorBox(e.message || e);
@@ -82,6 +86,7 @@ async function boot() {
   onChange((what) => { if (what === "mode") render(); });
 
   try { state.config = await get("/api/config"); } catch { state.config = { default_year: 0 }; }
+  refreshMe();                       // fills the header's Sign in / Account / Pro link
   const route = parse();
   state.year = route.year ?? state.config.default_year ?? 0;
   const yearSel = document.getElementById("year");
@@ -94,11 +99,11 @@ async function boot() {
     state.year = +yearSel.value;
     try { await loadSchedule(state.year); } catch (e) { main.innerHTML = errorBox(e.message); return; }
     state.round = state.schedule[0]?.round ?? 1;
-    go(state.view === "home" || state.view === "about" ? "replay" : state.view, state.year, state.round, {});
+    go(NO_RACE.has(state.view) ? "replay" : state.view, state.year, state.round, {});
   });
   document.getElementById("round").addEventListener("change", (e) => {
     state.round = +e.target.value;
-    go(state.view === "home" || state.view === "about" ? "replay" : state.view, state.year, state.round, {});
+    go(NO_RACE.has(state.view) ? "replay" : state.view, state.year, state.round, {});
   });
 
   // Glossary tooltips (Beginner mode): hover or keyboard focus.

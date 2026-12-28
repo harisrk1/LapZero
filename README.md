@@ -145,9 +145,20 @@ web/           vanilla JS ES modules, hand-written SVG charts, Canvas share card
 - Practice gives wear slopes, not absolute pace (fuel loads are secret), so predictions lean on priors.
 - Real-race results depend on FastF1 data access (F1TV login since FastF1 3.9).
 
+## Lap Zero Pro (accounts and payments)
+
+Free: Replay, Planner, single what-ifs, every race's verdicts, the locked predictions and the full Accuracy Record. **Pro** ($4.99/month or $49/year) adds Monte Carlo what-ifs, rival what-ifs, the season verdict table and the printable Strategy Report.
+
+- **Accounts** (`lapzero/accounts.py`): email + password in SQLite, passwords hashed with scrypt, sign-in kept in an HTTP-only cookie signed with HMAC-SHA256, failed sign-ins rate-limited, "sign out everywhere" and self-service account deletion.
+- **Payments** (`lapzero/billing.py`): Stripe Checkout and the Stripe billing portal, called with Python's standard library (no SDK). Webhooks are signature-checked, replay-protected and applied once; the subscription state is always re-read from Stripe, so duplicate or out-of-order events can't grant or remove access wrongly.
+- **Paywall**: enforced in the API (HTTP 402 with `code: "pro_required"`), not just hidden in the page.
+- Without Stripe settings the app runs as before, with upgrades shown as "not switched on". `LAPZERO_PRO_EMAILS` gives complimentary Pro for testing.
+
+Settings (environment variables): `LAPZERO_SECRET`, `LAPZERO_DB`, `LAPZERO_PUBLIC_URL`, `LAPZERO_CONTACT_EMAIL`, `LAPZERO_OPERATOR`, `LAPZERO_PRO_EMAILS`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`. Setup steps: [YOUR_TODO.md](YOUR_TODO.md).
+
 ## Deploy
 
-`render.yaml` deploys to Render (free plan) and the `Procfile` works on Railway. GitHub Actions publish the latest race every Monday (`publish-after-race.yml`) and lock the next prediction on Saturday evening (`lock-prediction.yml`). Both need `F1_USERNAME` and `F1_PASSWORD` repository secrets.
+`render.yaml` deploys to Render (starter plan with a 1 GB disk for the accounts database) and the `Procfile` works on Railway. GitHub Actions publish the latest race every Monday (`publish-after-race.yml`) and lock the next prediction on Saturday evening (`lock-prediction.yml`). Both need `F1_USERNAME` and `F1_PASSWORD` repository secrets.
 
 ---
 

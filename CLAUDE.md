@@ -37,6 +37,7 @@ accurate they are. Every feature should serve that idea.
 | Look | Pit-wall engineer screens: dark, dense, monospace numbers, timing tower, thin telemetry-style traces |
 | Audience | Fans (Beginner mode) **and** recruiters/data nerds (Expert mode) |
 | Data | Public timing data via FastF1 only. No live-timing claims, no broadcast footage, no official team radio audio |
+| Monetization | **Lap Zero Pro via Stripe**, $4.99/month or $49/year (decided Dec 28). Pro = Monte Carlo what-ifs, rival what-ifs, the season verdict table and the Strategy Report. Replay, Planner, single what-ifs, race verdicts, Predictions and the Accuracy Record stay free. Enforced on the server. No new dependencies: Stripe is called with the standard library. Real-race data goes behind the paywall only after its licence is checked. |
 | Data, current status | **Build on the offline demo weekend for now.** Since FastF1 3.9, full timing (compounds, track status, practice) needs an F1TV login, which isn't set up. Steps in BUILD_PLAN.md that say "a real race" run on the demo until a real-data source is chosen. Keep `data.py` FastF1-ready so real data plugs in later. |
 
 ### Legal and brand rules

@@ -8,6 +8,7 @@ import { esc, gloss } from "../glossary.js";
 import { go } from "../router.js";
 import { say } from "../state.js";
 import { errorBox } from "../app.js";
+import { account, needsPro, paywall, refreshMe } from "../account.js";
 
 const COMPS = ["SOFT", "MEDIUM", "HARD"];
 const WORD = { SOFT: "softs", MEDIUM: "mediums", HARD: "hards" };
@@ -29,7 +30,8 @@ export async function render(main, { year, round, params, race }) {
   const T = race.meta.total_laps;
   let driver = race._info[(params.driver || "").toUpperCase()] ? params.driver.toUpperCase() : race.drivers[0].code;
   let presets = [];
-  try { presets = await get("/api/whatif/presets", { year, round }); } catch { /* optional */ }
+  const [p] = await Promise.all([get("/api/whatif/presets", { year, round }).catch(() => []), refreshMe()]);
+  presets = p;
 
   main.innerHTML = `
   <section class="panel"><h2>Try one of these</h2><div class="row" id="presets">${presets.map((p, i) => `<button class="btn" data-i="${i}" type="button" aria-pressed="false">${esc(say(p.summary))}</button>`).join("") || '<span class="note">No presets for this race.</span>'}</div></section>
@@ -40,7 +42,13 @@ export async function render(main, { year, round, params, race }) {
         <div id="realplan"></div>
         <label class="row"><span class="label" style="min-width:96px;white-space:nowrap">2 · Decision</span><select id="dec"></select></label>
         <div class="row"><span class="label" style="min-width:96px;white-space:nowrap">3 · Change</span><span id="change" class="row"></span></div>
-        <div class="row"><label class="row"><input type="checkbox" id="mc"> ${gloss("Monte Carlo")} (200 runs)</label>
+        <details id="rival" class="rival"><summary>Also change a rival <span class="pro-mark">PRO</span></summary>
+          <div class="grid" style="gap:8px;margin-top:8px">
+            <label class="row"><span class="label" style="min-width:96px">Rival</span><select id="rdrv"></select></label>
+            <label class="row"><span class="label" style="min-width:96px">Decision</span><select id="rdec"></select></label>
+            <div class="row"><span class="label" style="min-width:96px">Change</span><span id="rchange" class="row"></span></div>
+          </div></details>
+        <div class="row"><label class="row"><input type="checkbox" id="mc"> ${gloss("Monte Carlo")} (200 runs) <span class="pro-mark">PRO</span></label>
           <button class="btn primary" type="submit">Re-run the race</button></div>
       </form>
     </section>
@@ -91,17 +99,60 @@ export async function render(main, { year, round, params, race }) {
     return null;
   }
 
-  async function runIt(change, mc) {
+  // ---- rival (Pro): a second driver's change in the same re-run
+  function fillRival() {
+    const opts = race.drivers.filter((d) => d.code !== driver);
+    const keep = $("#rdrv").value;
+    $("#rdrv").innerHTML = opts.map((d) => `<option value="${d.code}" ${d.code === keep ? "selected" : ""}>${d.code} · ${esc(d.name)}</option>`).join("");
+    fillRivalDecisions();
+  }
+  function fillRivalDecisions() {
+    const decs = decisionsFor(race, $("#rdrv").value).filter((d) => d.kind !== "tyre");
+    $("#rdec").innerHTML = decs.map((d) => `<option value="${d.id}">${esc(d.label)}</option>`).join("");
+    fillRivalChange();
+  }
+  function fillRivalChange() {
+    const [kind, v] = ($("#rdec").value || "").split(":");
+    $("#rchange").innerHTML = kind === "stop"
+      ? `<select id="ract" aria-label="Rival change"><option value="move">pit on lap</option><option value="remove">don't stop</option></select>
+         <input id="rlap" type="number" min="2" max="${T - 1}" value="${Math.max(2, +v - 2)}" style="width:70px" aria-label="Rival's new pit lap">`
+      : kind === "sc" ? `pit on lap ${v} for <select id="rtyre" aria-label="Rival tyre">${COMPS.map((c) => `<option value="${c}" ${c === "MEDIUM" ? "selected" : ""}>${LETTER[c]} ${c.toLowerCase()}</option>`).join("")}</select>`
+      : '<span class="note">No decisions to change for this driver.</span>';
+    $("#ract")?.addEventListener("change", () => { $("#rlap").hidden = $("#ract").value !== "move"; });
+  }
+  function rivalChange() {
+    if (!$("#rival").open) return null;
+    const [kind, v] = ($("#rdec").value || "").split(":");
+    if (kind === "stop") return $("#ract").value === "move" ? `move:${v}>${$("#rlap").value}` : `remove:${v}`;
+    if (kind === "sc") return `add:${v}:${LETTER[$("#rtyre").value]}`;
+    return null;
+  }
+  $("#rdrv").addEventListener("change", fillRivalDecisions);
+  $("#rdec").addEventListener("change", fillRivalChange);
+
+  async function runIt(change, mc, rival = null) {
     const out = $("#out");
+    const changes = [{ driver, change }, ...(rival ? [rival] : [])];
+    if ((mc || rival) && !account().pro) {
+      out.innerHTML = paywall(mc ? "Monte Carlo what-ifs" : "Rival what-ifs", mc
+        ? "Re-run this change 200 times with random race noise and see the chance of every finishing position."
+        : "Change a rival's strategy in the same re-run: what if both cars had pitted under the safety car?");
+      $("#more").hidden = true;
+      return;
+    }
     out.innerHTML = '<h2>Result</h2><p class="loading">Re-running the race…</p>';
     go("whatif", year, round, { driver, change, mc: mc ? 1 : undefined }, true);
     let r;
-    try { r = await post("/api/whatif", { year, round, changes: [{ driver, change }], mc }); }
-    catch (e) { out.innerHTML = `<h2>Result</h2>${errorBox(e.message)}`; $("#more").hidden = true; return; }
+    try { r = await post("/api/whatif", { year, round, changes, mc }); }
+    catch (e) {
+      out.innerHTML = needsPro(e) ? paywall("This what-if", "Monte Carlo and rival what-ifs are part of Pro.") : `<h2>Result</h2>${errorBox(e.message)}`;
+      $("#more").hidden = true; return;
+    }
     const p = r.position;
     const cls = p.gained > 0 ? "good" : p.gained < 0 ? "bad" : "";
     out.innerHTML = `<header><h2>Result</h2><button class="btn" id="share" type="button">Share card</button></header>
       <p class="big">${gloss(say(r.summary))}</p>
+      ${(r.also || []).map((a) => `<p class="note">Also changed: <b>${esc(a.driver)}</b> ${esc(a.description)}.</p>`).join("")}
       <div class="kv">
         <div><span class="label">Real result</span><b>P${p.real ?? "–"}</b></div>
         <div><span class="label">Simulated real</span><b>P${p.baseline}</b></div>
@@ -136,9 +187,13 @@ export async function render(main, { year, round, params, race }) {
     });
   }
 
-  $("#drv").addEventListener("change", (e) => { driver = e.target.value; fillDecisions(); });
+  $("#drv").addEventListener("change", (e) => { driver = e.target.value; fillDecisions(); fillRival(); });
   $("#dec").addEventListener("change", () => fillChange());
-  $("#form").addEventListener("submit", (e) => { e.preventDefault(); const c = changeString(); if (c) runIt(c, $("#mc").checked); });
+  $("#form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const c = changeString(), rc = rivalChange();
+    if (c) runIt(c, $("#mc").checked, rc ? { driver: $("#rdrv").value, change: rc } : null);
+  });
   function runPreset(i) {
     const p = presets[i];
     $("#presets").querySelectorAll("button[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
@@ -152,6 +207,7 @@ export async function render(main, { year, round, params, race }) {
 
   // Deep link: preselect and run.
   fillDecisions();
+  fillRival();
   if (params.change) {
     const [kind, rest] = params.change.split(":");
     const lap = kind === "move" ? rest.split(">")[0] : rest?.split(":")[0];

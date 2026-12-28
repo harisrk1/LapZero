@@ -1,14 +1,42 @@
-# Render blueprint: New > Blueprint > pick this repo. Free plan works.
+# Render blueprint: New > Blueprint > pick this repo.
+# Paid "starter" plan: always on (no sleep) and allows a persistent disk, which
+# keeps the accounts database safe across deploys. About $7/month + $0.25/GB disk.
 services:
   - type: web
     name: lapzero
     runtime: python
-    plan: free
+    plan: starter
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn lapzero.api:app --host 0.0.0.0 --port $PORT
+    # --proxy-headers: trust Render's proxy so sign-in rate limits see the visitor's real IP.
+    startCommand: uvicorn lapzero.api:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'
     healthCheckPath: /api/config
+    disk:
+      name: lapzero-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
       - key: LAPZERO_DEFAULT_YEAR
         value: "0"          # open on the demo season until real races are published
+      - key: LAPZERO_DB
+        value: /var/data/lapzero.db
+      - key: LAPZERO_SECRET
+        generateValue: true  # Render creates a long random signing key
+      # Filled in by you in the Render dashboard (never committed):
+      - key: LAPZERO_PUBLIC_URL      # e.g. https://lapzero.onrender.com (no trailing slash)
+        sync: false
+      - key: LAPZERO_CONTACT_EMAIL   # shown on the terms page for refunds and resets
+        sync: false
+      - key: LAPZERO_OPERATOR        # your name or business name, shown on the terms page
+        sync: false
+      - key: LAPZERO_PRO_EMAILS      # optional: free Pro for these emails (you, testers)
+        sync: false
+      - key: STRIPE_SECRET_KEY       # sk_live_... (or sk_test_... while testing)
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET   # whsec_... from the webhook you create in Stripe
+        sync: false
+      - key: STRIPE_PRICE_MONTHLY    # price_... for $4.99 / month
+        sync: false
+      - key: STRIPE_PRICE_YEARLY     # price_... for $49 / year
+        sync: false

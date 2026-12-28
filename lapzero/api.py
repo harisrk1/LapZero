@@ -14,6 +14,7 @@ import json
 import os
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlparse
 
 from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -22,13 +23,16 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
-from . import radio
+from . import accounts, billing, radio
+from .accounts import AccountError
 from .accuracy import race_accuracy, season_accuracy
-from .config import (DEMO_YEAR, FOOTER_DISCLAIMER, GZIP_MIN_BYTES, PUBLISHED_DIR,
+from .config import (DEMO_YEAR, FOOTER_DISCLAIMER, GZIP_MIN_BYTES, PRO_PRICE_MONTHLY_USD,
+                     PRO_PRICE_YEARLY_USD, PUBLISHED_DIR, SESSION_COOKIE, SESSION_DAYS,
                      STATIC_ASSET_MAX_AGE, WEB_DIR)
 from .data import DataUnavailable, load_race, schedule as load_schedule
 from .pipeline import clean, presets_json, race_json, strategies_json
 from .predict import load_prediction, score
+from .report import build as build_report
 from .strategy import live_call, simulate as simulate_plan
 from .verdicts import race_verdicts, season_table
 from .whatif import WhatIfError, parse_change, run as run_whatif
@@ -48,13 +52,43 @@ async def cache_static_assets(request: Request, call_next):
     return response
 
 
+UNSAFE_METHODS = ("POST", "PUT", "PATCH", "DELETE")
+WEBHOOK_PATH = "/api/billing/webhook"
+
+
+@app.middleware("http")
+async def same_origin_writes(request: Request, call_next):
+    """Block cross-site form posts (CSRF): a page on another site can make a visitor's
+    browser POST here with their cookie, but the browser always says where it came from."""
+    if request.method in UNSAFE_METHODS and request.url.path.startswith("/api/") \
+            and request.url.path != WEBHOOK_PATH:
+        origin = request.headers.get("origin")
+        if origin and urlparse(origin).netloc != request.headers.get("host", ""):
+            return JSONResponse({"error": "Requests must come from Lap Zero's own pages."}, status_code=403)
+    response = await call_next(request)
+    if request.url.path.startswith(("/api/account", "/api/me", "/api/billing")):
+        response.headers["Cache-Control"] = "no-store"     # never cache personal data
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")          # no hidden-frame click tricks
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
+
 class FriendlyError(Exception):
-    def __init__(self, status: int, message: str):
-        self.status, self.message = status, message
+    def __init__(self, status: int, message: str, code: str | None = None):
+        self.status, self.message, self.code = status, message, code
 
 
 @app.exception_handler(FriendlyError)
 async def _friendly(_: Request, exc: FriendlyError):
+    body = {"error": exc.message}
+    if exc.code:
+        body["code"] = exc.code
+    return JSONResponse(body, status_code=exc.status)
+
+
+@app.exception_handler(AccountError)
+async def _account(_: Request, exc: AccountError):
     return JSONResponse({"error": exc.message}, status_code=exc.status)
 
 
@@ -115,11 +149,132 @@ def _driver(race, code: str) -> str:
     return code
 
 
+# --------------------------------------------------------------------------- accounts + Pro helpers
+PRO_MESSAGE = "{what} is part of Lap Zero Pro."
+
+
+def _user(request: Request) -> dict | None:
+    return accounts.user_from_token(request.cookies.get(SESSION_COOKIE))
+
+
+def _signed_in(request: Request) -> dict:
+    user = _user(request)
+    if not user:
+        raise FriendlyError(401, "Please sign in first.", code="sign_in_required")
+    return user
+
+
+def _require_pro(request: Request, what: str) -> dict:
+    user = _user(request)
+    if not accounts.is_pro(user):
+        raise FriendlyError(402, PRO_MESSAGE.format(what=what), code="pro_required")
+    return user
+
+
+def _base_url(request: Request) -> str:
+    return (os.environ.get("LAPZERO_PUBLIC_URL") or str(request.base_url)).rstrip("/")
+
+
+def _with_session(payload: dict, request: Request, user: dict | None) -> JSONResponse:
+    """Answer with ``payload`` and set (or clear) the sign-in cookie."""
+    res = JSONResponse(payload)
+    if user is None:
+        res.delete_cookie(SESSION_COOKIE, path="/")
+    else:
+        res.set_cookie(SESSION_COOKIE, accounts.make_token(user), max_age=SESSION_DAYS * 86400,
+                       httponly=True,                                  # page scripts can't read it
+                       secure=_base_url(request).startswith("https://"),
+                       samesite="lax", path="/")
+    return res
+
+
+def _me(user: dict | None) -> dict:
+    return {**accounts.public(user), "billing_ready": billing.ready(),
+            "prices": {"month": PRO_PRICE_MONTHLY_USD, "year": PRO_PRICE_YEARLY_USD}}
+
+
+class Credentials(BaseModel):
+    email: str = Field(max_length=400)
+    password: str = Field(max_length=400)
+
+
+class PasswordOnly(BaseModel):
+    password: str = Field(max_length=400)
+
+
+class CheckoutBody(BaseModel):
+    interval: str = "month"
+
+
 # --------------------------------------------------------------------------- endpoints
 @app.get("/api/config")
 def config():
     return {"default_year": int(os.environ.get("LAPZERO_DEFAULT_YEAR", DEMO_YEAR)),
-            "demo_year": DEMO_YEAR, "disclaimer": FOOTER_DISCLAIMER}
+            "demo_year": DEMO_YEAR, "disclaimer": FOOTER_DISCLAIMER,
+            "billing_ready": billing.ready(),
+            "prices": {"month": PRO_PRICE_MONTHLY_USD, "year": PRO_PRICE_YEARLY_USD},
+            "operator": os.environ.get("LAPZERO_OPERATOR", ""),
+            "contact_email": os.environ.get("LAPZERO_CONTACT_EMAIL", "")}
+
+
+@app.get("/api/me")
+def me(request: Request):
+    return _me(_user(request))
+
+
+@app.post("/api/account/signup")
+def signup(body: Credentials, request: Request):
+    user = accounts.create_user(body.email, body.password)
+    return _with_session(_me(user), request, user)
+
+
+@app.post("/api/account/login")
+def login(body: Credentials, request: Request):
+    ip = request.client.host if request.client else ""
+    user = accounts.authenticate(body.email, body.password, ip)
+    return _with_session(_me(user), request, user)
+
+
+@app.post("/api/account/logout")
+def logout(request: Request):
+    return _with_session(_me(None), request, None)
+
+
+@app.post("/api/account/logout-all")
+def logout_all(request: Request):
+    accounts.sign_out_everywhere(_signed_in(request)["id"])
+    return _with_session(_me(None), request, None)
+
+
+@app.post("/api/account/delete")
+def delete_account(body: PasswordOnly, request: Request):
+    user = _signed_in(request)
+    if not accounts.verify_password(body.password, user["pw_hash"]):
+        raise FriendlyError(401, "That password isn't right.")
+    billing.cancel_now(user)          # stop charging before the account disappears
+    accounts.delete_user(user["id"])
+    return _with_session(_me(None), request, None)
+
+
+@app.post("/api/billing/checkout")
+def billing_checkout(body: CheckoutBody, request: Request):
+    return {"url": billing.checkout_url(_signed_in(request), body.interval, _base_url(request))}
+
+
+@app.post("/api/billing/portal")
+def billing_portal(request: Request):
+    return {"url": billing.portal_url(_signed_in(request), _base_url(request))}
+
+
+@app.post("/api/billing/sync")
+def billing_sync(request: Request):
+    return _me(billing.sync_user(_signed_in(request)))
+
+
+@app.post(WEBHOOK_PATH, include_in_schema=False)
+async def billing_webhook(request: Request):
+    payload = await request.body()           # the raw bytes: the signature covers them exactly
+    return billing.handle_webhook(payload, request.headers.get("stripe-signature", ""))
 
 
 @app.get("/api/schedule")
@@ -178,7 +333,11 @@ class WhatIfBody(BaseModel):
 
 
 @app.post("/api/whatif")
-def whatif(body: WhatIfBody):
+def whatif(body: WhatIfBody, request: Request):
+    if body.mc:
+        _require_pro(request, "Monte Carlo what-ifs")
+    if len({c.driver.upper() for c in body.changes}) > 1:
+        _require_pro(request, "Changing a rival's strategy too")
     r = _race(body.year, body.round)
     changes = [parse_change(c.change, _driver(r, c.driver)) for c in body.changes]
     return clean(run_whatif(r, changes, mc=body.mc))
@@ -195,9 +354,18 @@ def verdicts(year: int = DEMO_YEAR, round: int = 1):  # noqa: A002
 
 
 @app.get("/api/verdicts/season")
-def verdicts_season(year: int = DEMO_YEAR):
+def verdicts_season(request: Request, year: int = DEMO_YEAR):
+    _require_pro(request, "The season verdict table")
     s = _published(year, None, "season")
     return s["verdicts"] if s else clean(season_table(year))
+
+
+@app.get("/api/report")
+def report(request: Request, year: int = DEMO_YEAR, round: int = 1):  # noqa: A002
+    _require_pro(request, "The Strategy Report")
+    meta = _get(year, round, "race")["meta"]
+    return build_report(meta, _get(year, round, "verdicts"), _get(year, round, "whatif_presets"),
+                        _get(year, round, "strategies"), _get(year, round, "accuracy"))
 
 
 @app.get("/api/prediction")

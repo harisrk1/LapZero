@@ -20,3 +20,6 @@ published/*
 
 # Design review captures (large screenshots, regenerated on demand)
 .impeccable/review/
+
+# Local accounts database (never commit user data)
+data/

@@ -1,6 +1,7 @@
 // Verdicts: per-race grade cards by team, or the season table.
 
 import { get } from "../api.js";
+import { account, needsPro, paywall, refreshMe } from "../account.js";
 import { esc, gloss } from "../glossary.js";
 import { href } from "../router.js";
 import { say } from "../state.js";
@@ -32,7 +33,16 @@ export async function render(main, { year, round, params }) {
   const box = main.querySelector("#v");
 
   if (season) {
-    const s = await get("/api/verdicts/season", { year });
+    let s;
+    try {
+      await refreshMe();
+      if (!account().pro) throw Object.assign(new Error("Pro"), { code: "pro_required" });   // the server checks again
+      s = await get("/api/verdicts/season", { year });
+    } catch (e) {
+      if (!needsPro(e)) throw e;
+      box.innerHTML = paywall("Season verdict table", "Strategy time lost by every team across the season, with the best and worst calls of the year. Each race's own verdicts stay free.");
+      return;
+    }
     box.innerHTML = `<div class="grid two">
       <section class="panel"><h2>Strategy time lost, by team</h2><div class="scroll-x"><table>
         <thead><tr><th>Team</th><th class="r">Races</th><th class="r">Decisions</th><th class="r">Time lost</th><th class="r">Grade</th></tr></thead>

@@ -700,3 +700,35 @@ you into Replay at that exact lap.
 - *What did the design review catch?* The engineer called mediums, but the what-if
   tested hards. The page was "proving" a different call from the one it showed,
   and fixing that kept the story honest.
+
+## After launch: accounts and Lap Zero Pro (`accounts.py`, `billing.py`, `report.py`)
+
+**What it does.** Visitors can create an account and subscribe to Pro through Stripe. Pro unlocks
+Monte Carlo what-ifs, rival what-ifs, the season verdict table and the Strategy Report.
+
+**Key ideas, in plain English**
+- **Password hashing (scrypt).** We never store passwords. We store `scrypt(password, salt)`, a
+  one-way scramble that's slow on purpose, so a stolen database can't be guessed through quickly.
+  The *salt* is a random value per user, so two people with the same password get different hashes.
+- **Signed cookies (HMAC).** After sign-in the browser holds `user.epoch.expiry.signature`. The
+  signature is an HMAC: a fingerprint of the message made with a secret only the server knows. Change
+  one character and the fingerprint no longer matches, so cookies can't be forged. Bumping `epoch`
+  signs a user out on every device.
+- **Webhooks.** Stripe tells *us* when something changes (paid, renewed, cancelled) by POSTing to
+  `/api/billing/webhook`. We verify Stripe's HMAC signature and timestamp, record the event id so a
+  repeat is ignored, then re-read the subscription from Stripe instead of trusting the message.
+- **Server-side paywall.** Hiding a button isn't security: anyone can call the API directly. So
+  every Pro endpoint checks the signed-in user and returns HTTP 402 "Payment Required" if they
+  aren't Pro. The page just turns that into an upgrade card.
+- **CSRF.** Another website could make your browser POST to Lap Zero with your cookie. We set the
+  cookie `SameSite=Lax` and reject POSTs whose `Origin` header isn't our own site.
+
+**Interview questions to practise**
+- *Why not store passwords encrypted instead of hashed?* Encryption can be reversed by whoever holds
+  the key; a hash can't. We only ever need to check a password, never read it.
+- *What stops someone getting Pro by editing JavaScript?* Nothing in the browser decides Pro. The
+  server checks it on every request.
+- *What if Stripe sends the same webhook twice, or out of order?* Each event id is stored once, and
+  we always fetch the subscription's current state from Stripe, so order doesn't matter.
+- *Why no Stripe SDK?* A deliberate choice to avoid a dependency: the API is plain HTTPS form posts,
+  and the webhook check is about ten lines of `hmac`. The trade-off is more code we own and test.
